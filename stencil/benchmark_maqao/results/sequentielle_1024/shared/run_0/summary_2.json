@@ -1,0 +1,24 @@
+{
+  "report": [
+    {
+      "id_str": "Loop 13 - stencil_maqao",
+      "module": "stencil_maqao",
+      "id": 13,
+      "analysis": "Profiled Execution Time: 93.26 % - Vectorization Ratio: 0.00 % - Vector Length Use: 12.79 %",
+      "coverage": 93.258430480957,
+      "issues": [
+        {
+          "id_str": "Loop Computation Issues",
+          "score": 4,
+          "issues": [
+            {
+              "code": "L2_LC_4",
+              "analysis": "[SA] Less than 10% of the FP ADD/SUB/MUL arithmetic operations are performed using FMA - Reorganize arithmetic expressions to exhibit potential for FMA. This issue costs 4 points.",
+              "score": 4,
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

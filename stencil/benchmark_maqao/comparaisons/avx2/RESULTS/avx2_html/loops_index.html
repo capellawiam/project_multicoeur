@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html translate="no" lang="en-US"><head><title>OV - stencil_maqao - Loops</title>
+<meta charset="utf-8" />
+<meta name="google" content="notranslate" />
+<link rel="stylesheet" type="text/css" media="screen" href="css/ui.jqgrid.css" />
+<link rel="stylesheet" type="text/css" href="css/themes/redmond_custom/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="css/themes/redmond_custom/jquery.jqplot.min.css" />
+<link rel="stylesheet" type="text/css" href="css/MAQAO_theme.css" />
+<link rel="stylesheet" type="text/css" href="css/maqao_modal.css" />
+<link rel="stylesheet" type="text/css" href="css/global.css" />
+<link rel="stylesheet" type="text/css" href="css/maqao_menu.css" />
+<script src="js/jquery-1.9.0.min.js" ></script>
+<script src="js/jquery-ui-1.10.3.custom.min.js" ></script>
+<script src="js/grid.locale-en.js" ></script>
+<script src="js/jquery.jqGrid.min.js" ></script>
+<script src="js/d3.min.js" ></script>
+<script class="include" src="js/chart.min.js"></script>
+<script class="include" src="js/maqao_utils.js"></script>
+<script src="js/flamegraph.js" ></script>
+<script class="include" src="js/maqao_menu.js"></script>
+<script>
+addLoadEvent(function(){
+  var theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    loadCSS("css/"+theme+".css");
+  }
+  else {
+    localStorage.setItem("__MAQAO_OV_theme__", "MAQAO_theme");
+    loadCSS("css/MAQAO_theme.css");
+  }
+});
+</script>
+</head><body>
+<div id="__chartJS_tooltip" class="tt_chartJS"></div>
+<div id="page_title"><img alt="MAQAO" id="maqao_logo" src="images/MAQAO_small_logo.png"/><ul id="maqao_menu"><li ><a  href="index.html">Global</a><ul><li ><a  href="config.html">Configurations</a></li><li ><a  href="env.html">Environment Variables</a></li><li ><a  href="outputs.html">Outputs</a></li><li ><a  href="log.html">Logs</a></li><li ><a  href="tools_status.html">Tools Status</a></li></ul></li><li ><a  href="summary.html">Summary</a></li><li ><a  href="application.html">Application</a></li><li ><a  href="fcts_and_loops.html">Functions</a></li><li ><a class="_current_page _first_menu_level" href="loops_index.html">Loops</a></li><li ><a  href="topology.html">Topology</a><ul><li ><a  href="lstopo.html">lstopo</a></li><li ><a  href="lstopo_PU.html">lstopo_PU</a></li><li ><a  href="lstopo_threads.html">lstopo_threads</a></li></ul></li></ul>
+<span><img alt="options" id="menu_options_icon" src="images/gear_20.png" onclick="__open_options ()"/></span>
+</div>
+<script>
+function __change_theme () {
+  var new_theme = document.getElementById("select_theme").value;
+  localStorage.setItem("__MAQAO_OV_theme__", new_theme);
+    loadCSS("css/"+new_theme+".css");
+}
+function __open_options () {
+  var elem = document.getElementById ("options_configuration");
+  if (elem.dataset.open == "false") {
+    elem.dataset.open = "true";
+    elem.style.display = "block";
+  }
+  else {
+    elem.dataset.open = "false";
+    elem.style.display = "none";
+  }
+}
+</script>
+<div id="anchor_file_start"></div>
+<div id="maqao_content">
+<div>
+  <div id="spacer_page_title" ></div>
+  <div id="options_configuration" data-open="false" style="display:none;">
+    <h3 id="options_configuration_header">Report Configuration</h3>
+    <span style="margin-left:10px;"><label for="select_theme">Theme: </label>    <select name="theme" id="select_theme" onchange="__change_theme ()">  <option value="MAQAO_theme">MAQAO_theme</option>  <option value="darkgrey">darkgrey</option>  <option value="cyan">cyan</option></select></span>    <span style="margin-left:10px;"><label for="select_chart_theme">Chart Theme: </label>    <select name="theme" id="select_chart_theme" onchange="__change_chart_theme ()">  <option value="Default_Chart_Theme">Default_Chart_Theme</option>  <option value="grey">grey</option></select></span></div>
+</div>
+<script>
+  let theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    document.getElementById("select_theme").value = theme;
+  }
+  theme = localStorage.getItem("__MAQAO_OV_chart_theme__");
+  if (theme) {
+    document.getElementById("select_chart_theme").value = theme;
+  }
+document.getElementById("spacer_page_title").style.height = (document.getElementById("page_title").clientHeight + 25)+"px";
+var obj = document.getElementById("page_title");
+if (obj) {
+  var elems = document.getElementsByClassName ("_first_menu_level")
+  if (obj.clientHeight < 90) {
+    for (var i = 0; i < elems.length; i++) {
+      elems.item(i).style.borderBottomLeftRadius = "";
+      elems.item(i).style.borderBottomRightRadius = "";
+    }
+  }
+  else {
+    for (var i = 0; i < elems.length; i++) {
+      elems.item(i).style.borderBottomLeftRadius = "10px";
+      elems.item(i).style.borderBottomRightRadius = "10px";
+    }
+  }
+}
+</script>
+<button id="button_toggle_loop_index" onclick="toggle_loop_index();" type="button" style="margin-bottom: 10px;margin-right: 10px;cursor:pointer;">Show Full Profile</button><button onclick="window.open('expert_summary.html');" type="button" style="margin-bottom: 10px;margin-right: 10px;cursor:pointer;">Open Expert Summary</button><div class="_fixed_box" ><h3 class="_header">Loops Index<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="0" ></span></h3>
+<div class="_content"><div style="margin-bottom: 10px;"><ul><li>All metrics are expressed relatively to the part of application profiled.</li></ul></div>
+<div class="_accordion_box collapsed" ><h3 id="_accordion_header_1" class="_header collapsed" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25B6;</span>Scalability Runs Description<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="1" ></span></h3><div id="_accordion_content_1" class="_content collapsed"><table><tr><th>Run results/avx2_512</th><td><span style="white-space: nowrap;margin-left: 30px;">Part Of Application Profiled: 100.00%</span><span style="white-space: nowrap;margin-left: 30px;">Number processes: NA</span><span style="white-space: nowrap;margin-left: 30px;">Number nodes: NA</span><span style="white-space: nowrap;margin-left: 30px;">Run Command: &lt;executable&gt;  --version 2 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 100 --nb-repeat 1</span><span style="white-space: nowrap;margin-left: 30px;">MPI Command: </span><span style="white-space: nowrap;margin-left: 30px;">Dataset: </span><span style="white-space: nowrap;margin-left: 30px;">Run Directory: .</span></td></tr><tr><th>Run results/avx2_1024</th><td><span style="white-space: nowrap;margin-left: 30px;">Part Of Application Profiled: 100.00%</span><span style="white-space: nowrap;margin-left: 30px;">Run Command: &lt;executable&gt;  --version 2 --mesh-width 1024 --mesh-height 1024 --initial-mesh random --nb-iterations 100 --nb-repeat 1</span><span style="white-space: nowrap;margin-left: 30px;">MPI Command: </span><span style="white-space: nowrap;margin-left: 30px;">Dataset: </span><span style="white-space: nowrap;margin-left: 30px;">Run Directory: .</span></td></tr><tr><th>Run results/avx2_4096</th><td><span style="white-space: nowrap;margin-left: 30px;">Part Of Application Profiled: 100.00%</span><span style="white-space: nowrap;margin-left: 30px;">Run Command: &lt;executable&gt;  --version 2 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 100 --nb-repeat 1</span><span style="white-space: nowrap;margin-left: 30px;">MPI Command: </span><span style="white-space: nowrap;margin-left: 30px;">Dataset: </span><span style="white-space: nowrap;margin-left: 30px;">Run Directory: .</span></td></tr></table>
+</div></div><div class="_accordion_box collapsed" ><h3 id="_accordion_header_2" class="_header collapsed" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25B6;</span>Filters<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="2" ></span></h3><div id="_accordion_content_2" class="_content collapsed"><form><u>Modules:</u><br style="margin-bottom:10px;">
+<input id="_input_check_all_mods" type="checkbox" style="vertical-align: middle;cursor:pointer" onchange="_onchange_modules (this)" checked ><span id="_input_check_all_mods_text">Uncheck all modules</span><br>
+<input id="_input_check_mod_stencil_maqao" type="checkbox" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked >stencil_maqao - 71.43 %<br>
+</div></div><div class="_div_table" id="_fixed_87" ><div class="_accordion_box" ><h3 id="_accordion_header_3" class="_header" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25BC;</span>Columns Filter<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="3" ></span></h3><div id="_accordion_content_3" class="_content"><div style="max-height:165px;"><form>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt4" onclick="click_table_menu('_table87_opt4', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  ><span class="tooltip-maqao" title="" tooltip_id="4" >Level</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt5" onclick="click_table_menu('_table87_opt5', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  ><span class="tooltip-maqao" title="" tooltip_id="5" >Max Thread Profiled Time / Application Profiled Time results/avx2_512 (%)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt6" onclick="click_table_menu('_table87_opt6', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  ><span class="tooltip-maqao" title="" tooltip_id="6" >Max Thread Profiled Time / Application Profiled Time results/avx2_1024 (%)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt7" onclick="click_table_menu('_table87_opt7', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  ><span class="tooltip-maqao" title="" tooltip_id="7" >Max Thread Profiled Time / Application Profiled Time results/avx2_4096 (%)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt8" onclick="click_table_menu('_table87_opt8', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  ><span class="tooltip-maqao" title="" tooltip_id="8" >Exclusive Coverage results/avx2_512 (%)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt9" onclick="click_table_menu('_table87_opt9', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  ><span class="tooltip-maqao" title="" tooltip_id="9" >Exclusive Coverage results/avx2_1024 (%)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt10" onclick="click_table_menu('_table87_opt10', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  ><span class="tooltip-maqao" title="" tooltip_id="10" >Exclusive Coverage results/avx2_4096 (%)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt11" onclick="click_table_menu('_table87_opt11', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="11" >Inclusive Coverage results/avx2_512 (%)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt12" onclick="click_table_menu('_table87_opt12', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="12" >Inclusive Coverage results/avx2_1024 (%)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt13" onclick="click_table_menu('_table87_opt13', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="13" >Inclusive Coverage results/avx2_4096 (%)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt14" onclick="click_table_menu('_table87_opt14', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  ><span class="tooltip-maqao" title="" tooltip_id="14" >Max Exclusive Time Over Threads results/avx2_512 (s)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt15" onclick="click_table_menu('_table87_opt15', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  ><span class="tooltip-maqao" title="" tooltip_id="15" >Max Exclusive Time Over Threads results/avx2_1024 (s)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt16" onclick="click_table_menu('_table87_opt16', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  ><span class="tooltip-maqao" title="" tooltip_id="16" >Max Exclusive Time Over Threads results/avx2_4096 (s)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt17" onclick="click_table_menu('_table87_opt17', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="17" >Max Inclusive Time Over Threads results/avx2_512 (s)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt18" onclick="click_table_menu('_table87_opt18', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="18" >Max Inclusive Time Over Threads results/avx2_1024 (s)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt19" onclick="click_table_menu('_table87_opt19', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="19" >Max Inclusive Time Over Threads results/avx2_4096 (s)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt20" onclick="click_table_menu('_table87_opt20', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="20" >Exclusive Time w.r.t. Application Profiled Time results/avx2_512 (s)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt21" onclick="click_table_menu('_table87_opt21', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="21" >Exclusive Time w.r.t. Application Profiled Time results/avx2_1024 (s)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt22" onclick="click_table_menu('_table87_opt22', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="22" >Exclusive Time w.r.t. Application Profiled Time results/avx2_4096 (s)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt23" onclick="click_table_menu('_table87_opt23', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="23" >Inclusive Time w.r.t. Application Profiled Time results/avx2_512 (s)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt24" onclick="click_table_menu('_table87_opt24', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="24" >Inclusive Time w.r.t. Application Profiled Time results/avx2_1024 (s)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt25" onclick="click_table_menu('_table87_opt25', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="25" >Inclusive Time w.r.t. Application Profiled Time results/avx2_4096 (s)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt26" onclick="click_table_menu('_table87_opt26', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  ><span class="tooltip-maqao" title="" tooltip_id="26" >Nb Threads results/avx2_512</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt27" onclick="click_table_menu('_table87_opt27', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  ><span class="tooltip-maqao" title="" tooltip_id="27" >Nb Threads results/avx2_1024</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt28" onclick="click_table_menu('_table87_opt28', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  ><span class="tooltip-maqao" title="" tooltip_id="28" >Nb Threads results/avx2_4096</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt29" onclick="click_table_menu('_table87_opt29', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  ><span class="tooltip-maqao" title="" tooltip_id="29" >Vectorization Ratio (%)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt30" onclick="click_table_menu('_table87_opt30', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  ><span class="tooltip-maqao" title="" tooltip_id="30" >Vector Length Use (%)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt31" onclick="click_table_menu('_table87_opt31', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="31" >Speedup If No Scalar Integer</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt32" onclick="click_table_menu('_table87_opt32', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="32" >Speedup If FP Vectorized</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt33" onclick="click_table_menu('_table87_opt33', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="33" >Speedup If Fully Vectorized</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt34" onclick="click_table_menu('_table87_opt34', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="34" >Speedup If Perfect Load Balancing results/avx2_512</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt35" onclick="click_table_menu('_table87_opt35', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="35" >Speedup If Perfect Load Balancing results/avx2_1024</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt36" onclick="click_table_menu('_table87_opt36', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="36" >Speedup If Perfect Load Balancing results/avx2_4096</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt37" onclick="click_table_menu('_table87_opt37', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" >Stride 0</span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt38" onclick="click_table_menu('_table87_opt38', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" >Stride 1</span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt39" onclick="click_table_menu('_table87_opt39', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" >Stride n</span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt40" onclick="click_table_menu('_table87_opt40', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" >Stride Unknown</span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt41" onclick="click_table_menu('_table87_opt41', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" >Stride Indirect</span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt42" onclick="click_table_menu('_table87_opt42', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" >Array Access Efficiency</span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt43" onclick="click_table_menu('_table87_opt43', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="37" >(results/avx2_512) Efficiency</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt44" onclick="click_table_menu('_table87_opt44', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="38" >(results/avx2_512) Potential Speed-Up (%)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt45" onclick="click_table_menu('_table87_opt45', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="39" >(results/avx2_1024) Efficiency</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt46" onclick="click_table_menu('_table87_opt46', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="40" >(results/avx2_1024) Potential Speed-Up (%)</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt47" onclick="click_table_menu('_table87_opt47', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="41" >(results/avx2_4096) Efficiency</span></span>
+<span style="white-space:nowrap;display: none;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt48" onclick="click_table_menu('_table87_opt48', '_table87_opt_all', 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" ><span class="tooltip-maqao" title="" tooltip_id="42" >(results/avx2_4096) Potential Speed-Up (%)</span></span>
+<span style='white-space:nowrap;'><input class="input_check_table_menu" type="button" id="_table87_opt_all" onclick="set_all_table_menu(this, 'list_opts_table87')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" value="Select all"></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_1" onclick="click_table_custom(_table87_opt_cust_1, '_table87', [_table87_opt4])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked >Level</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_2" onclick="click_table_custom(_table87_opt_cust_2, '_table87', [_table87_opt5, _table87_opt6, _table87_opt7])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked >Max Thread Time / Application Profiled Time</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_3" onclick="click_table_custom(_table87_opt_cust_3, '_table87', [_table87_opt8, _table87_opt9, _table87_opt10])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked >Exclusive Coverage</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_4" onclick="click_table_custom(_table87_opt_cust_4, '_table87', [_table87_opt11, _table87_opt12, _table87_opt13])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;">Inclusive Coverage</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_5" onclick="click_table_custom(_table87_opt_cust_5, '_table87', [_table87_opt14, _table87_opt15, _table87_opt16])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked >Max Exclusive Time Over Threads</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_6" onclick="click_table_custom(_table87_opt_cust_6, '_table87', [_table87_opt17, _table87_opt18, _table87_opt19])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;">Max Inclusive Time Over Threads</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_7" onclick="click_table_custom(_table87_opt_cust_7, '_table87', [_table87_opt20, _table87_opt21, _table87_opt22])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;">Exclusive Time w.r.t. Application Profiled Time</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_8" onclick="click_table_custom(_table87_opt_cust_8, '_table87', [_table87_opt23, _table87_opt24, _table87_opt25])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;">Inclusive Time w.r.t. Application Profiled Time</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_9" onclick="click_table_custom(_table87_opt_cust_9, '_table87', [_table87_opt26, _table87_opt27, _table87_opt28])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked >Nb Threads</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_10" onclick="click_table_custom(_table87_opt_cust_10, '_table87', [_table87_opt29])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked >Vectorization Ratio</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_11" onclick="click_table_custom(_table87_opt_cust_11, '_table87', [_table87_opt30])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked >Vector Length Use</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_12" onclick="click_table_custom(_table87_opt_cust_12, '_table87', [_table87_opt31])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;">Speedup If No Scalar Integer</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_13" onclick="click_table_custom(_table87_opt_cust_13, '_table87', [_table87_opt32])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;">Speedup If FP Vectorized</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_14" onclick="click_table_custom(_table87_opt_cust_14, '_table87', [_table87_opt33])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;">Speedup If Fully Vectorized</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_15" onclick="click_table_custom(_table87_opt_cust_15, '_table87', [_table87_opt34, _table87_opt35, _table87_opt36])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;">Speedup If Perfect Load Balancing</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_16" onclick="click_table_custom(_table87_opt_cust_16, '_table87', [_table87_opt37])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;">Stride 0</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_17" onclick="click_table_custom(_table87_opt_cust_17, '_table87', [_table87_opt38])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;">Stride 1</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_18" onclick="click_table_custom(_table87_opt_cust_18, '_table87', [_table87_opt39])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;">Stride n</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_19" onclick="click_table_custom(_table87_opt_cust_19, '_table87', [_table87_opt40])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;">Stride Unknown</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_20" onclick="click_table_custom(_table87_opt_cust_20, '_table87', [_table87_opt41])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;">Stride Indirect</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_21" onclick="click_table_custom(_table87_opt_cust_21, '_table87', [_table87_opt42])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;">Array Access Efficiency</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_22" onclick="click_table_custom(_table87_opt_cust_22, '_table87', [_table87_opt43, _table87_opt45, _table87_opt47])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;">Efficiency</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_23" onclick="click_table_custom(_table87_opt_cust_23, '_table87', [_table87_opt44, _table87_opt46, _table87_opt48])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;">Potential Speed-Up</span>
+<hr>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_25" onclick="click_table_custom(_table87_opt_cust_25, '_table87', [_table87_opt5, _table87_opt8, _table87_opt11, _table87_opt14, _table87_opt17, _table87_opt20, _table87_opt23, _table87_opt26, _table87_opt34, _table87_opt43, _table87_opt44])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked >Run 0</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_26" onclick="click_table_custom(_table87_opt_cust_26, '_table87', [_table87_opt6, _table87_opt9, _table87_opt12, _table87_opt15, _table87_opt18, _table87_opt21, _table87_opt24, _table87_opt27, _table87_opt35, _table87_opt45, _table87_opt46])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked >Run 1</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table87_opt_cust_27" onclick="click_table_custom(_table87_opt_cust_27, '_table87', [_table87_opt7, _table87_opt10, _table87_opt13, _table87_opt16, _table87_opt19, _table87_opt22, _table87_opt25, _table87_opt28, _table87_opt36, _table87_opt47, _table87_opt48])" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked >Run 2</span>
+</form></div>
+</div></div><div style="overflow:auto;">
+<input class='downloadCSVButton' id='save_button_87' type='button' value='Download table as CSV' onclick='downloadFileAsCSV(_fixed_table_87)' />
+<table class="_fixed_table" id="_fixed_table_87"><tr><th class="_freezed_row  _left _freezed_col tooltip-maqao" title="" tooltip_id="43"><span></span>Loop id</th><th class="_freezed_row  tooltip-maqao" title="" tooltip_id="44"><span></span>Source Location</th><th class="_freezed_row  tooltip-maqao" title="" tooltip_id="45"><span></span>Source Function</th><th class="_freezed_row  _table87_opt4 tooltip-maqao" title="" tooltip_id="46"><span></span>Level</th><th class="_freezed_row  _table87_opt5 tooltip-maqao" title="" tooltip_id="47"><span></span>Max Thread Profiled Time / Application Profiled Time results/avx2_512 (%)</th><th class="_freezed_row  _table87_opt6 tooltip-maqao" title="" tooltip_id="48"><span></span>Max Thread Profiled Time / Application Profiled Time results/avx2_1024 (%)</th><th class="_freezed_row  _table87_opt7 tooltip-maqao" title="" tooltip_id="49"><span></span>Max Thread Profiled Time / Application Profiled Time results/avx2_4096 (%)</th><th class="_freezed_row  _table87_opt8 tooltip-maqao" title="" tooltip_id="50"><span></span>Exclusive Coverage results/avx2_512 (%)</th><th class="_freezed_row  _table87_opt9 tooltip-maqao" title="" tooltip_id="51"><span></span>Exclusive Coverage results/avx2_1024 (%)</th><th class="_freezed_row  _table87_opt10 tooltip-maqao" title="" tooltip_id="52"><span></span>Exclusive Coverage results/avx2_4096 (%)</th><th class="_freezed_row  _table87_opt11 _tcol_hidden tooltip-maqao" title="" tooltip_id="53"><span></span>Inclusive Coverage results/avx2_512 (%)</th><th class="_freezed_row  _table87_opt12 _tcol_hidden tooltip-maqao" title="" tooltip_id="54"><span></span>Inclusive Coverage results/avx2_1024 (%)</th><th class="_freezed_row  _table87_opt13 _tcol_hidden tooltip-maqao" title="" tooltip_id="55"><span></span>Inclusive Coverage results/avx2_4096 (%)</th><th class="_freezed_row  _table87_opt14 tooltip-maqao" title="" tooltip_id="56"><span></span>Max Exclusive Time Over Threads results/avx2_512 (s)</th><th class="_freezed_row  _table87_opt15 tooltip-maqao" title="" tooltip_id="57"><span></span>Max Exclusive Time Over Threads results/avx2_1024 (s)</th><th class="_freezed_row  _table87_opt16 tooltip-maqao" title="" tooltip_id="58"><span></span>Max Exclusive Time Over Threads results/avx2_4096 (s)</th><th class="_freezed_row  _table87_opt17 _tcol_hidden tooltip-maqao" title="" tooltip_id="59"><span></span>Max Inclusive Time Over Threads results/avx2_512 (s)</th><th class="_freezed_row  _table87_opt18 _tcol_hidden tooltip-maqao" title="" tooltip_id="60"><span></span>Max Inclusive Time Over Threads results/avx2_1024 (s)</th><th class="_freezed_row  _table87_opt19 _tcol_hidden tooltip-maqao" title="" tooltip_id="61"><span></span>Max Inclusive Time Over Threads results/avx2_4096 (s)</th><th class="_freezed_row  _table87_opt20 _tcol_hidden tooltip-maqao" title="" tooltip_id="62"><span></span>Exclusive Time w.r.t. Application Profiled Time results/avx2_512 (s)</th><th class="_freezed_row  _table87_opt21 _tcol_hidden tooltip-maqao" title="" tooltip_id="63"><span></span>Exclusive Time w.r.t. Application Profiled Time results/avx2_1024 (s)</th><th class="_freezed_row  _table87_opt22 _tcol_hidden tooltip-maqao" title="" tooltip_id="64"><span></span>Exclusive Time w.r.t. Application Profiled Time results/avx2_4096 (s)</th><th class="_freezed_row  _table87_opt23 _tcol_hidden tooltip-maqao" title="" tooltip_id="65"><span></span>Inclusive Time w.r.t. Application Profiled Time results/avx2_512 (s)</th><th class="_freezed_row  _table87_opt24 _tcol_hidden tooltip-maqao" title="" tooltip_id="66"><span></span>Inclusive Time w.r.t. Application Profiled Time results/avx2_1024 (s)</th><th class="_freezed_row  _table87_opt25 _tcol_hidden tooltip-maqao" title="" tooltip_id="67"><span></span>Inclusive Time w.r.t. Application Profiled Time results/avx2_4096 (s)</th><th class="_freezed_row  _table87_opt26 tooltip-maqao" title="" tooltip_id="68"><span></span>Nb Threads results/avx2_512</th><th class="_freezed_row  _table87_opt27 tooltip-maqao" title="" tooltip_id="69"><span></span>Nb Threads results/avx2_1024</th><th class="_freezed_row  _table87_opt28 tooltip-maqao" title="" tooltip_id="70"><span></span>Nb Threads results/avx2_4096</th><th class="_freezed_row  _table87_opt29 tooltip-maqao" title="" tooltip_id="71"><span></span>Vectorization Ratio (%)</th><th class="_freezed_row  _table87_opt30 tooltip-maqao" title="" tooltip_id="72"><span></span>Vector Length Use (%)</th><th class="_freezed_row  _table87_opt31 _tcol_hidden tooltip-maqao" title="" tooltip_id="73"><span></span>Speedup If No Scalar Integer</th><th class="_freezed_row  _table87_opt32 _tcol_hidden tooltip-maqao" title="" tooltip_id="74"><span></span>Speedup If FP Vectorized</th><th class="_freezed_row  _table87_opt33 _tcol_hidden tooltip-maqao" title="" tooltip_id="75"><span></span>Speedup If Fully Vectorized</th><th class="_freezed_row  _table87_opt34 _tcol_hidden tooltip-maqao" title="" tooltip_id="76"><span></span>Speedup If Perfect Load Balancing results/avx2_512</th><th class="_freezed_row  _table87_opt35 _tcol_hidden tooltip-maqao" title="" tooltip_id="77"><span></span>Speedup If Perfect Load Balancing results/avx2_1024</th><th class="_freezed_row  _table87_opt36 _tcol_hidden tooltip-maqao" title="" tooltip_id="78"><span></span>Speedup If Perfect Load Balancing results/avx2_4096</th><th class="_freezed_row  _table87_opt37 _tcol_hidden"><span></span>Stride 0</th><th class="_freezed_row  _table87_opt38 _tcol_hidden"><span></span>Stride 1</th><th class="_freezed_row  _table87_opt39 _tcol_hidden"><span></span>Stride n</th><th class="_freezed_row  _table87_opt40 _tcol_hidden"><span></span>Stride Unknown</th><th class="_freezed_row  _table87_opt41 _tcol_hidden"><span></span>Stride Indirect</th><th class="_freezed_row  _table87_opt42 _tcol_hidden"><span></span>Array Access Efficiency</th><th class="_freezed_row  _table87_opt43 _tcol_hidden tooltip-maqao" title="" tooltip_id="79"><span></span>(results/avx2_512) Efficiency</th><th class="_freezed_row  _table87_opt44 _tcol_hidden tooltip-maqao" title="" tooltip_id="80"><span></span>(results/avx2_512) Potential Speed-Up (%)</th><th class="_freezed_row  _table87_opt45 _tcol_hidden tooltip-maqao" title="" tooltip_id="81"><span></span>(results/avx2_1024) Efficiency</th><th class="_freezed_row  _table87_opt46 _tcol_hidden tooltip-maqao" title="" tooltip_id="82"><span></span>(results/avx2_1024) Potential Speed-Up (%)</th><th class="_freezed_row  _table87_opt47 _tcol_hidden tooltip-maqao" title="" tooltip_id="83"><span></span>(results/avx2_4096) Efficiency</th><th class="_freezed_row  _table87_opt48 _tcol_hidden tooltip-maqao" title="" tooltip_id="84"><span></span>(results/avx2_4096) Potential Speed-Up (%)</th></tr><tr id="_tr_87_1"  ondblclick="_action_61(this,1,-1, 'loops/stencil_maqao_7.html');"  style="cursor:pointer;"><td id="_td_87_1_1"  data-_i="1" data-_j="1"  data-_p = "stencil_maqao_7"  class=" _left _freezed_col  _centered" >7</td><td id="_td_87_1_2"  data-_i="1" data-_j="2"  data-_p = "stencil_maqao_7"  style="word-break:break-all;" ><span class="tooltip-maqao" title="" tooltip_id="85" >stencil_maqao - avxintrin.h:133-855 [...]</span></td><td id="_td_87_1_3"  data-_i="1" data-_j="3"  data-_p = "stencil_maqao_7"  style="word-break:break-all;" >main</td><td id="_td_87_1_4"  data-_i="1" data-_j="4"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt4" >Innermost</td><td id="_td_87_1_5"  data-_i="1" data-_j="5"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt5" >48.66</td><td id="_td_87_1_6"  data-_i="1" data-_j="6"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt6" >48.99</td><td id="_td_87_1_7"  data-_i="1" data-_j="7"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt7" >22.81</td><td id="_td_87_1_8"  data-_i="1" data-_j="8"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt8"  style="background:#F23E23;" >57.14</td><td id="_td_87_1_9"  data-_i="1" data-_j="9"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt9"  style="background:#F23E23;" >50.00</td><td id="_td_87_1_10"  data-_i="1" data-_j="10"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt10"  style="background:#E14A3B;" >22.99</td><td id="_td_87_1_11"  data-_i="1" data-_j="11"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt11 _tcol_hidden" >57.14</td><td id="_td_87_1_12"  data-_i="1" data-_j="12"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt12 _tcol_hidden" >50.00</td><td id="_td_87_1_13"  data-_i="1" data-_j="13"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt13 _tcol_hidden" >22.99</td><td id="_td_87_1_14"  data-_i="1" data-_j="14"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt14"  style="background:#C69E3B;" >0.02</td><td id="_td_87_1_15"  data-_i="1" data-_j="15"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt15"  style="background:#C69E3B;" >0.07</td><td id="_td_87_1_16"  data-_i="1" data-_j="16"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt16" >1.22</td><td id="_td_87_1_17"  data-_i="1" data-_j="17"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt17 _tcol_hidden" >0.02</td><td id="_td_87_1_18"  data-_i="1" data-_j="18"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt18 _tcol_hidden" >0.07</td><td id="_td_87_1_19"  data-_i="1" data-_j="19"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt19 _tcol_hidden" >1.22</td><td id="_td_87_1_20"  data-_i="1" data-_j="20"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt20 _tcol_hidden" >0.02</td><td id="_td_87_1_21"  data-_i="1" data-_j="21"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt21 _tcol_hidden" >0.07</td><td id="_td_87_1_22"  data-_i="1" data-_j="22"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt22 _tcol_hidden" >1.22</td><td id="_td_87_1_23"  data-_i="1" data-_j="23"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt23 _tcol_hidden" >0.02</td><td id="_td_87_1_24"  data-_i="1" data-_j="24"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt24 _tcol_hidden" >0.07</td><td id="_td_87_1_25"  data-_i="1" data-_j="25"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt25 _tcol_hidden" >1.22</td><td id="_td_87_1_26"  data-_i="1" data-_j="26"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt26" >1</td><td id="_td_87_1_27"  data-_i="1" data-_j="27"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt27" >1</td><td id="_td_87_1_28"  data-_i="1" data-_j="28"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt28" >1</td><td id="_td_87_1_29"  data-_i="1" data-_j="29"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt29"  style="background:#66cc00" >100</td><td id="_td_87_1_30"  data-_i="1" data-_j="30"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt30"  style="background:#66cc00" >100</td><td id="_td_87_1_31"  data-_i="1" data-_j="31"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt31 _tcol_hidden" >1</td><td id="_td_87_1_32"  data-_i="1" data-_j="32"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt32 _tcol_hidden" >1</td><td id="_td_87_1_33"  data-_i="1" data-_j="33"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt33 _tcol_hidden" >1</td><td id="_td_87_1_34"  data-_i="1" data-_j="34"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt34 _tcol_hidden" >1</td><td id="_td_87_1_35"  data-_i="1" data-_j="35"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt35 _tcol_hidden" >1</td><td id="_td_87_1_36"  data-_i="1" data-_j="36"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt36 _tcol_hidden" >1</td><td id="_td_87_1_37"  data-_i="1" data-_j="37"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt37 _tcol_hidden" >1</td><td id="_td_87_1_38"  data-_i="1" data-_j="38"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt38 _tcol_hidden" >1</td><td id="_td_87_1_39"  data-_i="1" data-_j="39"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt39 _tcol_hidden" >0</td><td id="_td_87_1_40"  data-_i="1" data-_j="40"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt40 _tcol_hidden" >0</td><td id="_td_87_1_41"  data-_i="1" data-_j="41"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt41 _tcol_hidden" >0</td><td id="_td_87_1_42"  data-_i="1" data-_j="42"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt42 _tcol_hidden" >100.00</td><td id="_td_87_1_43"  data-_i="1" data-_j="43"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt43 _tcol_hidden"  style="background:#579619;" >1</td><td id="_td_87_1_44"  data-_i="1" data-_j="44"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt44 _tcol_hidden"  style="background:#458B00;" >0</td><td id="_td_87_1_45"  data-_i="1" data-_j="45"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt45 _tcol_hidden"  style="background:#B75541;" >0.29</td><td id="_td_87_1_46"  data-_i="1" data-_j="46"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt46 _tcol_hidden"  style="background:#B75541;" >35.71</td><td id="_td_87_1_47"  data-_i="1" data-_j="47"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt47 _tcol_hidden"  style="background:#A52B12;" >0.02</td><td id="_td_87_1_48"  data-_i="1" data-_j="48"  data-_p = "stencil_maqao_7"  class=" _centered _table87_opt48 _tcol_hidden"  style="background:#B8860B;" >22.61</td></tr>
+<tr id="_tr_87_2"  ondblclick="_action_61(this,2,-1, 'loops/stencil_maqao_5.html');"  style="cursor:pointer;"><td id="_td_87_2_1"  data-_i="2" data-_j="1"  data-_p = "stencil_maqao_5"  class=" _left _freezed_col  _centered" >5</td><td id="_td_87_2_2"  data-_i="2" data-_j="2"  data-_p = "stencil_maqao_5"  style="word-break:break-all;" ><span class="tooltip-maqao" title="" tooltip_id="86" >stencil_maqao - avxintrin.h:133-855 [...]</span></td><td id="_td_87_2_3"  data-_i="2" data-_j="3"  data-_p = "stencil_maqao_5"  style="word-break:break-all;" >main</td><td id="_td_87_2_4"  data-_i="2" data-_j="4"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt4" >InBetween</td><td id="_td_87_2_5"  data-_i="2" data-_j="5"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt5" >12.17</td><td id="_td_87_2_6"  data-_i="2" data-_j="6"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt6" >3.50</td><td id="_td_87_2_7"  data-_i="2" data-_j="7"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt7" >1.22</td><td id="_td_87_2_8"  data-_i="2" data-_j="8"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt8"  style="background:#D05652;" >14.29</td><td id="_td_87_2_9"  data-_i="2" data-_j="9"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt9"  style="background:#947FA5;" >3.57</td><td id="_td_87_2_10"  data-_i="2" data-_j="10"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt10"  style="background:#947FA5;" >1.23</td><td id="_td_87_2_11"  data-_i="2" data-_j="11"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt11 _tcol_hidden" >71.43</td><td id="_td_87_2_12"  data-_i="2" data-_j="12"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt12 _tcol_hidden" >53.57</td><td id="_td_87_2_13"  data-_i="2" data-_j="13"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt13 _tcol_hidden" >24.22</td><td id="_td_87_2_14"  data-_i="2" data-_j="14"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt14"  style="background:#A52B12;" >0.00</td><td id="_td_87_2_15"  data-_i="2" data-_j="15"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt15"  style="background:#A52B12;" >0.00</td><td id="_td_87_2_16"  data-_i="2" data-_j="16"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt16"  style="background:#C69E3B;" >0.07</td><td id="_td_87_2_17"  data-_i="2" data-_j="17"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt17 _tcol_hidden" >0.03</td><td id="_td_87_2_18"  data-_i="2" data-_j="18"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt18 _tcol_hidden" >0.08</td><td id="_td_87_2_19"  data-_i="2" data-_j="19"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt19 _tcol_hidden" >1.28</td><td id="_td_87_2_20"  data-_i="2" data-_j="20"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt20 _tcol_hidden" >0.00</td><td id="_td_87_2_21"  data-_i="2" data-_j="21"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt21 _tcol_hidden" >0.00</td><td id="_td_87_2_22"  data-_i="2" data-_j="22"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt22 _tcol_hidden" >0.07</td><td id="_td_87_2_23"  data-_i="2" data-_j="23"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt23 _tcol_hidden" >0.03</td><td id="_td_87_2_24"  data-_i="2" data-_j="24"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt24 _tcol_hidden" >0.08</td><td id="_td_87_2_25"  data-_i="2" data-_j="25"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt25 _tcol_hidden" >1.28</td><td id="_td_87_2_26"  data-_i="2" data-_j="26"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt26" >1</td><td id="_td_87_2_27"  data-_i="2" data-_j="27"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt27" >1</td><td id="_td_87_2_28"  data-_i="2" data-_j="28"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt28" >1</td><td id="_td_87_2_29"  data-_i="2" data-_j="29"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt29"  style="background:#FF3333" >0.59</td><td id="_td_87_2_30"  data-_i="2" data-_j="30"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt30"  style="background:#FF3333" >12.74</td><td id="_td_87_2_31"  data-_i="2" data-_j="31"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt31 _tcol_hidden" >1.08</td><td id="_td_87_2_32"  data-_i="2" data-_j="32"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt32 _tcol_hidden"  style="background:#FF950E" >3.47</td><td id="_td_87_2_33"  data-_i="2" data-_j="33"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt33 _tcol_hidden"  style="background:#FF950E" >8.49</td><td id="_td_87_2_34"  data-_i="2" data-_j="34"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt34 _tcol_hidden" >1</td><td id="_td_87_2_35"  data-_i="2" data-_j="35"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt35 _tcol_hidden" >1</td><td id="_td_87_2_36"  data-_i="2" data-_j="36"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt36 _tcol_hidden" >1</td><td id="_td_87_2_37"  data-_i="2" data-_j="37"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt37 _tcol_hidden" >NA</td><td id="_td_87_2_38"  data-_i="2" data-_j="38"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt38 _tcol_hidden" >NA</td><td id="_td_87_2_39"  data-_i="2" data-_j="39"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt39 _tcol_hidden" >NA</td><td id="_td_87_2_40"  data-_i="2" data-_j="40"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt40 _tcol_hidden" >NA</td><td id="_td_87_2_41"  data-_i="2" data-_j="41"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt41 _tcol_hidden" >NA</td><td id="_td_87_2_42"  data-_i="2" data-_j="42"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt42 _tcol_hidden" >0.00</td><td id="_td_87_2_43"  data-_i="2" data-_j="43"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt43 _tcol_hidden"  style="background:#579619;" >1</td><td id="_td_87_2_44"  data-_i="2" data-_j="44"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt44 _tcol_hidden"  style="background:#458B00;" >0</td><td id="_td_87_2_45"  data-_i="2" data-_j="45"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt45 _tcol_hidden"  style="background:#579619;" >1</td><td id="_td_87_2_46"  data-_i="2" data-_j="46"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt46 _tcol_hidden"  style="background:#458B00;" >0</td><td id="_td_87_2_47"  data-_i="2" data-_j="47"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt47 _tcol_hidden"  style="background:#A52B12;" >0.08</td><td id="_td_87_2_48"  data-_i="2" data-_j="48"  data-_p = "stencil_maqao_5"  class=" _centered _table87_opt48 _tcol_hidden"  style="background:#D4B66C;" >1.14</td></tr>
+<tr id="_tr_87_3"  ondblclick="_action_61(this,3,-1, 'loops/stencil_maqao_17.html');"  style="cursor:pointer;"><td id="_td_87_3_1"  data-_i="3" data-_j="1"  data-_p = "stencil_maqao_17"  class=" _left _freezed_col  _centered" >17</td><td id="_td_87_3_2"  data-_i="3" data-_j="2"  data-_p = "stencil_maqao_17"  style="word-break:break-all;" >stencil_maqao - stencil_maqao.c:338-341</td><td id="_td_87_3_3"  data-_i="3" data-_j="3"  data-_p = "stencil_maqao_17"  style="word-break:break-all;" >main</td><td id="_td_87_3_4"  data-_i="3" data-_j="4"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt4" >Innermost</td><td id="_td_87_3_5"  data-_i="3" data-_j="5"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt5" >0.00</td><td id="_td_87_3_6"  data-_i="3" data-_j="6"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt6" >7.00</td><td id="_td_87_3_7"  data-_i="3" data-_j="7"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt7" >0.66</td><td id="_td_87_3_8"  data-_i="3" data-_j="8"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt8"  style="background:#7B90C8;" >0.00</td><td id="_td_87_3_9"  data-_i="3" data-_j="9"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt9"  style="background:#B66776;" >7.14</td><td id="_td_87_3_10"  data-_i="3" data-_j="10"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt10"  style="background:#7B90C8;" >0.66</td><td id="_td_87_3_11"  data-_i="3" data-_j="11"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt11 _tcol_hidden" >0.00</td><td id="_td_87_3_12"  data-_i="3" data-_j="12"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt12 _tcol_hidden" >7.14</td><td id="_td_87_3_13"  data-_i="3" data-_j="13"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt13 _tcol_hidden" >0.66</td><td id="_td_87_3_14"  data-_i="3" data-_j="14"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt14"  style="background:#A52B12;" >0.00</td><td id="_td_87_3_15"  data-_i="3" data-_j="15"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt15"  style="background:#A52B12;" >0.01</td><td id="_td_87_3_16"  data-_i="3" data-_j="16"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt16"  style="background:#C69E3B;" >0.04</td><td id="_td_87_3_17"  data-_i="3" data-_j="17"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt17 _tcol_hidden" >0.00</td><td id="_td_87_3_18"  data-_i="3" data-_j="18"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt18 _tcol_hidden" >0.01</td><td id="_td_87_3_19"  data-_i="3" data-_j="19"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt19 _tcol_hidden" >0.04</td><td id="_td_87_3_20"  data-_i="3" data-_j="20"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt20 _tcol_hidden" >0.00</td><td id="_td_87_3_21"  data-_i="3" data-_j="21"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt21 _tcol_hidden" >0.01</td><td id="_td_87_3_22"  data-_i="3" data-_j="22"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt22 _tcol_hidden" >0.04</td><td id="_td_87_3_23"  data-_i="3" data-_j="23"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt23 _tcol_hidden" >0.00</td><td id="_td_87_3_24"  data-_i="3" data-_j="24"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt24 _tcol_hidden" >0.01</td><td id="_td_87_3_25"  data-_i="3" data-_j="25"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt25 _tcol_hidden" >0.04</td><td id="_td_87_3_26"  data-_i="3" data-_j="26"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt26" >0</td><td id="_td_87_3_27"  data-_i="3" data-_j="27"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt27" >1</td><td id="_td_87_3_28"  data-_i="3" data-_j="28"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt28" >1</td><td id="_td_87_3_29"  data-_i="3" data-_j="29"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt29"  style="background:#FF3333" >16.67</td><td id="_td_87_3_30"  data-_i="3" data-_j="30"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt30"  style="background:#FF3333" >18.75</td><td id="_td_87_3_31"  data-_i="3" data-_j="31"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt31 _tcol_hidden"  style="background:#FFCC99" >1.22</td><td id="_td_87_3_32"  data-_i="3" data-_j="32"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt32 _tcol_hidden"  style="background:#FFCC99" >1.83</td><td id="_td_87_3_33"  data-_i="3" data-_j="33"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt33 _tcol_hidden"  style="background:#FF950E" >8</td><td id="_td_87_3_34"  data-_i="3" data-_j="34"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt34 _tcol_hidden" >0</td><td id="_td_87_3_35"  data-_i="3" data-_j="35"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt35 _tcol_hidden" >1</td><td id="_td_87_3_36"  data-_i="3" data-_j="36"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt36 _tcol_hidden" >1</td><td id="_td_87_3_37"  data-_i="3" data-_j="37"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt37 _tcol_hidden" >2</td><td id="_td_87_3_38"  data-_i="3" data-_j="38"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt38 _tcol_hidden" >1</td><td id="_td_87_3_39"  data-_i="3" data-_j="39"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt39 _tcol_hidden" >0</td><td id="_td_87_3_40"  data-_i="3" data-_j="40"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt40 _tcol_hidden" >0</td><td id="_td_87_3_41"  data-_i="3" data-_j="41"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt41 _tcol_hidden" >0</td><td id="_td_87_3_42"  data-_i="3" data-_j="42"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt42 _tcol_hidden" >100.00</td><td id="_td_87_3_43"  data-_i="3" data-_j="43"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt43 _tcol_hidden" ></td><td id="_td_87_3_44"  data-_i="3" data-_j="44"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt44 _tcol_hidden" ></td><td id="_td_87_3_45"  data-_i="3" data-_j="45"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt45 _tcol_hidden"  style="background:#579619;" >1</td><td id="_td_87_3_46"  data-_i="3" data-_j="46"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt46 _tcol_hidden"  style="background:#458B00;" >0</td><td id="_td_87_3_47"  data-_i="3" data-_j="47"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt47 _tcol_hidden"  style="background:#579619;" >1</td><td id="_td_87_3_48"  data-_i="3" data-_j="48"  data-_p = "stencil_maqao_17"  class=" _centered _table87_opt48 _tcol_hidden"  style="background:#458B00;" >0</td></tr>
+</table></div>
+</div><script>
+function _action_61 (obj, i, j, p){open(""+p+"", "_self");}
+</script>
+<style>
+.menu {
+width: 250px;
+  color: var(--cntxt_menu_font);
+  z-index: 4;
+  box-shadow: 0 4px 5px 3px rgba(0, 0, 0, 0.2);
+  position: fixed;
+  display: none;
+  transition: 0.2s display ease-in;
+  background-color: var(--cntxt_menu_background);
+}
+.menu-options {
+  list-style: none;
+  padding: 0px 0;
+  z-index: 1;
+  font-weight: 500;
+  z-index: 1;
+  font-size: 14px;
+  padding: 2px 10px 2px 10px;
+  cursor: pointer;
+  color: var(--cntxt_menu_font);
+}
+.menu-option:hover {
+  background: var(--cntxt_menu_background_over);
+}
+</style>
+<div class="menu" data-visible=false id="mctxMenu4">
+  <ul class="menu-options">
+<li class="menu-option" id="mctxMenu4_1" onclick="_action_62('_p', '_p4_1')" oncontextmenu="_action_62('_p', '_p4_1')" >Load Distribution</li>
+<li class="menu-option" id="mctxMenu4_2" onclick="_action_63('_p', '_p4_2')" oncontextmenu="_action_63('_p', '_p4_2')" >Sorted Load Distribution</li>
+<li class="menu-option" id="mctxMenu4_3" onclick="_action_64('_p', '_p4_3')" oncontextmenu="_action_64('_p', '_p4_3')" >Load Distribution All Threads</li>
+<li class="menu-option" id="mctxMenu4_4" onclick="_action_65('_p', '_p4_4')" oncontextmenu="_action_65('_p', '_p4_4')" >Scalability Report</li>
+<li class="menu-option" id="mctxMenu4_5" onclick="_action_66('_p', '_p4_5')" oncontextmenu="_action_66('_p', '_p4_5')" >Callchains</li>
+<li class="menu-option" id="mctxMenu4_6" onclick="_action_67('_p', '_p4_6')" oncontextmenu="_action_67('_p', '_p4_6')" >Static Analysis</li>
+<li class="menu-option" id="mctxMenu4_7" onclick="_action_68('_p', '_p4_7')" oncontextmenu="_action_68('_p', '_p4_7')" >Open report in a new tab</li>
+  </ul>
+</div>
+<script>
+function toggleMenu_87 (menu, command) {
+  menu.style.display = command === "show" ? "block" : "none";
+  if (menu.style.display == "block") {
+    menu.dataset.visible = true;
+  }
+  else {
+    menu.dataset.visible = false;
+    if (_previous_elem != null) {
+      _previous_elem.parentNode.classList.remove ("selected-context");
+    }
+  }
+}
+const setPosition_87 = (menu, { top, left }) => {
+  menu.style.left = `${left}px`;
+  menu.style.top = `${top}px`;
+  toggleMenu_87(menu, "show");
+};
+var _global_elem = null;
+var _previous_elem = null;
+var _ids;
+var _current_menu = null;
+
+document.addEventListener("click", e => {
+  if (_current_menu != null && _current_menu.dataset.visible) {
+    toggleMenu_87 (_current_menu, "hide");
+    _current_menu = null;
+  }
+});
+document.getElementById("mctxMenu4").addEventListener('contextmenu', event => event.preventDefault());
+
+let _ids_87_4 = ["_tr_87_1", "_tr_87_2", "_tr_87_3"];
+for (var i = 0; i < _ids_87_4.length; i++) {
+  var elem = document.getElementById(_ids_87_4[i]);
+  elem.addEventListener("contextmenu", e => {
+    e.preventDefault();
+    _global_elem = event.target || event.srcElement;
+    if (_global_elem.nodeName == "SPAN") {
+       _global_elem = _global_elem.parentNode;
+    }
+    const origin = {
+      left: e.clientX, top: e.clientY
+    };
+    if (_current_menu != null && _current_menu.dataset.visible) {
+      toggleMenu_87 (_current_menu, "hide");
+      _current_menu = null;
+    }
+    _previous_elem = _global_elem;    var menu = document.getElementById("mctxMenu4");
+    if (menu != null) {
+      _current_menu = menu;
+      setPosition_87(menu, origin);
+      _global_elem.parentNode.classList.add ("selected-context");
+    }
+    return false;
+  });
+}
+function _action_62 (p, pm){document.getElementById("maqao_modal-body").innerHTML="<object id=\"maqao_modal-body_content\" type=\"text/html\" data=\"modals/"+_global_elem.dataset._p+".html?mode=loadbal\"></object>";var modal = document.getElementById('MaqaoModal');modal.style.display = "block";}
+function _action_63 (p, pm){document.getElementById("maqao_modal-body").innerHTML="<object id=\"maqao_modal-body_content\" type=\"text/html\" data=\"modals/"+_global_elem.dataset._p+".html?mode=loadbal_sorted\"></object>";var modal = document.getElementById('MaqaoModal');modal.style.display = "block";}
+function _action_64 (p, pm){document.getElementById("maqao_modal-body").innerHTML="<object id=\"maqao_modal-body_content\" type=\"text/html\" data=\"modals/"+_global_elem.dataset._p+".html?mode=loadbal_all\"></object>";var modal = document.getElementById('MaqaoModal');modal.style.display = "block";}
+function _action_65 (p, pm){document.getElementById("maqao_modal-body").innerHTML="<object id=\"maqao_modal-body_content\" type=\"text/html\" data=\"modals/"+_global_elem.dataset._p+".html?mode=scalability\"></object>";var modal = document.getElementById('MaqaoModal');modal.style.display = "block";}
+function _action_66 (p, pm){document.getElementById("maqao_modal-body").innerHTML="<object id=\"maqao_modal-body_content\" type=\"text/html\" data=\"modals/"+_global_elem.dataset._p+".html?mode=callchains\"></object>";var modal = document.getElementById('MaqaoModal');modal.style.display = "block";}
+function _action_67 (p, pm){document.getElementById("maqao_modal-body").innerHTML="<object id=\"maqao_modal-body_content\" type=\"text/html\" data=\"modals/"+_global_elem.dataset._p+".html?mode=static\"></object>";var modal = document.getElementById('MaqaoModal');modal.style.display = "block";}
+function _action_68 (p, pm){open("loops/"+_global_elem.dataset._p+".html");}
+</script>
+<script>
+var list_opts_table87 = ['_table87_opt4','_table87_opt5','_table87_opt6','_table87_opt7','_table87_opt8','_table87_opt9','_table87_opt10','_table87_opt11','_table87_opt12','_table87_opt13','_table87_opt14','_table87_opt15','_table87_opt16','_table87_opt17','_table87_opt18','_table87_opt19','_table87_opt20','_table87_opt21','_table87_opt22','_table87_opt23','_table87_opt24','_table87_opt25','_table87_opt26','_table87_opt27','_table87_opt28','_table87_opt29','_table87_opt30','_table87_opt31','_table87_opt32','_table87_opt33','_table87_opt34','_table87_opt35','_table87_opt36','_table87_opt37','_table87_opt38','_table87_opt39','_table87_opt40','_table87_opt41','_table87_opt42','_table87_opt43','_table87_opt44','_table87_opt45','_table87_opt46','_table87_opt47','_table87_opt48','_table87_opt_cust_1','_table87_opt_cust_2','_table87_opt_cust_3','_table87_opt_cust_4','_table87_opt_cust_5','_table87_opt_cust_6','_table87_opt_cust_7','_table87_opt_cust_8','_table87_opt_cust_9','_table87_opt_cust_10','_table87_opt_cust_11','_table87_opt_cust_12','_table87_opt_cust_13','_table87_opt_cust_14','_table87_opt_cust_15','_table87_opt_cust_16','_table87_opt_cust_17','_table87_opt_cust_18','_table87_opt_cust_19','_table87_opt_cust_20','_table87_opt_cust_21','_table87_opt_cust_22','_table87_opt_cust_23','_table87_opt_cust_25','_table87_opt_cust_26','_table87_opt_cust_27','_table87_opt_cust_1','_table87_opt_cust_2','_table87_opt_cust_3','_table87_opt_cust_4','_table87_opt_cust_5','_table87_opt_cust_6','_table87_opt_cust_7','_table87_opt_cust_8','_table87_opt_cust_9','_table87_opt_cust_10','_table87_opt_cust_11','_table87_opt_cust_12','_table87_opt_cust_13','_table87_opt_cust_14','_table87_opt_cust_15','_table87_opt_cust_16','_table87_opt_cust_17','_table87_opt_cust_18','_table87_opt_cust_19','_table87_opt_cust_20','_table87_opt_cust_21','_table87_opt_cust_22','_table87_opt_cust_23','_table87_opt_cust_24','_table87_opt_cust_25','_table87_opt_cust_26','_table87_opt_cust_27',];
+function __reset_checkboxes_table87 () {
+  var displayed_columns = [{id:"_table87_opt1", value:true}, {id:"_table87_opt2", value:true}, {id:"_table87_opt3", value:true}, {id:"_table87_opt4", value:true}, {id:"_table87_opt5", value:true}, {id:"_table87_opt6", value:true}, {id:"_table87_opt7", value:true}, {id:"_table87_opt8", value:true}, {id:"_table87_opt9", value:true}, {id:"_table87_opt10", value:true}, {id:"_table87_opt11", value:false}, {id:"_table87_opt12", value:false}, {id:"_table87_opt13", value:false}, {id:"_table87_opt14", value:true}, {id:"_table87_opt15", value:true}, {id:"_table87_opt16", value:true}, {id:"_table87_opt17", value:false}, {id:"_table87_opt18", value:false}, {id:"_table87_opt19", value:false}, {id:"_table87_opt20", value:false}, {id:"_table87_opt21", value:false}, {id:"_table87_opt22", value:false}, {id:"_table87_opt23", value:false}, {id:"_table87_opt24", value:false}, {id:"_table87_opt25", value:false}, {id:"_table87_opt26", value:true}, {id:"_table87_opt27", value:true}, {id:"_table87_opt28", value:true}, {id:"_table87_opt29", value:true}, {id:"_table87_opt30", value:true}, {id:"_table87_opt31", value:false}, {id:"_table87_opt32", value:false}, {id:"_table87_opt33", value:false}, {id:"_table87_opt34", value:false}, {id:"_table87_opt35", value:false}, {id:"_table87_opt36", value:false}, {id:"_table87_opt37", value:false}, {id:"_table87_opt38", value:false}, {id:"_table87_opt39", value:false}, {id:"_table87_opt40", value:false}, {id:"_table87_opt41", value:false}, {id:"_table87_opt42", value:false}, {id:"_table87_opt43", value:false}, {id:"_table87_opt44", value:false}, {id:"_table87_opt45", value:false}, {id:"_table87_opt46", value:false}, {id:"_table87_opt47", value:false}, {id:"_table87_opt48", value:false}];
+  // Update initial state using localStorage
+  for (var i = 0; i < displayed_columns.length; i++) {
+    var dcol = displayed_columns[i];
+    var val = localStorage.getItem (dcol.id);
+    if (val) {
+      dcol.value = (val === "true");
+    }
+    var obj = document.getElementById(dcol.id);
+    if (obj) {
+      if (dcol.value == true) {
+        obj.checked = true;
+      }
+      else {
+        obj.checked = false;
+      }
+    }
+  }
+  // Update table
+  var table = document.getElementById("_fixed_table_87");
+  for (let i in table.rows) {
+    let row = table.rows[i]
+    for (let j in row.cells) {
+      let col = row.cells[j]
+      if (col.classList) {
+        if (displayed_columns[j].value == true) {
+          col.classList.remove("_tcol_hidden");
+        }
+        else {
+          col.classList.add("_tcol_hidden");
+        }
+      }
+    }
+  }
+  {
+    var value = localStorage.getItem("_table87_opt_all");
+    if (value) {
+      var obj = document.getElementById ("_table87_opt_all");
+      if (obj) {
+        obj.value = value;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_1");
+    var sel         = document.getElementById("_table87_opt_cust_1");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_2");
+    var sel         = document.getElementById("_table87_opt_cust_2");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_3");
+    var sel         = document.getElementById("_table87_opt_cust_3");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_4");
+    var sel         = document.getElementById("_table87_opt_cust_4");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_5");
+    var sel         = document.getElementById("_table87_opt_cust_5");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_6");
+    var sel         = document.getElementById("_table87_opt_cust_6");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_7");
+    var sel         = document.getElementById("_table87_opt_cust_7");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_8");
+    var sel         = document.getElementById("_table87_opt_cust_8");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_9");
+    var sel         = document.getElementById("_table87_opt_cust_9");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_10");
+    var sel         = document.getElementById("_table87_opt_cust_10");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_11");
+    var sel         = document.getElementById("_table87_opt_cust_11");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_12");
+    var sel         = document.getElementById("_table87_opt_cust_12");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_13");
+    var sel         = document.getElementById("_table87_opt_cust_13");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_14");
+    var sel         = document.getElementById("_table87_opt_cust_14");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_15");
+    var sel         = document.getElementById("_table87_opt_cust_15");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_16");
+    var sel         = document.getElementById("_table87_opt_cust_16");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_17");
+    var sel         = document.getElementById("_table87_opt_cust_17");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_18");
+    var sel         = document.getElementById("_table87_opt_cust_18");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_19");
+    var sel         = document.getElementById("_table87_opt_cust_19");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_20");
+    var sel         = document.getElementById("_table87_opt_cust_20");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_21");
+    var sel         = document.getElementById("_table87_opt_cust_21");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_22");
+    var sel         = document.getElementById("_table87_opt_cust_22");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_23");
+    var sel         = document.getElementById("_table87_opt_cust_23");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_24");
+    var sel         = document.getElementById("_table87_opt_cust_24");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_25");
+    var sel         = document.getElementById("_table87_opt_cust_25");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_26");
+    var sel         = document.getElementById("_table87_opt_cust_26");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  {
+    var checked     = localStorage.getItem("_table87_opt_cust_27");
+    var sel         = document.getElementById("_table87_opt_cust_27");
+    if (sel && checked) {
+      let v = (checked === "true");
+      if (v == true) {
+        sel.checked = true;
+      }
+      else {
+        sel.checked = false;
+      }
+    }
+  }
+  _check_all_checkbox_ ("_table87_opt_all", "list_opts_table87");
+};
+addLoadEvent(function(){
+  __reset_checkboxes_table87 ();
+});
+</script>
+</div></div><script>
+// Function called to check / uncheck all modules in the filter
+function _onchange_modules (obj) {
+  var inputs = ["_input_check_mod_stencil_maqao", ];
+  if (obj.checked == true) {
+    document.getElementById("_input_check_all_mods_text").innerHTML = "Uncheck all modules";
+    for (var i = 0; i < inputs.length; i++) {
+      document.getElementById(inputs[i]).checked = true;
+    }
+  }
+  else {
+    document.getElementById("_input_check_all_mods_text").innerHTML = "Check all modules";
+    for (var i = 0; i < inputs.length; i++) {
+      document.getElementById(inputs[i]).checked = false;
+    }
+  }
+}
+// Function called to handle filters
+function _upd_table() {
+  var tab     = document.getElementById("_fixed_table_87");
+  var rows    = tab.childNodes[0].rows;
+  var nb_rows = rows.length;
+  var button  = document.getElementById("button_toggle_loop_index");
+  for (var i = 1; i < nb_rows; i++) {
+    var cells = rows[i].cells;
+    if (cells[1].innerHTML != "") {
+       if (document.getElementById("_input_check_all_decan").checked == true
+       &&  cells[0].style.backgroundColor == "") {
+          rows[i].classList.add("_tree_hidden");
+      }
+      else if ((document.getElementById("_input_check_mod_" + cells[1].textContent.replace (/ - .*/g, "")).checked == false)
+      ||  ((button.innerHTML.localeCompare ("Show Full Profile") == 0)
+        && (cells[3].innerHTML.localeCompare("Single") != 0)
+        && (cells[3].innerHTML.localeCompare("Innermost") != 0))) {
+          rows[i].classList.add("_tree_hidden");
+      }
+      else {
+          rows[i].classList.remove("_tree_hidden");
+      }
+    }
+  }
+}
+addLoadEvent(function(){
+  const mapping_opt_optCust = {
+    "_table87_opt4": ["_table87_opt_cust_1",],
+    "_table87_opt5": ["_table87_opt_cust_2",],
+    "_table87_opt6": ["_table87_opt_cust_2",],
+    "_table87_opt7": ["_table87_opt_cust_2",],
+    "_table87_opt8": ["_table87_opt_cust_3",],
+    "_table87_opt9": ["_table87_opt_cust_3",],
+    "_table87_opt10": ["_table87_opt_cust_3",],
+    "_table87_opt11": ["_table87_opt_cust_4",],
+    "_table87_opt12": ["_table87_opt_cust_4",],
+    "_table87_opt13": ["_table87_opt_cust_4",],
+    "_table87_opt14": ["_table87_opt_cust_5",],
+    "_table87_opt15": ["_table87_opt_cust_5",],
+    "_table87_opt16": ["_table87_opt_cust_5",],
+    "_table87_opt17": ["_table87_opt_cust_6",],
+    "_table87_opt18": ["_table87_opt_cust_6",],
+    "_table87_opt19": ["_table87_opt_cust_6",],
+    "_table87_opt20": ["_table87_opt_cust_7",],
+    "_table87_opt21": ["_table87_opt_cust_7",],
+    "_table87_opt22": ["_table87_opt_cust_7",],
+    "_table87_opt23": ["_table87_opt_cust_8",],
+    "_table87_opt24": ["_table87_opt_cust_8",],
+    "_table87_opt25": ["_table87_opt_cust_8",],
+    "_table87_opt26": ["_table87_opt_cust_9",],
+    "_table87_opt27": ["_table87_opt_cust_9",],
+    "_table87_opt28": ["_table87_opt_cust_9",],
+    "_table87_opt29": ["_table87_opt_cust_10",],
+    "_table87_opt30": ["_table87_opt_cust_11",],
+    "_table87_opt31": ["_table87_opt_cust_12",],
+    "_table87_opt32": ["_table87_opt_cust_13",],
+    "_table87_opt33": ["_table87_opt_cust_14",],
+    "_table87_opt34": ["_table87_opt_cust_15",],
+    "_table87_opt35": ["_table87_opt_cust_15",],
+    "_table87_opt36": ["_table87_opt_cust_15",],
+    "_table87_opt37": ["_table87_opt_cust_16",],
+    "_table87_opt38": ["_table87_opt_cust_17",],
+    "_table87_opt39": ["_table87_opt_cust_18",],
+    "_table87_opt40": ["_table87_opt_cust_19",],
+    "_table87_opt41": ["_table87_opt_cust_20",],
+    "_table87_opt42": ["_table87_opt_cust_21",],
+    "_table87_opt43": ["_table87_opt_cust_22",],
+    "_table87_opt44": ["_table87_opt_cust_23",],
+    "_table87_opt45": ["_table87_opt_cust_22",],
+    "_table87_opt46": ["_table87_opt_cust_23",],
+    "_table87_opt47": ["_table87_opt_cust_22",],
+    "_table87_opt48": ["_table87_opt_cust_23",],
+  }
+  const boxs_on  = ["_input_check_all_mods","_input_check_mod_stencil_maqao", ];
+  const boxs_off = ["_input_check_all_decan"];
+  for (let i = 0; i < boxs_on.length; i++) {
+    document.getElementById(boxs_on[i]).checked = true;
+  }
+  for (let i = 0; i < boxs_off.length; i++) {
+    let b = document.getElementById(boxs_off[i]);
+    if (b) {
+      b.checked = false;
+    }
+  }
+  var qs = getQueryStringArray();
+  if (false) {}
+  else if (qs.view && qs.view !== "undefined" && qs.view == "aa_eff") {
+    const table_loops = document.getElementById("_fixed_table_87");
+    for (var i = 0, cell; cell = table_loops.rows[0].cells[i]; i++) {
+      var found = false;
+      if (false) {}
+      else if (cell.textContent == "Array Access Efficiency") {
+        found = true;
+      }
+      var e = document.getElementById("_table87_opt" + (i + 1));
+      if (e != null) {
+        e.checked = found;
+        click_table_menu("_table87_opt" + (i + 1), "_table87_opt_all", "list_opts_table87");
+        for (let j = 0; grpsel = mapping_opt_optCust[e.id][j]; j++) {
+          let ee = document.getElementById(grpsel);
+          if (ee != null) {
+            ee.checked = found;
+            updateLocalStorage(ee.id, found);
+          }
+        }
+      }
+    }
+  }
+  __disable_CSV_generator_buttons (["save_button_87"]);
+});
+function _onresize () {
+  __maqao_legacy_onresize ();
+  var d = document.getElementById ("_fixed_table_87").parentNode;
+  d.style.maxHeight = (window.innerHeight - getPos (d).y - 20)+"px";
+}
+window.onresize = _onresize;
+function toggle_loop_index() {
+  var table = document.getElementById("_fixed_table_87");
+  var button = document.getElementById("button_toggle_loop_index");
+  if (button.innerHTML.localeCompare ("Show Full Profile") == 0) {
+    button.innerHTML = "Show Innermost Profile";
+    for (var i = 1, row; row = table.rows[i]; i++) {
+      var mod = "";
+      if (row.cells[1].children.length == 0) {
+        mod = row.cells[1].innerHTML.replace (/ - .*/g, "");
+      }
+      else {
+        mod = row.cells[1].children[0].innerText.replace (/ - .*/g, "");
+      }
+      if (document.getElementById("_input_check_mod_" + mod).checked == true) {
+        row.classList.remove ("_tree_hidden");
+      }
+    }
+    let level_selector_id = "_table87_opt4";
+    let level_selector = document.getElementById (level_selector_id);
+    if (level_selector && level_selector.checked == false ) {
+       level_selector.checked = true;
+       click_table_menu(level_selector_id, "_table87_opt_all", "list_opts_table87");
+       level_selector.dataset.allLoopsFlag = "true";
+    }
+  }
+  else {
+    button.innerHTML = "Show Full Profile";
+    for (var i = 1, row; row = table.rows[i]; i++) {
+      if (row.cells[3].innerHTML.localeCompare("Single") != 0
+      && row.cells[3].innerHTML.localeCompare("Innermost") != 0) {
+        row.classList.add ("_tree_hidden");
+      }
+    }
+    let level_selector_id = "_table87_opt4";
+    let level_selector = document.getElementById (level_selector_id);
+    if (level_selector && level_selector.checked == true && level_selector.dataset.allLoopsFlag == "true") {
+       level_selector.checked = false;
+       click_table_menu(level_selector_id, "_table87_opt_all", "list_opts_table87");
+       level_selector.dataset.allLoopsFlag = "false";
+    }
+  }
+}
+addLoadEvent(function(){
+  toggle_loop_index();
+  _onresize ();
+});
+function click_table_custom (group_selector, id_root, __params__) {
+  const mapping_opt_optCust = {
+    "_table87_opt4": ["_table87_opt_cust_1",],
+    "_table87_opt5": ["_table87_opt_cust_2","_table87_opt_cust_25",],
+    "_table87_opt6": ["_table87_opt_cust_2","_table87_opt_cust_26",],
+    "_table87_opt7": ["_table87_opt_cust_2","_table87_opt_cust_27",],
+    "_table87_opt8": ["_table87_opt_cust_3","_table87_opt_cust_25",],
+    "_table87_opt9": ["_table87_opt_cust_3","_table87_opt_cust_26",],
+    "_table87_opt10": ["_table87_opt_cust_3","_table87_opt_cust_27",],
+    "_table87_opt11": ["_table87_opt_cust_4","_table87_opt_cust_25",],
+    "_table87_opt12": ["_table87_opt_cust_4","_table87_opt_cust_26",],
+    "_table87_opt13": ["_table87_opt_cust_4","_table87_opt_cust_27",],
+    "_table87_opt14": ["_table87_opt_cust_5","_table87_opt_cust_25",],
+    "_table87_opt15": ["_table87_opt_cust_5","_table87_opt_cust_26",],
+    "_table87_opt16": ["_table87_opt_cust_5","_table87_opt_cust_27",],
+    "_table87_opt17": ["_table87_opt_cust_6","_table87_opt_cust_25",],
+    "_table87_opt18": ["_table87_opt_cust_6","_table87_opt_cust_26",],
+    "_table87_opt19": ["_table87_opt_cust_6","_table87_opt_cust_27",],
+    "_table87_opt20": ["_table87_opt_cust_7","_table87_opt_cust_25",],
+    "_table87_opt21": ["_table87_opt_cust_7","_table87_opt_cust_26",],
+    "_table87_opt22": ["_table87_opt_cust_7","_table87_opt_cust_27",],
+    "_table87_opt23": ["_table87_opt_cust_8","_table87_opt_cust_25",],
+    "_table87_opt24": ["_table87_opt_cust_8","_table87_opt_cust_26",],
+    "_table87_opt25": ["_table87_opt_cust_8","_table87_opt_cust_27",],
+    "_table87_opt26": ["_table87_opt_cust_9","_table87_opt_cust_25",],
+    "_table87_opt27": ["_table87_opt_cust_9","_table87_opt_cust_26",],
+    "_table87_opt28": ["_table87_opt_cust_9","_table87_opt_cust_27",],
+    "_table87_opt29": ["_table87_opt_cust_10",],
+    "_table87_opt30": ["_table87_opt_cust_11",],
+    "_table87_opt31": ["_table87_opt_cust_12",],
+    "_table87_opt32": ["_table87_opt_cust_13",],
+    "_table87_opt33": ["_table87_opt_cust_14",],
+    "_table87_opt34": ["_table87_opt_cust_15","_table87_opt_cust_25",],
+    "_table87_opt35": ["_table87_opt_cust_15","_table87_opt_cust_26",],
+    "_table87_opt36": ["_table87_opt_cust_15","_table87_opt_cust_27",],
+    "_table87_opt37": ["_table87_opt_cust_16",],
+    "_table87_opt38": ["_table87_opt_cust_17",],
+    "_table87_opt39": ["_table87_opt_cust_18",],
+    "_table87_opt40": ["_table87_opt_cust_19",],
+    "_table87_opt41": ["_table87_opt_cust_20",],
+    "_table87_opt42": ["_table87_opt_cust_21",],
+    "_table87_opt43": ["_table87_opt_cust_22","_table87_opt_cust_25",],
+    "_table87_opt44": ["_table87_opt_cust_23","_table87_opt_cust_25",],
+    "_table87_opt45": ["_table87_opt_cust_22","_table87_opt_cust_26",],
+    "_table87_opt46": ["_table87_opt_cust_23","_table87_opt_cust_26",],
+    "_table87_opt47": ["_table87_opt_cust_22","_table87_opt_cust_27",],
+    "_table87_opt48": ["_table87_opt_cust_23","_table87_opt_cust_27",],
+  }
+  for (var i = 0, sel; sel = __params__[i]; i++) {
+    if (group_selector.checked == true) {
+      let is_full_true = true
+      for (var j = 0; grpsel = mapping_opt_optCust[sel.id][j]; j++) {
+        if (!document.getElementById (grpsel).checked) {
+          is_full_true = false;
+        }
+      }
+      if (is_full_true == true) {
+        sel.checked = group_selector.checked;
+        click_table_menu (sel.id);
+      }
+    }
+    else {
+      sel.checked = group_selector.checked;
+      click_table_menu (sel.id);
+    }
+  }
+  updateLocalStorage(group_selector.id, group_selector.checked);
+  _check_all_checkbox_ (id_root + "_opt_all", "list_opts" + id_root);
+}
+</script>
+
+  <div id="MaqaoModal" class="maqao_modal">
+    <div class="maqao_modal-content">
+      <div class="maqao_modal-header">
+        <p id="maqao_modal-title"></p>
+        <span class="maqao_close">&times;</span>
+      </div>
+      <div id="maqao_modal-body" class="maqao_modal-body">
+      </div>
+    </div>
+  </div>
+</div><script>
+var tooltips_texts = ['List of profiled loops. Details about metrics can be obtained by moving the cursor on the column header. Rows can be sorted ascending or descending by clicking on the column header. Colors in the coverage column are from red for hot loops to blue for cold loops. Some additionnal columns can be displayed by clicking on the form above the table. Double click on a loop to display its analysis report in a new tab.',
+'Summary of all user-defined parameters in multiruns_params table',
+'A form that can be displayed / hidden by clicking on the header to specify which modules must be displayed in the profiling. By clicking on the button, only checked categories are displayed.',
+'A set of filters to display / hide some columns',
+'Loop Level (Innermost / Single / InBetween / Outermost)',
+'(Maximal exclusive execution time over all threads (s)) divided by (Profiled Time (s)) for run results/avx2_512',
+'(Maximal exclusive execution time over all threads (s)) divided by (Profiled Time (s)) for run results/avx2_1024',
+'(Maximal exclusive execution time over all threads (s)) divided by (Profiled Time (s)) for run results/avx2_4096',
+'Percentage of the execution time spent in the loop excluding inner loops for run results/avx2_512',
+'Percentage of the execution time spent in the loop excluding inner loops for run results/avx2_1024',
+'Percentage of the execution time spent in the loop excluding inner loops for run results/avx2_4096',
+'Percentage of the execution time spent in the loop including inner loops for run results/avx2_512',
+'Percentage of the execution time spent in the loop including inner loops for run results/avx2_1024',
+'Percentage of the execution time spent in the loop including inner loops for run results/avx2_4096',
+'Maximal execution time in seconds over all threads spent in the loop excluding inner loops for run results/avx2_512',
+'Maximal execution time in seconds over all threads spent in the loop excluding inner loops for run results/avx2_1024',
+'Maximal execution time in seconds over all threads spent in the loop excluding inner loops for run results/avx2_4096',
+'Maximal execution time in seconds over all threads spent in the loop including inner loops for run results/avx2_512',
+'Maximal execution time in seconds over all threads spent in the loop including inner loops for run results/avx2_1024',
+'Maximal execution time in seconds over all threads spent in the loop including inner loops for run results/avx2_4096',
+'Time in seconds spent in the loop excluding inner loops with regard to the global application profiled time for run results/avx2_512',
+'Time in seconds spent in the loop excluding inner loops with regard to the global application profiled time for run results/avx2_1024',
+'Time in seconds spent in the loop excluding inner loops with regard to the global application profiled time for run results/avx2_4096',
+'Time in seconds spent in the loop including inner loops with regard to the global application profiled time results/avx2_512',
+'Time in seconds spent in the loop including inner loops with regard to the global application profiled time results/avx2_1024',
+'Time in seconds spent in the loop including inner loops with regard to the global application profiled time results/avx2_4096',
+'Number of threads that executed the loop for run results/avx2_512',
+'Number of threads that executed the loop for run results/avx2_1024',
+'Number of threads that executed the loop for run results/avx2_4096',
+'Percentage of the loop that have been vectorized. The color is red when the value is lower than 70%, orange when the value is between 70% and 90% and green when it is greater than 90%.',
+'Average width (percentage) of vector registers used by the loop. The color is red when the value is lower than 70%, orange when the value is between 70% and 90% and green when it is greater than 90%',
+'Optimistic speedup of the loop available if it has no scalar integer instructions. This speedup can be achieved by removing all instructions which do not perform any floating-point computation or memory accesses. Instructions used to handle the loop control flow are not included in the instructions set to remove. A light orange color means the speedup is between 1 and 2, a darker orange color means the speedup is greater than 2.',
+'Optimistic speedup of the loop available if it has all its floating point computation vectorized. This speedup can be achived by vectorizing all instructions performing floating point computation. It does not take into account memory accesses. A light orange color means the speedup is between 1 and 2, a darker orange color means the speedup is greater than 2.</li>',
+'Optimistic speedup of the loop available if it has all its instructions vectorized. This speedup can be achived by vectorizing all instructions, both floating point computation instructions and memory accesses instructions. A light orange color means the speedup is between 1 and 2, a darker orange color means the speedup is greater than 2;</li>',
+'Optimistic speedup of the loop available if it is perfectly load balanced for run results/avx2_512. This speedup can be achieved by balancing all threads. A light orange color means the speedup is between 1 and 2, a darker orange color means the speedup is greater than 2;</li>',
+'Optimistic speedup of the loop available if it is perfectly load balanced for run results/avx2_1024. This speedup can be achieved by balancing all threads. A light orange color means the speedup is between 1 and 2, a darker orange color means the speedup is greater than 2;</li>',
+'Optimistic speedup of the loop available if it is perfectly load balanced for run results/avx2_4096. This speedup can be achieved by balancing all threads. A light orange color means the speedup is between 1 and 2, a darker orange color means the speedup is greater than 2;</li>',
+'Efficiency = (Time (Ref) / Time (results/avx2_512)) / Ideal_Speedup',
+'Speedup at the application level based on the efficiency: Speedup = (1 - Efficiency) * Coverage.',
+'Efficiency = (Time (Ref) / Time (results/avx2_1024)) / Ideal_Speedup',
+'Speedup at the application level based on the efficiency: Speedup = (1 - Efficiency) * Coverage.',
+'Efficiency = (Time (Ref) / Time (results/avx2_4096)) / Ideal_Speedup',
+'Speedup at the application level based on the efficiency: Speedup = (1 - Efficiency) * Coverage.',
+'MAQAO loop identifier. A green cell means the loop has been dynamically analyzed with DECAN, an orange cell means there no DECAN results but only VPROF results',
+'Name of the source file that contains the loop and its location in the file.',
+'Name of the fonction that contains the loop.',
+'Loop Level (Innermost / Single / InBetween / Outermost)',
+'(Maximal exclusive execution time over all threads (s)) divided by (Profiled Time (s)) for run results/avx2_512',
+'(Maximal exclusive execution time over all threads (s)) divided by (Profiled Time (s)) for run results/avx2_1024',
+'(Maximal exclusive execution time over all threads (s)) divided by (Profiled Time (s)) for run results/avx2_4096',
+'Percentage of the execution time spent in the loop excluding inner loops for run results/avx2_512',
+'Percentage of the execution time spent in the loop excluding inner loops for run results/avx2_1024',
+'Percentage of the execution time spent in the loop excluding inner loops for run results/avx2_4096',
+'Percentage of the execution time spent in the loop including inner loops for run results/avx2_512',
+'Percentage of the execution time spent in the loop including inner loops for run results/avx2_1024',
+'Percentage of the execution time spent in the loop including inner loops for run results/avx2_4096',
+'Maximal execution time in seconds over all threads spent in the loop excluding inner loops for run results/avx2_512',
+'Maximal execution time in seconds over all threads spent in the loop excluding inner loops for run results/avx2_1024',
+'Maximal execution time in seconds over all threads spent in the loop excluding inner loops for run results/avx2_4096',
+'Maximal execution time in seconds over all threads spent in the loop including inner loops for run results/avx2_512',
+'Maximal execution time in seconds over all threads spent in the loop including inner loops for run results/avx2_1024',
+'Maximal execution time in seconds over all threads spent in the loop including inner loops for run results/avx2_4096',
+'Time in seconds spent in the loop excluding inner loops with regard to the global application profiled time for run results/avx2_512',
+'Time in seconds spent in the loop excluding inner loops with regard to the global application profiled time for run results/avx2_1024',
+'Time in seconds spent in the loop excluding inner loops with regard to the global application profiled time for run results/avx2_4096',
+'Time in seconds spent in the loop including inner loops with regard to the global application profiled time results/avx2_512',
+'Time in seconds spent in the loop including inner loops with regard to the global application profiled time results/avx2_1024',
+'Time in seconds spent in the loop including inner loops with regard to the global application profiled time results/avx2_4096',
+'Number of threads that executed the loop for run results/avx2_512',
+'Number of threads that executed the loop for run results/avx2_1024',
+'Number of threads that executed the loop for run results/avx2_4096',
+'Percentage of the loop that have been vectorized. The color is red when the value is lower than 70%, orange when the value is between 70% and 90% and green when it is greater than 90%.',
+'Average width (percentage) of vector registers used by the loop. The color is red when the value is lower than 70%, orange when the value is between 70% and 90% and green when it is greater than 90%',
+'Optimistic speedup of the loop available if it has no scalar integer instructions. This speedup can be achieved by removing all instructions which do not perform any floating-point computation or memory accesses. Instructions used to handle the loop control flow are not included in the instructions set to remove. A light orange color means the speedup is between 1 and 2, a darker orange color means the speedup is greater than 2.',
+'Optimistic speedup of the loop available if it has all its floating point computation vectorized. This speedup can be achived by vectorizing all instructions performing floating point computation. It does not take into account memory accesses. A light orange color means the speedup is between 1 and 2, a darker orange color means the speedup is greater than 2.</li>',
+'Optimistic speedup of the loop available if it has all its instructions vectorized. This speedup can be achived by vectorizing all instructions, both floating point computation instructions and memory accesses instructions. A light orange color means the speedup is between 1 and 2, a darker orange color means the speedup is greater than 2;</li>',
+'Optimistic speedup of the loop available if it is perfectly load balanced for run results/avx2_512. This speedup can be achieved by balancing all threads. A light orange color means the speedup is between 1 and 2, a darker orange color means the speedup is greater than 2;</li>',
+'Optimistic speedup of the loop available if it is perfectly load balanced for run results/avx2_1024. This speedup can be achieved by balancing all threads. A light orange color means the speedup is between 1 and 2, a darker orange color means the speedup is greater than 2;</li>',
+'Optimistic speedup of the loop available if it is perfectly load balanced for run results/avx2_4096. This speedup can be achieved by balancing all threads. A light orange color means the speedup is between 1 and 2, a darker orange color means the speedup is greater than 2;</li>',
+'Efficiency = (Time (Ref) / Time (results/avx2_512)) / Ideal_Speedup',
+'Speedup at the application level based on the efficiency: Speedup = (1 - Efficiency) * Coverage.',
+'Efficiency = (Time (Ref) / Time (results/avx2_1024)) / Ideal_Speedup',
+'Speedup at the application level based on the efficiency: Speedup = (1 - Efficiency) * Coverage.',
+'Efficiency = (Time (Ref) / Time (results/avx2_4096)) / Ideal_Speedup',
+'Speedup at the application level based on the efficiency: Speedup = (1 - Efficiency) * Coverage.',
+'/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h: 133-133<br>/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h: 304-304<br>/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h: 849-849<br>/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h: 855-855<br>/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c: 547-547<br>',
+'/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h: 133-133<br>/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h: 304-304<br>/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h: 849-849<br>/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h: 855-855<br>/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c: 543-547<br>/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c: 555-555<br>/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c: 577-579<br>/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c: 585-592<br>/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c: 644-644<br>'];
+var modal = document.getElementById('MaqaoModal');
+var span = document.getElementsByClassName("maqao_close")[0];
+span.onclick = function() {
+    modal.style.display = "none";
+}
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+const getCellValue = (tr, idx) => tr.children[idx].innerText || tr.children[idx].textContent;
+const comparer = (idx, asc) => (a, b) => ((v1, v2) => 
+    v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v2 - v1 : v1.toString().localeCompare(v2)
+    )(getCellValue(asc ? a : b, idx) === '' ? -1: (getCellValue(asc ? a : b, idx).replace(/\s/g,'')), 
+      getCellValue(asc ? b : a, idx) === '' ? -1: (getCellValue(asc ? b : a, idx).replace(/\s/g,'')));
+addLoadEvent(function(){
+  document.querySelectorAll('._fixed_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    Array.from(table.querySelectorAll('tr:nth-child(n+2)'))
+        .sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc))
+        .forEach(tr => table.appendChild(tr) );
+  })));
+});
+function __color_tree_table (__table__) {
+  if (!__table__
+  ||  ! __table__.classList.contains ("alternate_row_colors")) {
+    return ;
+  }
+  let i_visible = 1;
+  for (let i = 1, row; row = __table__.rows[i]; i++) {
+    if (row.classList.contains ("_outer_row")) {
+      if (!row.classList.contains ("_tree_hidden")) {
+        i_visible ++;
+      }
+    }
+    if (i_visible % 2 == 1) {
+      row.classList.add ("_odd_row");
+    }
+    else {
+      row.classList.remove ("_odd_row");
+    }
+  }
+}
+addLoadEvent(function(){
+  document.querySelectorAll("._tree_table").forEach(tab => __color_tree_table (tab));
+  document.querySelectorAll('._tree_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    let last_id = "";
+    const t_outermost = new Array ();
+    const t_children  = new Map ();
+    for (let i = 1, row; row = table.rows[i]; i++) {
+      if (row.classList.contains ("_outer_row")) {
+        t_outermost.push (row);
+        last_id = row.id;
+        t_children [last_id] = new Array ();
+      }
+      else {
+        t_children [last_id].push (row);
+      }
+    }
+    t_outermost.sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc));
+    for (let i = 0, row; row = t_outermost[i]; i++) {
+      table.appendChild(row)
+      for (let j = 0, child; child = t_children[row.id][j]; j++) {
+        table.appendChild(child)
+      }
+    }
+    __color_tree_table (table);
+  })));
+});
+// Hide unselected tabs
+addLoadEvent(function(){
+  var x = document.getElementsByClassName("_tab_header_li");
+  for (var i = 0; i < x.length; i++) {
+    if (x[i].classList.contains("selected_tab") == false) {
+      var e = document.getElementById (x[i].dataset.tab);
+      e.style.display = "none";
+    }
+  }
+});
+</script>
+</body>
+</html>

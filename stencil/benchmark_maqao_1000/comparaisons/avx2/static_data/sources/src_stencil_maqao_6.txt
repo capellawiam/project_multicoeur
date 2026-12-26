@@ -1,0 +1,8 @@
+/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c: 596 - 600
+--------------------------------------------------------------------------------
+
+596:     for (int y = margin_y; y < height - margin_y; y++)
+597:     {
+598:         for (int x = margin_x; x < width - margin_x; x++)
+599:         {
+600:             p_mesh[y * width + x] = p_temporary_mesh[y * width + x];

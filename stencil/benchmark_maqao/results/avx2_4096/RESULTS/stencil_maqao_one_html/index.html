@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html translate="no" lang="en-US"><head><title>OV - stencil_maqao - Global</title>
+<meta charset="utf-8" />
+<meta name="google" content="notranslate" />
+<link rel="stylesheet" type="text/css" media="screen" href="css/ui.jqgrid.css" />
+<link rel="stylesheet" type="text/css" href="css/themes/redmond_custom/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="css/themes/redmond_custom/jquery.jqplot.min.css" />
+<link rel="stylesheet" type="text/css" href="css/MAQAO_theme.css" />
+<link rel="stylesheet" type="text/css" href="css/maqao_modal.css" />
+<link rel="stylesheet" type="text/css" href="css/global.css" />
+<link rel="stylesheet" type="text/css" href="css/maqao_menu.css" />
+<script src="js/jquery-1.9.0.min.js" ></script>
+<script src="js/jquery-ui-1.10.3.custom.min.js" ></script>
+<script src="js/grid.locale-en.js" ></script>
+<script src="js/jquery.jqGrid.min.js" ></script>
+<script src="js/d3.min.js" ></script>
+<script class="include" src="js/chart.min.js"></script>
+<script class="include" src="js/maqao_utils.js"></script>
+<script src="js/flamegraph.js" ></script>
+<script class="include" src="js/maqao_menu.js"></script>
+<script>
+addLoadEvent(function(){
+  var theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    loadCSS("css/"+theme+".css");
+  }
+  else {
+    localStorage.setItem("__MAQAO_OV_theme__", "MAQAO_theme");
+    loadCSS("css/MAQAO_theme.css");
+  }
+});
+</script>
+</head><body>
+<div id="__chartJS_tooltip" class="tt_chartJS"></div>
+<div id="page_title"><img alt="MAQAO" id="maqao_logo" src="images/MAQAO_small_logo.png"/><ul id="maqao_menu"><li ><a class="_current_page _first_menu_level" href="index.html">Global</a><ul><li ><a  href="config.html">Configurations</a></li><li ><a  href="env.html">Environment Variables</a></li><li ><a  href="outputs.html">Outputs</a></li><li ><a  href="log.html">Logs</a></li><li ><a  href="tools_status.html">Tools Status</a></li></ul></li><li ><a  href="summary.html">Summary</a></li><li ><a  href="application.html">Application</a></li><li ><a  href="fcts_and_loops.html">Functions</a></li><li ><a  href="loops_index.html">Loops</a></li><li ><a  href="topology.html">Topology</a><ul><li ><a  href="lstopo.html">lstopo</a></li><li ><a  href="lstopo_PU.html">lstopo_PU</a></li><li ><a  href="lstopo_threads.html">lstopo_threads</a></li></ul></li></ul>
+<span><img alt="options" id="menu_options_icon" src="images/gear_20.png" onclick="__open_options ()"/></span>
+</div>
+<script>
+function __change_theme () {
+  var new_theme = document.getElementById("select_theme").value;
+  localStorage.setItem("__MAQAO_OV_theme__", new_theme);
+    loadCSS("css/"+new_theme+".css");
+}
+function __open_options () {
+  var elem = document.getElementById ("options_configuration");
+  if (elem.dataset.open == "false") {
+    elem.dataset.open = "true";
+    elem.style.display = "block";
+  }
+  else {
+    elem.dataset.open = "false";
+    elem.style.display = "none";
+  }
+}
+</script>
+<div id="anchor_file_start"></div>
+<div id="maqao_content">
+<div>
+  <div id="spacer_page_title" ></div>
+  <div id="options_configuration" data-open="false" style="display:none;">
+    <h3 id="options_configuration_header">Report Configuration</h3>
+    <span style="margin-left:10px;"><label for="select_theme">Theme: </label>    <select name="theme" id="select_theme" onchange="__change_theme ()">  <option value="MAQAO_theme">MAQAO_theme</option>  <option value="darkgrey">darkgrey</option>  <option value="cyan">cyan</option></select></span>    <span style="margin-left:10px;"><label for="select_chart_theme">Chart Theme: </label>    <select name="theme" id="select_chart_theme" onchange="__change_chart_theme ()">  <option value="Default_Chart_Theme">Default_Chart_Theme</option>  <option value="grey">grey</option></select></span></div>
+</div>
+<script>
+  let theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    document.getElementById("select_theme").value = theme;
+  }
+  theme = localStorage.getItem("__MAQAO_OV_chart_theme__");
+  if (theme) {
+    document.getElementById("select_chart_theme").value = theme;
+  }
+document.getElementById("spacer_page_title").style.height = (document.getElementById("page_title").clientHeight + 25)+"px";
+var obj = document.getElementById("page_title");
+if (obj) {
+  var elems = document.getElementsByClassName ("_first_menu_level")
+  if (obj.clientHeight < 90) {
+    for (var i = 0; i < elems.length; i++) {
+      elems.item(i).style.borderBottomLeftRadius = "";
+      elems.item(i).style.borderBottomRightRadius = "";
+    }
+  }
+  else {
+    for (var i = 0; i < elems.length; i++) {
+      elems.item(i).style.borderBottomLeftRadius = "10px";
+      elems.item(i).style.borderBottomRightRadius = "10px";
+    }
+  }
+}
+</script>
+<!--
+  ** MAQAO CONFIG
+  ** commit: 0c2f12d948125e4098d222f51fbec50774db74ff::20261130-155628
+  ** profile: 
+  ** branch: binary_release_x86_64_for_x86_64-aarch64
+  **
+-->
+<h3 style="background-color: var(--header_background);color: var(--header_font);margin: 0px;padding: 5px 0px 5px 10px;border: 1px solid var(--table_border);border-radius: 5px;" class="_header">stencil_maqao - 2026-12-26 15:22:55 - MAQAO 2026.2.0</h3>
+<p id="help_main">Help is available by moving the cursor above any <img src="images/help_icon_20.png" style="vertical-align: middle;background-color:var(--fixed_box_header_background);"></img> symbol or by checking <a href="https://www.maqao.org/documentation.html">MAQAO website</a>.</p>
+<div class="_accordion_box collapsed" ><h3 id="_accordion_header_1" class="_header collapsed" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25B6;</span>Filter Information</h3><div id="_accordion_content_1" class="_content collapsed"><ul><li>There is no filter information to display</li></ul>
+</div></div><div style="width: 100%; display: table;"><div style="display: table-row"><div class="_fixed_box" style="display:table-cell;width:40%;"><h3 class="_header">Global Metrics<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="0"></span></h3><div class="_content"><table id="_tab_global_metrics">
+<tr class="_table_i_odd" id="tr_total_time" data-value="5.33"  data-help="1"  ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="1">Total Time (s)</span></td><td style="">5.33</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_);"></td></tr>
+<tr  class="border_left_hover " style="cursor: pointer;" onclick="__show_chart(1);;"  id="tr_part_app_profiled" data-value="100"  data-help="2"  ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="2">Part of Application Profiled (%)</span></td><td style="">100</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_);"></td></tr>
+<tr class="_table_i_odd" id="tr_profiled_time" data-value="5.28"  data-help="3"  ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="3">Max (Thread Active Time) (s)</span></td><td style=" background-color:var(--score_color_good);"><span class="tooltip-maqao" title="" tooltip_id="4" >5.28</span></td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_good);"></td></tr>
+<tr class="_table_i_odd" id="tr_application_time" data-value="5.33"  data-help="5"  ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="5">Application Time (s)</span></td><td style="">5.33</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_);"></td></tr>
+<tr  id="tr_average_active_time" data-value="5.28"  data-help="6"  ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="6">Average Active Time (s)</span></td><td style="">5.28</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_);"></td></tr>
+<tr class="_table_i_odd" id="tr_activity_ratio" data-value="99.2"  data-valuealt="99.2"  data-help="8"  data-helpalt="7"  ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="8">Activity Ratio (%)</span></td><td style="">99.2</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_);"></td></tr>
+<tr  class="border_left_hover " style="cursor: pointer;" onclick="__show_chart(2);;"  id="tr_average_active_threads_count" data-value="0.992"  data-valuealt="0.992"  data-help="10"  data-helpalt="9"  ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="10">Average number of active threads</span></td><td style="">0.992</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_);"></td></tr>
+<tr class="_table_i_odd" id="tr_affinity_stability" data-value="99.9"  data-valuealt="99.9"  data-help="12"  data-helpalt="11"  ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="12">Affinity Stability (%)</span></td><td style="">99.9</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_);"></td></tr>
+<tr  class="border_left_hover " style="cursor: pointer;" onclick="__show_chart(3);;"  id="tr_loops_time" data-value="24.9"  data-valuealt="24.9"  data-help="13"  ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="13">Time in analyzed loops (%)</span></td><td style="">24.9</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_);"></td></tr>
+<tr  class="border_left_hover _table_i_odd" style="cursor: pointer;" onclick="__show_chart(4);;"  id="tr_innerloops_time" data-value="23.7"  data-valuealt="23.7"  data-help="14"  ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="14">Time in analyzed innermost loops (%)</span></td><td style="">23.7</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_);"></td></tr>
+<tr  class="border_left_hover " style="cursor: pointer;" onclick="__show_chart(5);;"  id="tr_user_time" data-value="24.9"  data-valuealt="24.9"  data-help="15"  ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="15">Time in user code (%)</span></td><td style="">24.9</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_);"></td></tr>
+<tr  class="border_left_hover _table_i_odd" style="cursor: pointer;" onclick="__show_chart(7);;"  id="tr_compilation_options" data-value="50.0"  data-help="16"  ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="16">Compilation Options Score (%)</span></td><td style=" background-color:var(--score_color_acceptable);">50.0</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_acceptable);"></td></tr>
+<tr  class="border_left_hover " style="cursor: pointer;" onclick="window.open('loops_index.html?view=aa_eff&updls=false', '_blank').focus();;"  id="tr_array_access_efficiency" data-value="100"  data-help="17"  ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="17">Array Access Efficiency (%)</span></td><td style=" background-color:var(--score_color_good);">100</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_good);"></td></tr>
+<tbody><tr><td colspan="4" style="height: 15px;"></td></tr></tbody>
+<tbody><tr><td colspan="2" style="background-color: var(--fixed_box_header_background);color: var(--fixed_box_header_font);padding-left: 20px;">Potential Speedups</td><td colspan="2" style="background-color: var(--fixed_box_header_background);color: var(--fixed_box_header_font);"><span class="tooltip-maqao" title="" tooltip_id="18"><img style="float:right;margin-right:20px;" src="images/help_icon_20.png"></span></td></tr></tbody>
+<tbody class="tbody-clickable" ><tr  class="border_left_hover _table_i_odd" style="cursor: pointer;" onclick="__show_chart(9);;"  id="tr_flow_complexity" data-value="1.00"  data-help="19"  ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="19">Perfect Flow Complexity</span></td><td style=" background-color:var(--score_color_good);">1.00</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_good);"></td></tr></tbody>
+<tbody><tr  id="tr_speedup_if_perfect_MPI_OMP_PTHREAD" data-value="1.00"  data-valuealt="1.00"  data-help="20"  ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="20">Perfect OpenMP/MPI/Pthread/TBB</span></td><td style=" background-color:var(--score_color_good);">1.00</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_good);"></td></tr></tbody>
+<tbody><tr class="_table_i_odd" id="tr_speedup_if_perfect_MPI_OMP_PTHREAD_LOAD_DISTRIBUTION" data-value="1.00"  data-valuealt="1.00"  data-help="21"  ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="21">Perfect OpenMP/MPI/Pthread/TBB + Perfect Load Distribution</span></td><td style=" background-color:var(--score_color_good);">1.00</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_good);"></td></tr></tbody>
+<tbody class="tbody-clickable" style="cursor: pointer;" id="tbody_speedup_if_clean" data-value="1.00"  data-valuealt="1.00"  data-help="22"  ><tr  onclick="__show_chart(12);" "><td rowspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="22">No Scalar Integer</span></td><td class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="23">Potential Speedup</span></td><td style=" background-color:var(--score_color_good);">1.00</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_good);"></td></tr>
+<tr  onclick="__show_chart(12);" "><td class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="24">Nb Loops to get 80%</span></td><td style=" background-color:var(--score_color_);">2</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_);"></td></tr></tbody>
+<tbody class="tbody-clickable" style="cursor: pointer;" id="tbody_speedup_if_fp_vect" data-value="1.01"  data-valuealt="1.01"  data-help="25"  ><tr class="_table_i_odd"  onclick="__show_chart(13);" "><td rowspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="25">FP Vectorised</span></td><td class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="26">Potential Speedup</span></td><td style=" background-color:var(--score_color_good);">1.01</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_good);"></td></tr>
+<tr class="_table_i_odd"  onclick="__show_chart(13);" "><td class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="27">Nb Loops to get 80%</span></td><td style=" background-color:var(--score_color_);">2</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_);"></td></tr></tbody>
+<tbody class="tbody-clickable" style="cursor: pointer;" id="tbody_speedup_if_fully_vectorised" data-value="1.02"  data-valuealt="1.02"  data-help="28"  ><tr  onclick="__show_chart(14);" "><td rowspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="28">Fully Vectorised</span></td><td class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="29">Potential Speedup</span></td><td style=" background-color:var(--score_color_good);">1.02</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_good);"></td></tr>
+<tr  onclick="__show_chart(14);" "><td class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="30">Nb Loops to get 80%</span></td><td style=" background-color:var(--score_color_);">2</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_);"></td></tr></tbody>
+<tbody class="tbody-clickable" style="cursor: pointer;" id="tbody_speedup_if_FP_only" data-value="1.00"  data-valuealt="1.00"  data-help="31"  ><tr class="_table_i_odd"  onclick="__show_chart(15);" "><td rowspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="31">FP Arithmetic Only</span></td><td class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="32">Potential Speedup</span></td><td style=" background-color:var(--score_color_good);">1.00</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_good);"></td></tr>
+<tr class="_table_i_odd"  onclick="__show_chart(15);" "><td class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="33">Nb Loops to get 80%</span></td><td style=" background-color:var(--score_color_);">2</td><td style="padding-top: 0px;padding-bottom: 0px;background-color:var(--score_color_);"></td></tr></tbody>
+</table></div></div>
+<div id="chart_0_fixed" class="_fixed_box" style="width:100%;"><h3 class="_header">CQA Potential Speedups Summary</h3><div class="_content">
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_0"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_0 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_0");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "1", _1: 1, _2: 1, _3: 1, _4: 1, },
+      {label: "2", _1: 1.0009, _2: 1.0088, _3: 1.011, _4: 1.0009, },
+      {label: "3", _1: 1.0022, _2: 1.0119, _3: 1.0169, _4: 1.004, },
+    ];
+    const legend_labels = ["If No Scalar Integer", "If FP vectorized", "If fully vectorized", "If FP only", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_0"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Number of loops"},},
+            y: {type: y_type, title: {display: true, text: "Potential Speedup"},min: 1,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "line", order: 1, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#4bb2c5", backgroundColor: "#4bb2c5", },
+            {type: "line", order: 1, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#eaa228", backgroundColor: "#eaa228", },
+            {type: "line", order: 1, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#c5b47f", backgroundColor: "#c5b47f", },
+            {type: "line", order: 1, label: legend_labels[3], data: data.map(row => row._4),borderColor: "#579575", backgroundColor: "#579575", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_0 ();
+})();
+      </script></div></div>
+<div id="chart_1_fixed" class="_fixed_box" style="width:100%;"><h3 class="_header">Threads Profiling Timeline<span onclick="__show_chart(0);" class="return_button tooltip-maqao" title="" tooltip_id="34">&#9166;</span></h3><div class="_content">
+<div style="width: 100%; height: 450px;" id="MAQAO_chart_1"></div>
+<script class="code">
+function __draw_MAQAO_chart_1 () {
+  let _width   = Math.floor(document.getElementById("MAQAO_chart_1").getBoundingClientRect().width);
+  document.getElementById ("MAQAO_chart_1").innerHTML = "";
+  const __id   = 0;
+  const margin = {top: 20, right: 20, bottom: 40, left: 130};
+  const width  = _width - margin.left - margin.right;
+  const height = 450 - margin.top - margin.bottom;
+  const colors = ["#1e8449", "#3498db", "#f39c12", "#d35400", "#7f8c8d", "#16a085", "#2ecc71",
+                  "#d9434d", "#f2cd49", "#4533ea", "#79da1e", "#6c11a4", "#ec6dad", "#35e082", "#b3638f",
+                  "#d2bda7", "#bd20c7", "#2e5359", "#355f2f", "#c0c082", "#d9683b", "#f52eee", "#62e9a1",
+                  "#370802", "#324c24", "#e6e37d", "#a558ef", "#ba359f", "#a2d27d", "#c5d724", "#c29c8a"];
+  let yDomain = ["72373", ];
+  let data = [
+    {"label": "72373", "llabel": "miriel006.formation.cluster - 72373 - 72373", "color": colors[(0) % colors.length], "start": 0, "stop": 5.3259999752045},
+  ];
+  const max_time = 5.3259999752045;
+  const max_zoom = 10 ** (Math.floor (Math.log10 (max_time)) + 2);
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let zoom = d3.zoom()
+               .scaleExtent([1, max_zoom])
+               .translateExtent([[0, 0], [width, height]])
+               .extent([[0, 0], [width, height]])
+               .on("zoom", updateChart);
+  let svg = d3.select("#MAQAO_chart_1")
+              .append("svg")
+              .attr("width", width + margin.left + margin.right)
+              .attr("height", height + margin.top + margin.bottom)
+              .append("g")
+              .attr("transform", "translate(" + margin.left + "," + margin.top + ")")
+              .call(zoom);
+  let x = d3.scaleLinear()
+            .range ([ 0, width ])
+            .domain ([0, max_time])
+  let xAxis = svg.append("g")
+                 .attr("transform", "translate(0," + height + ")")
+                 .call(d3.axisBottom(x));
+  svg.append("text")
+     .attr("transform","translate("+(width / 2)+","+(height + margin.top + 10)+")")
+     .style("text-anchor", "middle")
+     .style("fill", "var(--font)")
+     .text("Time (s)");
+  let y = d3.scaleBand()
+            .range([ 0, height ])
+            .domain(yDomain.map(function(d) { return d; }))
+            .padding(0.1);
+  let yAxis = svg.append("g")
+                 .call(d3.axisLeft(y));
+  svg.append("text")
+     .attr("transform", "rotate(-90)")
+     .attr("y", 0 - margin.left)
+     .attr("x", 0 - (height / 2))
+     .attr("dy", "1em")
+     .style("text-anchor", "middle")
+     .style("fill", "var(--font)")
+     .text("Threads");
+  let clip = svg.append("defs")
+                .append("clipPath")
+                .attr("id", "clip_"+__id)
+                .append("rect")
+                .attr("width", width )
+                .attr("height", height )
+                .attr("x", 0)
+                .attr("y", 0);
+  let bars = svg.append("g")
+                .attr("clip-path", "url(#clip_"+__id+")")
+                .selectAll("mybar")
+                .data(data)
+                .enter()
+                .append("rect")
+                .attr("x", function(d) { return x(d.start); })
+                .attr("y", function(d) { return y(d.label); })
+                .attr("height", y.bandwidth())
+                .attr("width", function(d) { return (x(d.stop - d.start)); })
+                .attr("fill", function(d) { return (d.color); })
+                .on("mousemove", function (d) {
+                  tooltip.style("left", d3.event.pageX - 100+"px")
+                         .style("top", d3.event.pageY - 50+"px")
+                         .style("display", "inline-block")
+                         .html(d.llabel+": "+d.start.toFixed(3)+" - "+d.stop.toFixed(3));
+                  })
+                .on("mouseout", function (d) {tooltip.style("display", "none");});
+  function updateChart() {
+    let newX = d3.event.transform.rescaleX(x);
+    xAxis.call (d3.axisBottom (newX))
+    bars.attr("transform", "translate("+d3.event.transform.x+",0)scale("+d3.event.transform.k+",1)");
+  }
+};
+</script>
+</div></div>
+<div id="chart_2_fixed" class="_fixed_box" style="width:100%;"><h3 class="_header">Average Active Threads Count<span onclick="__show_chart(0);" class="return_button tooltip-maqao" title="" tooltip_id="35">&#9166;</span><span class="tooltip-maqao-button help-maqao" title="" tooltip_id="36"></span></h3><div class="_content">
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_2"></canvas></div>
+<div style="text-align: center;"><p style="display: inline-block; margin-top: 0px;">Enable log scale <label class="switch" style="vertical-align: middle;"><input id="checkbox_toggle_scale_2" type="checkbox" onchange="__draw_MAQAO_chart_2()"><span class="slider round"></span></label></p></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_2 () {
+  let y_type = "linear";
+  let s = document.getElementById ("checkbox_toggle_scale_2");
+  if (s && s.checked == true) {
+    y_type = "logarithmic";
+  }
+  const c = Chart.getChart("MAQAO_chart_2");
+  if (c) {
+c.options.scales.y.type = y_type;
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "1", _1: 0.8655, _2: 1, color: "#af1624"},
+      {label: "2", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "3", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "4", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "5", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "6", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "7", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "8", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "9", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "10", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "11", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "12", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "13", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "14", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "15", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "16", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "17", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "18", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "19", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "20", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "21", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "22", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "23", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "24", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "25", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "26", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "27", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "28", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "29", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "30", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "31", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "32", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "33", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "34", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "35", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "36", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "37", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "38", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "39", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "40", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "41", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "42", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "43", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "44", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "45", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "46", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "47", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "48", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "49", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "50", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "51", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "52", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "53", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "54", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "55", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "56", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "57", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "58", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "59", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "60", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "61", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "62", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "63", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "64", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "65", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "66", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "67", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "68", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "69", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "70", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "71", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "72", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "73", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "74", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "75", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "76", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "77", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "78", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "79", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "80", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "81", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "82", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "83", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "84", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "85", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "86", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "87", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "88", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "89", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "90", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "91", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "92", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "93", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "94", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "95", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "96", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "97", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "98", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "99", _1: 0.9934, _2: 1, color: "#c2070c"},
+      {label: "100", _1: 0.9934, _2: 1, color: "#c2070c"},
+    ];
+    const legend_labels = ["average", "total", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_2"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: false,
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Time Progress (%)"},},
+            y: {type: y_type, title: {display: true, text: "Count"},},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),backgroundColor: data.map(row => row.color), borderSkipped: true, categoryPercentage: 1, barPercentage: 1, },
+            {type: "line", order: 1, label: legend_labels[1], data: data.map(row => row._2),backgroundColor: data.map(row => row.color), backgroundColor: "#666666",},
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_2 ();
+})();
+      </script></div></div>
+<div id="chart_3_fixed" class="_fixed_box" style="width:100%;"><h3 class="_header">Loop Based Profile<span onclick="__show_chart(0);" class="return_button tooltip-maqao" title="" tooltip_id="37">&#9166;</span></h3><div class="_content">
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_3"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_3 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_3");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "> 8%", _1: 22.99, _2: 0, _3: 0, _4: 22.99, _5: 0, _6: 0, _7: 22.99, },
+      {label: "4% to 8%", _1: 0, _2: 0, _3: 0, _4: 22.99, _5: 0, _6: 0, _7: 22.99, },
+      {label: "2% to 4%", _1: 0, _2: 0, _3: 0, _4: 22.99, _5: 0, _6: 0, _7: 22.99, },
+      {label: "1% to 2%", _1: 0, _2: 1.23, _3: 0, _4: 22.99, _5: 1.23, _6: 0, _7: 24.22, },
+      {label: "0.5% to 1%", _1: 0.66, _2: 0, _3: 0, _4: 23.65, _5: 1.23, _6: 0, _7: 24.88, },
+      {label: "0.25% to 0.5%", _1: 0, _2: 0, _3: 0, _4: 23.65, _5: 1.23, _6: 0, _7: 24.88, },
+      {label: "0.125% to 0.25%", _1: 0, _2: 0, _3: 0, _4: 23.65, _5: 1.23, _6: 0, _7: 24.88, },
+      {label: "< 0.125%", _1: 0, _2: 0, _3: 0, _4: 23.65, _5: 1.23, _6: 0, _7: 24.88, },
+    ];
+    const legend_labels = ["Innermost/Single", "InBetween", "Outermost", "Cumulated Innermost/Single", "Cumulated InBetween", "Cumulated Outermost", "Cumulated Total", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_3"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Coverage Range"},},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"},},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#4bb2c5", backgroundColor: "#4bb2c5", },
+            {type: "bar", order: 2, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#eaa228", backgroundColor: "#eaa228", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#c5b47f", backgroundColor: "#c5b47f", },
+            {type: "line", order: 1, label: legend_labels[3], data: data.map(row => row._4),borderColor: "#8bceda", backgroundColor: "#8bceda", },
+            {type: "line", order: 1, label: legend_labels[4], data: data.map(row => row._5),borderColor: "#f1c374", backgroundColor: "#f1c374", },
+            {type: "line", order: 1, label: legend_labels[5], data: data.map(row => row._6),borderColor: "#dfd6b9", backgroundColor: "#dfd6b9", },
+            {type: "line", order: 1, label: legend_labels[6], data: data.map(row => row._7),borderColor: "#579575", backgroundColor: "#579575", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_3 ();
+})();
+      </script></div></div>
+<div id="chart_4_fixed" class="_fixed_box" style="width:100%;"><h3 class="_header">Innermost Loop Based Profile<span onclick="__show_chart(0);" class="return_button tooltip-maqao" title="" tooltip_id="38">&#9166;</span><span class="tooltip-maqao-button help-maqao" title="" tooltip_id="39"></span></h3><div class="_content">
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_4"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_4 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_4");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "> 8%", _1: 1, _2: 22.99, _3: 22.99, },
+      {label: "4% to 8%", _1: 0, _2: 0, _3: 22.99, },
+      {label: "2% to 4%", _1: 0, _2: 0, _3: 22.99, },
+      {label: "1% to 2%", _1: 0, _2: 0, _3: 22.99, },
+      {label: "0.5% to 1%", _1: 1, _2: 0.66, _3: 23.65, },
+      {label: "0.25% to 0.5%", _1: 0, _2: 0, _3: 23.65, },
+      {label: "0.125% to 0.25%", _1: 0, _2: 0, _3: 23.65, },
+      {label: "< 0.125%", _1: 0, _2: 0, _3: 23.65, },
+    ];
+    const legend_labels = ["Number of Loops", "Coverage over Range (%)", "Cumulated Coverage (%)", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_4"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Coverage Range"},},
+            y: {type: y_type, title: {display: true, text: "Number of Loops"},},
+            y2: {title: {display: true, text: "Coverage (%)"}, position: "right", },
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#4bb2c5", backgroundColor: "#4bb2c5", },
+            {type: "bar", order: 2, yAxisID: "y2", label: legend_labels[1], data: data.map(row => row._2),borderColor: "#eaa228", backgroundColor: "#eaa228", },
+            {type: "line", order: 1, yAxisID: "y2", label: legend_labels[2], data: data.map(row => row._3),borderColor: "#c5b47f", backgroundColor: "#c5b47f", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_4 ();
+})();
+      </script></div></div>
+<div id="chart_5_fixed" class="_fixed_box" style="width:100%;"><h3 class="_header">Application Categorization<span onclick="__show_chart(0);" class="return_button tooltip-maqao" title="" tooltip_id="40">&#9166;</span></h3><div class="_content">
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_5"></canvas></div>
+      <script class="code" >
+function __draw_MAQAO_chart_5 () {
+  const c = Chart.getChart("MAQAO_chart_5");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {key: "Binary", value: 24.88, color: "#4bb2c5"},{key: "System", value: 36.61, color: "#839557"},{key: "Memory", value: 32.17, color: "#d8b83f"},{key: "Others", value: 6.34, color: "#ff5800"},
+];
+    const legend_labels = ["Category", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_5"),
+      {
+        type: "pie",
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          }
+        },
+        data: {
+           labels: data.map(row => row.key),
+           datasets: [
+              {data: data.map(row => row.value), borderWidth: 0, backgroundColor: data.map(row => row.color),}
+           ]
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_5 ();
+})();
+      </script></div></div>
+<div id="chart_7_fixed" class="_fixed_box" style="width:100%;"><h3 class="_header">Compilation Options<span onclick="__show_chart(0);" class="return_button tooltip-maqao" title="" tooltip_id="41">&#9166;</span></h3><div class="_content">
+<div class="_div_table" ><div style="overflow:auto;">
+<table id="_tree_table_0" class="_tree_table _no_auto_sorting"><tr><th class="_freezed_row  _left  tooltip-maqao" title="" tooltip_id="42"><span></span>Source Object</th><th class="_freezed_row  tooltip-maqao"><span></span>Issue</th></tr>
+<tr class="_outer_row"  id="_tr_0_1" ><td id="_tr_0_1-1"  data-_i="1" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BC;</span>stencil_maqao<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_0_1-2"  data-_i="1" data-_j="2"  style="word-break:break-all;" ></td></tr>
+<tr class="_tr_0_1"  id="_tr_0_1_1" ><td id="_tr_0_1_1-1"  data-_i="2" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:15px;cursor:pointer;" >&#x25BC;</span>stencil_maqao.c<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_0_1_1-2"  data-_i="2" data-_j="2"  style="word-break:break-all;" ></td></tr>
+<tr class="_tr_0_1_1"  id="_tr_0_1_1_1" ><td id="_tr_0_1_1_1-1"  data-_i="3" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:33px;" >&#x25CB;</span></td><td id="_tr_0_1_1_1-2"  data-_i="3" data-_j="2"  style="word-break:break-all;" >-march=x86-64 is used but it should be replaced by a more architecture specific option or -march=native.</td></tr>
+<tr class="_tr_0_1_1"  id="_tr_0_1_1_2" ><td id="_tr_0_1_1_2-1"  data-_i="4" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:33px;" >&#x25CB;</span></td><td id="_tr_0_1_1_2-2"  data-_i="4" data-_j="2"  style="word-break:break-all;" >-funroll-loops is missing. </td></tr>
+</table></div>
+</div>
+</div></div>
+<div id="chart_9_fixed" class="_fixed_box" style="width:100%;"><h3 class="_header">Loop Path Count Profile<span onclick="__show_chart(0);" class="return_button tooltip-maqao" title="" tooltip_id="43">&#9166;</span></h3><div class="_content">
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_9"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_9 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_9");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "1", _1: 2, _2: 23.65, _3: 23.65, },
+      {label: "2", _1: 0, _2: 0, _3: 23.65, },
+      {label: "3 to 4", _1: 0, _2: 0, _3: 23.65, },
+      {label: "5 to 8", _1: 0, _2: 0, _3: 23.65, },
+      {label: "9 to 16", _1: 0, _2: 0, _3: 23.65, },
+      {label: "17 to 32", _1: 0, _2: 0, _3: 23.65, },
+      {label: "33 to 64", _1: 0, _2: 0, _3: 23.65, },
+      {label: "> 64", _1: 0, _2: 0, _3: 23.65, },
+      {label: "unknown", _1: 0, _2: 0, _3: 23.65, },
+    ];
+    const legend_labels = ["Number of Loops", "Coverage over Range (%)", "Cumulated Coverage (%)", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_9"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Path Count"},},
+            y: {type: y_type, title: {display: true, text: "Number of Loops"},},
+            y2: {title: {display: true, text: "Coverage (%)"}, position: "right", },
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#4bb2c5", backgroundColor: "#4bb2c5", },
+            {type: "bar", order: 2, yAxisID: "y2", label: legend_labels[1], data: data.map(row => row._2),borderColor: "#eaa228", backgroundColor: "#eaa228", },
+            {type: "line", order: 1, yAxisID: "y2", label: legend_labels[2], data: data.map(row => row._3),borderColor: "#c5b47f", backgroundColor: "#c5b47f", },
+          ],
+        },
+      }
+    );
+  var d = document.getElementById('MAQAO_chart_9').parentNode;  d.onclick = function () {window.location.href = "expert_summary.html?view=paths";};
+  d.classList.add ('_link_table');
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_9 ();
+})();
+      </script></div></div>
+<div id="chart_12_fixed" class="_fixed_box" style="width:100%;"><h3 class="_header">Cumulated Speedup If No Scalar Integer<span onclick="__show_chart(0);" class="return_button tooltip-maqao" title="" tooltip_id="44">&#9166;</span></h3><div class="_content">
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_12"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_12 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_12");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "stencil_maqao_17", _1: 1.0012, },
+      {label: "stencil_maqao_5", _1: 1.0022, },
+      {label: "stencil_maqao_7", _1: 1.0022, },
+    ];
+    const legend_labels = ["Cumulated Speedup If No Scalar Integer", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_12"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: false,
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Loop identifiers"},},
+            y: {type: y_type, title: {display: true, text: "Potential Speedup"},min: 1,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "line", order: 1, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#4bb2c5", backgroundColor: "#4bb2c5", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_12 ();
+})();
+      </script><script>
+addLoadEvent(function(){
+  const chart  = Chart.getChart("MAQAO_chart_12");
+  const canvas = document.getElementById("MAQAO_chart_12");
+  if (chart && canvas) {
+    canvas.onclick = (evt) => {
+      const res = chart.getElementsAtEventForMode (evt, "nearest", { intersect: true }, true);
+      if (res.length === 0) {
+        return;
+      }
+      var s = ["stencil_maqao_17","stencil_maqao_5","stencil_maqao_7",];
+      window.location.href = "./loops/"+s[res[0].index]+".html";
+    };
+  }
+});
+</script>
+</div></div>
+<div id="chart_13_fixed" class="_fixed_box" style="width:100%;"><h3 class="_header">Cumulated Speedup If FP Vectorized<span onclick="__show_chart(0);" class="return_button tooltip-maqao" title="" tooltip_id="45">&#9166;</span></h3><div class="_content">
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_13"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_13 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_13");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "stencil_maqao_5", _1: 1.0088, },
+      {label: "stencil_maqao_17", _1: 1.0119, },
+      {label: "stencil_maqao_7", _1: 1.0119, },
+    ];
+    const legend_labels = ["Cumulated Speedup If FP Arith Vectorized", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_13"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: false,
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Loop identifiers"},},
+            y: {type: y_type, title: {display: true, text: "Potential Speedup"},min: 1,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "line", order: 1, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#4bb2c5", backgroundColor: "#4bb2c5", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_13 ();
+})();
+      </script><script>
+addLoadEvent(function(){
+  const chart  = Chart.getChart("MAQAO_chart_13");
+  const canvas = document.getElementById("MAQAO_chart_13");
+  if (chart && canvas) {
+    canvas.onclick = (evt) => {
+      const res = chart.getElementsAtEventForMode (evt, "nearest", { intersect: true }, true);
+      if (res.length === 0) {
+        return;
+      }
+      var s = ["stencil_maqao_5","stencil_maqao_17","stencil_maqao_7",];
+      window.location.href = "./loops/"+s[res[0].index]+".html";
+    };
+  }
+});
+</script>
+</div></div>
+<div id="chart_14_fixed" class="_fixed_box" style="width:100%;"><h3 class="_header">Cumulated Speedup If Fully Vectorized<span onclick="__show_chart(0);" class="return_button tooltip-maqao" title="" tooltip_id="46">&#9166;</span></h3><div class="_content">
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_14"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_14 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_14");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "stencil_maqao_5", _1: 1.011, },
+      {label: "stencil_maqao_17", _1: 1.0169, },
+      {label: "stencil_maqao_7", _1: 1.0169, },
+    ];
+    const legend_labels = ["Cumulated Speedup If Fully Vectorized", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_14"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: false,
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Loop identifiers"},},
+            y: {type: y_type, title: {display: true, text: "Potential Speedup"},min: 1,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "line", order: 1, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#4bb2c5", backgroundColor: "#4bb2c5", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_14 ();
+})();
+      </script><script>
+addLoadEvent(function(){
+  const chart  = Chart.getChart("MAQAO_chart_14");
+  const canvas = document.getElementById("MAQAO_chart_14");
+  if (chart && canvas) {
+    canvas.onclick = (evt) => {
+      const res = chart.getElementsAtEventForMode (evt, "nearest", { intersect: true }, true);
+      if (res.length === 0) {
+        return;
+      }
+      var s = ["stencil_maqao_5","stencil_maqao_17","stencil_maqao_7",];
+      window.location.href = "./loops/"+s[res[0].index]+".html";
+    };
+  }
+});
+</script>
+</div></div>
+<div id="chart_15_fixed" class="_fixed_box" style="width:100%;"><h3 class="_header">Cumulated Speedup If FP Arithmetic Only<span onclick="__show_chart(0);" class="return_button tooltip-maqao" title="" tooltip_id="47">&#9166;</span></h3><div class="_content">
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_15"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_15 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_15");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "stencil_maqao_17", _1: 1.003, },
+      {label: "stencil_maqao_5", _1: 1.004, },
+      {label: "stencil_maqao_7", _1: 1.004, },
+    ];
+    const legend_labels = ["Cumulated Speedup If FP Only", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_15"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: false,
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Loop identifiers"},},
+            y: {type: y_type, title: {display: true, text: "Potential Speedup"},min: 1,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "line", order: 1, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#4bb2c5", backgroundColor: "#4bb2c5", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_15 ();
+})();
+      </script><script>
+addLoadEvent(function(){
+  const chart  = Chart.getChart("MAQAO_chart_15");
+  const canvas = document.getElementById("MAQAO_chart_15");
+  if (chart && canvas) {
+    canvas.onclick = (evt) => {
+      const res = chart.getElementsAtEventForMode (evt, "nearest", { intersect: true }, true);
+      if (res.length === 0) {
+        return;
+      }
+      var s = ["stencil_maqao_17","stencil_maqao_5","stencil_maqao_7",];
+      window.location.href = "./loops/"+s[res[0].index]+".html";
+    };
+  }
+});
+</script>
+</div></div>
+</div><div style="display: table-row;height:5px;"></div></div>
+<div style="width: 100%; display: table;"><div style="display: table-row"><div class="_fixed_box" style="width:64%;display: table-cell;"><h3 class="_header">Experiment Summary<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="48"></span></h3><div class="_content">
+
+<table id="_OV_exp_summary" style="width:100%;">
+<tr><td class="_td_shift_20" ><strong>Application</strong></td><td colspan="3">/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao</td></tr>
+<tr><td class="_td_shift_20"><strong>Timestamp</strong></td><td>2026-12-26 15:22:55</td>
+<td class="_td_shift_20 _td_shift_left_20"><strong>Universal Timestamp</strong></td><td>1798294975</td></tr>
+<tr><td class="_td_shift_20"><strong>Number of processes observed</strong></td><td>1</td>
+<td class="_td_shift_20 _td_shift_left_20"><strong>Number of threads observed</strong></td><td>1</td></tr>
+<tr><td class="_td_shift_20"><strong>Number of nodes used</strong></td><td>1</td>
+<td class="_td_shift_20 _td_shift_left_20"><strong>Number of cores used</strong></td><td>1</td></tr>
+<tr><td class="_td_shift_20"><strong>Experiment Type</strong></td><td colspan="3">Sequential</td></tr>
+<tr><td class="_td_shift_20"><strong>Machine</strong></td><td colspan="3" style="word-break: break-word;">miriel006.formation.cluster</td></tr>
+<tr><td class="_td_shift_20 comp_opt_header" onclick="toggle_comp_opts ()"><strong><span class="tooltip-maqao" title="" tooltip_id="49" >Compilation Options</span></strong>
+<span class="toggle_arrow">&#x25BA</span>
+<span class="toggle_arrow toggle_arrow_hidden">&#x25BC</span>
+</td><td colspan="3" style="word-break: break-word;"><span class="comp_opts"><strong>stencil_maqao</strong>: GNU C23 16.2.0 -mavx2 -mtune=generic -march=x86-64 -g -O3 -fno-tree-vectorize -ffp-contract=off </span><span class="comp_opts comp_opts_hidden"><strong>stencil_maqao</strong>: GNU C23 16.2.0 -mavx2 -mtune=generic -march=x86-64 -g -O3 -fno-tree-vectorize -ffp-contract=off </span></td></tr>
+<tr><td class="exp_summary_delim_empty" colspan="4"></td></tr>
+<tr><td class="exp_summary_delim_text"  colspan="4">CPUID</td></tr>
+<tr><td class="_td_shift_20"><strong>Model Name</strong></td><td colspan="3">Intel(R) Xeon(R) CPU E5-2680 v3 @ 2.50GHz</td></tr>
+<tr><td class="_td_shift_20"><strong>Architecture</strong></td><td>x86_64</td>
+<td class="_td_shift_20 _td_shift_left_20"><strong>Micro Architecture</strong></td><td>HASWELL_E</td></tr>
+<tr><td class="_td_shift_20"><strong>Cache Size</strong></td><td>15360 KB</td>
+<td class="_td_shift_20 _td_shift_left_20"><strong>Cpu Cores</strong></td><td>12</td></tr>
+<tr><td class="exp_summary_delim_empty" colspan="4"></td></tr>
+<tr><td class="exp_summary_delim_text"  colspan="4">lscpu</td></tr>
+<tr><td class="_td_shift_20"><strong>Number of sockets</strong></td><td>2</td>
+<td class="_td_shift_20 _td_shift_left_20"><strong>Number of cores per socket</strong></td><td>12</td></tr>
+<tr><td class="_td_shift_20"><strong>Number of cores available</strong></td><td>24</td>
+<td class="_td_shift_20 _td_shift_left_20"><strong>Hyperthreading</strong></td><td>off</td></tr>
+<tr><td class="exp_summary_delim_empty" colspan="4"></td></tr>
+<tr><td class="exp_summary_delim_text"  colspan="4">System</td></tr>
+<tr><td class="_td_shift_20"><strong><span class="tooltip-maqao" title="" tooltip_id="50" >OS Version</span></strong></td><td colspan="3">Linux 5.14.0-687.26.1.el9_8.x86_64 #1 SMP PREEMPT_DYNAMIC Tue Jul 14 16:32:02 EDT 2026</td></tr>
+<tr><td class="_td_shift_20"><strong><span class="tooltip-maqao" title="" tooltip_id="51" >Architecture used during static analysis</span></strong></td><td>x86_64</td>
+<td class="_td_shift_20 _td_shift_left_20"><strong><span class="tooltip-maqao" title="" tooltip_id="52" >Micro Architecture used during static analysis</span></strong></td><td>HASWELL_E</td></tr>
+<tr><td class="_td_shift_20"><strong><span class="tooltip-maqao" title="" tooltip_id="53" >Huge Pages</span></strong></td><td>always</td>
+<td class="_td_shift_20 _td_shift_left_20"><strong><span class="tooltip-maqao" title="" tooltip_id="54" >Maximal Frequency</span></strong></td><td>2.50 GHz</td></tr>
+<tr><td class="_td_shift_20"><strong><span class="tooltip-maqao" title="" tooltip_id="55" >Frequency Driver</span></strong></td><td>intel_cpufreq</td>
+<td class="_td_shift_20 _td_shift_left_20"><strong><span class="tooltip-maqao" title="" tooltip_id="56" >Frequency Governor</span></strong></td><td>performance</td></tr>
+<tr><td class="exp_summary_delim_empty" colspan="4"></td></tr>
+<tr><td class="exp_summary_delim_text"  colspan="4">Other</td></tr>
+<tr><td class="_td_shift_20"><strong>MAQAO Version</strong></td><td colspan="3">2026.2.0</td></tr>
+<tr><td class="_td_shift_20"><strong>MAQAO Build</strong></td><td colspan="3">0c2f12d948125e4098d222f51fbec50774db74ff::20261130-155628</td></tr>
+</table>
+<style>
+#_OV_exp_summary {
+  border-collapse: collapse;
+}
+#_OV_exp_summary tr:nth-child(odd) {
+  background-color: var(--table_row_odd_background);
+}
+.exp_summary_delim_empty {
+  background-color: var(--background);
+  height: 15px;
+}
+.exp_summary_delim_text {
+  background-color: var(--fixed_box_header_background);
+  color: var(--fixed_box_header_font);
+}
+.comp_opt_header {
+  cursor: pointer;
+  border-width: 2px 2px 2px 2px;
+  border-style: solid;
+  border-color: var(--background);
+}
+#_OV_exp_summary tr:nth-child(odd) .comp_opt_header {
+  border-color: var(--table_row_odd_background);
+}
+#_OV_exp_summary tr:nth-child(odd) .comp_opt_header:hover {
+  border-color: var(--fixed_box_header_background);
+}
+.comp_opt_header:hover {
+  border-color: var(--fixed_box_header_background);
+}
+.comp_opts_hidden, .toggle_arrow_hidden {
+  display: none;
+}
+.toggle_arrow {
+  padding-left: 5px;
+}
+</style>
+<script>
+function toggle_comp_opts () {
+  let objs = document.getElementsByClassName ("comp_opts");
+  for (const o of objs) {
+    o.classList.toggle ("comp_opts_hidden")
+  }
+  objs = document.getElementsByClassName ("toggle_arrow");
+  for (const o of objs) {
+    o.classList.toggle ("toggle_arrow_hidden")
+  }
+}
+</script>
+</table></div></div>
+<div class="_fixed_box" style="width:35%;display: table-cell;">
+<h3 class="_header">Configuration Summary<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="57"></span></h3>
+<div class="_content">
+<table id="_OV_conf_summary" style="width:100%;">
+<tr><td class="_td_shift_20" style="width:50%;">Dataset</td><td></td></tr>
+<tr><td class="_td_shift_20" style="width:50%;">Run Command</td><td>&lt;executable&gt;  --version 2 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 100 --nb-repeat 1</td></tr>
+<tr><td class="_td_shift_20" style="width:50%;">Filter</td><td>Not Used</td></tr>
+<tr><td class="_td_shift_20" style="width:50%;">Profile Start</td><td>Not Used</td></tr>
+<tr><td class="_td_shift_20" style="width:50%;">Profile Stop</td><td>Not Used</td></tr>
+</table></div></div></div>
+<div style="display: table-row;height:5px;"></div></div>
+<script class="code" >
+function __resize_chart (__id__) {
+  const winwidth = window.outerWidth;
+  switch (__id__) {
+    case 0:  break;
+    case 1: __draw_MAQAO_chart_1();
+ break;
+    case 2: document.getElementById ("MAQAO_chart_2").parentNode.style.width = (winwidth * 0.59)+"px"; break;
+    case 3: document.getElementById ("MAQAO_chart_3").parentNode.style.width = (winwidth * 0.59)+"px"; break;
+    case 4: document.getElementById ("MAQAO_chart_4").parentNode.style.width = (winwidth * 0.59)+"px"; break;
+    case 5: document.getElementById ("MAQAO_chart_5").parentNode.style.width = (winwidth * 0.59)+"px"; break;
+    case 7:  break;
+    case 9: document.getElementById ("MAQAO_chart_9").parentNode.style.width = (winwidth * 0.59)+"px"; break;
+    case 12: document.getElementById ("MAQAO_chart_12").parentNode.style.width = (winwidth * 0.59)+"px"; break;
+    case 13: document.getElementById ("MAQAO_chart_13").parentNode.style.width = (winwidth * 0.59)+"px"; break;
+    case 14: document.getElementById ("MAQAO_chart_14").parentNode.style.width = (winwidth * 0.59)+"px"; break;
+    case 15: document.getElementById ("MAQAO_chart_15").parentNode.style.width = (winwidth * 0.59)+"px"; break;
+  }
+}
+function __show_chart (__id__) {
+  var ids = [0, 1, 2, 3, 4, 5, 7, 9, 12, 13, 14, 15];
+  for (var i = 0; i < ids.length; i++) {
+    let e = document.getElementById("chart_"+ids[i]+"_fixed");
+    if (e) {
+      if (__id__ == ids[i]) {
+        e.style.display = "table-cell";
+      }
+      else {
+        e.style.display = "none";
+      }
+    }
+  }
+  __resize_chart (__id__)
+}
+function _onresize () {
+  var ids = [0, 1, 2, 3, 4, 5, 7, 9, 12, 13, 14, 15];
+  for (var i = 0; i < ids.length; i++) {
+    var e = document.getElementById("chart_"+ids[i]+"_fixed");
+    if (e && e.style.display != "none") {
+       __resize_chart (ids[i]);
+    }
+  }
+  __maqao_legacy_onresize ();
+}
+function __toggle_time () {
+  let toggle = document.getElementById ("toggle_time_switch");
+  if (! toggle) {
+    return false;
+  }
+  const keys = ["activity_ratio", "average_active_threads_count", "affinity_stability", "loops_time", "innerloops_time", "user_time", "speedup_if_perfect_MPI_OMP_PTHREAD", "speedup_if_perfect_MPI_OMP_PTHREAD_LOAD_DISTRIBUTION", "speedup_if_clean", "speedup_if_fp_vect", "speedup_if_fully_vectorised", "speedup_if_FP_only", ];
+  for (let k of keys) {
+    let e_val = null;
+    let e_help = null;
+    // Handle case main object is a table row (single line global metric)
+    let main_obj = document.getElementById ("tr_"+k);
+    if (main_obj) {
+      e_val = main_obj.children[1];
+      if (e_val
+      &&  e_val.firstChild
+      &&  e_val.firstChild.tagName == "SPAN") {
+        e_val = e_val.firstChild;
+      }
+      e_help = main_obj.children[0];
+      if (e_help
+      &&  e_help.firstChild
+      &&  e_help.firstChild.tagName == "SPAN") {
+        e_help = e_help.firstChild;
+      }
+    }
+    else {
+      // Handle case main object is a table body (dual line global metric)
+      main_obj = document.getElementById ("tbody_"+k);
+      if (main_obj) {
+        e_val = main_obj.firstChild.children[2];
+        if (e_val
+        &&  e_val.firstChild
+        &&  e_val.firstChild.tagName == "SPAN") {
+          e_val = e_val.firstChild;
+        }
+        e_help = main_obj.firstChild.children[0];
+        if (e_help
+        &&  e_help.firstChild
+        &&  e_help.firstChild.tagName == "SPAN") {
+          e_help = e_help.firstChild;
+        }
+      }
+    }
+    // Update values
+    if (main_obj) {
+      if (toggle.checked) {
+        if (e_val && main_obj.dataset.valuealt) {
+          e_val.innerHTML = main_obj.dataset.valuealt;
+        }
+        if (e_help && main_obj.dataset.helpalt) {
+          e_help.setAttribute ("tooltip_id", main_obj.dataset.helpalt);
+        }
+      }
+      else {
+        if (e_val && main_obj.dataset.value) {
+          e_val.innerHTML = main_obj.dataset.value;
+        }
+        if (e_help && main_obj.dataset.help) {
+          e_help.setAttribute ("tooltip_id", main_obj.dataset.help);
+        }
+      }
+    }
+  }}
+var resizeId;
+window.addEventListener("resize", function() {
+  clearTimeout(resizeId);
+  resizeId = setTimeout(_onresize, 250);
+});
+$(document).ready(function(){
+  __show_chart (0);
+  __resize_chart (0);
+  __toggle_time ();
+});
+</script>
+<style>
+.border_left_hover:hover {
+  border-left: 4px solid var(--fixed_box_borders);
+}
+#_tab_global_metrics {
+  border-collapse:collapse;
+  width:100%;
+  border-left: 4px solid var(--background);
+}
+#_tab_global_metrics .tbody-clickable:hover:not(:first-child) {
+  border-left: 4px solid var(--fixed_box_borders);
+}
+._table_i_odd {
+  background-color: var(--table_row_odd_background);
+  border: 0px;
+}
+.return_button {
+  float:right;
+  margin-right:20px;
+  padding: 0px 5px 0px 5px;
+  cursor: pointer;
+}
+.return_button:hover {
+  border: 2px dashed white;
+  margin-top: -2px;
+  margin-right: 18px;
+}
+#_OV_conf_summary{
+  border-collapse: collapse;
+}
+#_OV_conf_summary tr:nth-child(odd){
+  background-color: var(--table_row_odd_background);
+}
+._td_shift_20 {
+  padding-right: 20px;
+}
+._td_shift_left_20 {
+  padding-left: 20px;
+}
+._link_table {
+  cursor: pointer;
+  border: 2px solid white;
+}
+._link_table:hover {
+  border-color: var(--fixed_box_borders);
+}
+.malt_delim {
+  background-color: var(--fixed_box_header_background);
+  color: var(--fixed_box_header_font);
+  padding-left: 20px;
+}
+</style>
+
+  <div id="MaqaoModal" class="maqao_modal">
+    <div class="maqao_modal-content">
+      <div class="maqao_modal-header">
+        <p id="maqao_modal-title"></p>
+        <span class="maqao_close">&times;</span>
+      </div>
+      <div id="maqao_modal-body" class="maqao_modal-body">
+      </div>
+    </div>
+  </div>
+</div><script>
+var tooltips_texts = ['Details some global metrics that summarize the application performance. Moving the cursor over a metric displays some help about the metric. Most of rows can be clicked to display a chart related to the analysis. On the top right of these charts, a return arrow can be clicked to display the summary chart. Metrics colors are:<ul><li><span style="background:#66cc00;">green </span> when the value is good.</li><li><span style="background:#FFCC99; width:20px;">light orange </span> when the value is good but it can be improved.</li><li><span style="background:#FF950E; width:20px;">orange </span> when the value is average and shows a potential performance issue.</li><li><span style="background:#FF3333; width:20px;">red </span> when the value is bad and shows probably a performance issue.</li></ul>',
+'Time spent by the application in seconds',
+'Average of the Thread Profiled Time ( = Sum of all Thread Profiled Time divided by sum of all Thread Total Time',
+'Application profiling duration in seconds. A too low value means the profiling does not last long enough, and it could lead to an inaccurate profile.',
+'99.23% of the total time',
+'Time spent by the application in seconds excluding the time spent in the MPI launcher',
+'Sum of threads CPU time divided by thread count.',
+'Sum over all threads of their CPU time divided by the sum of their walltime.',
+'Sum over all threads of their CPU time divided by the sum for all threads of their Profiled Time.',
+'Sum over all threads of their active time divided by the application walltime.',
+'Sum over all threads of their active time divided by the application profiled time.',
+'Sum over all threads of the max time spent on the same CPU divided by the sum over all threads of the thread walltime.',
+'Sum over all threads of the max time spent on the same CPU divided by the sum over all threads of the thread profiled time.',
+'Percentage of the application time spent in loops (excluding loops present in modules not analyzed by the profiler). It represents 1.32 seconds.',
+'Percentage of the application time spent in innermost loops (excluding loops present in modules not analyzed by the profiler). It represents 1.25 seconds.',
+'Percentage of the application time spent in user code (meaning the time spent in the binary and external libraries specified in custom_categories).',
+'Global score based on basic options to use with the compiler to have good performance. Related report is based on the hottest profiled function, so it may not be fully representative of how each module was really compiled.',
+'Processor friendly data layout. Accessing contiguous data is faster.\nHigher is better.<br/>Clicking on this metric opens the loop index page on a new tab.',
+'Potential speedups are based on active time (not total time aka walltime).<br/>Considering two loops that can be accelerated by 2x (resp. 3x) and covering 20% (resp. 60%) of application active time, potential speedup is 100 / (20/2 + 60/3 + 20) = 2.',
+'Optimistic speedup available by reducing the number of paths in loops. Having multiple paths in a loop can prevent the compiler to vectorize the code, decreasing performances. The metric provides an estimation of a global speedup that can be achieved if all loops with more than two paths were fully vectorized.\nLower is better.',
+'Optimistic speedup if OpenMP, MPI, Pthread and TBB runtimes are perfect.\nLower is better.\nThis metric presents an estimation of the speed-up at application level if the MPI/OpenMP/Pthread/TBB behaviour is perfect.\nspeedup = MAX (time) / MAX (time without OpenMP, MPI, Pthread and TBB)',
+'Optimistic speedup if OpenMP, MPI, Pthread and TBB runtimes are perfect and the load distribution if perfect.\nLower is better.\nThis metric presents an estimation of the speed-up at application level if most common parallel bottelnecks are perfect.\nspeedup = MAX (time) / AVG (time without OpenMP, MPI, Pthread and TBB)',
+'Optimistic speedup if all instructions performing addresses computations and scalar integer computations have been deleted. \nLower is better.',
+'Lower is better.',
+'Number of loops to optimize to get 80% of the speedup.<br>Lower is better.',
+'Optimistic speedup if all floating point instructions are vectorized in all analyzed loops. Memory instructions are not considered as vectorized.\nLower is better.',
+'Lower is better.',
+'Number of loops to optimize to get 80% of the speedup.<br>Lower is better.',
+'Optimistic speedup if all instructions are vectorized in all analyzed loops.\nLower is better.',
+'Lower is better.',
+'Number of loops to optimize to get 80% of the speedup.<br>Lower is better.',
+'Optimistic speedup if only arithmetic floating point instructions are kept.\nLower is better.',
+'Lower is better.',
+'Number of loops to optimize to get 80% of the speedup.<br>Lower is better.',
+'Back to CQA Potential Speedups Summary',
+'Back to CQA Potential Speedups Summary',
+'Average number of active threads during the run. The application execution time is split into 100 equal time slices.<br/>For each slice, the line value is equal to the total number of active threads (a thread is active if the profiler get at least one sample during the slice).<br/>A grey bar means the profiler was disabled during the slice. Else a colored or empty bar indicates the average count of threads that were active.<br/>',
+'Back to CQA Potential Speedups Summary',
+'Back to CQA Potential Speedups Summary',
+'Repartition of innermost loops by coverage.<br>For each range of coverage in the X-axis, the blue bars (leftmost) represent the number of innermost loops within this range while the orange bar (rightmost) represent their cumulated coverage. The line represents the cumulated coverage of innermost loops in a given range and preceding ones.',
+'Back to CQA Potential Speedups Summary',
+'Back to CQA Potential Speedups Summary',
+'Name of the source object (binary file or source file)',
+'Back to CQA Potential Speedups Summary',
+'Back to CQA Potential Speedups Summary',
+'Back to CQA Potential Speedups Summary',
+'Back to CQA Potential Speedups Summary',
+'Back to CQA Potential Speedups Summary',
+'Details about how the experiment has been run',
+'Options are based on the hottest profiled source file, it may not be fully representative of compilation options really used to generate the binary file. Click to expand / collapse the row.',
+'Retrieved by C call to uname',
+'Retrieved by MAQAO',
+'Retrieved by MAQAO',
+'/sys/kernel/mm/transparent_hugepage/enabled',
+'/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq',
+'/sys/devices/system/cpu/cpu0/cpufreq/scaling_driver',
+'/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor',
+'Details about how the experiment has been set up. All elements come from the configuration parameters given to ONE-View'];
+var modal = document.getElementById('MaqaoModal');
+var span = document.getElementsByClassName("maqao_close")[0];
+span.onclick = function() {
+    modal.style.display = "none";
+}
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+const getCellValue = (tr, idx) => tr.children[idx].innerText || tr.children[idx].textContent;
+const comparer = (idx, asc) => (a, b) => ((v1, v2) => 
+    v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v2 - v1 : v1.toString().localeCompare(v2)
+    )(getCellValue(asc ? a : b, idx) === '' ? -1: (getCellValue(asc ? a : b, idx).replace(/\s/g,'')), 
+      getCellValue(asc ? b : a, idx) === '' ? -1: (getCellValue(asc ? b : a, idx).replace(/\s/g,'')));
+addLoadEvent(function(){
+  document.querySelectorAll('._fixed_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    Array.from(table.querySelectorAll('tr:nth-child(n+2)'))
+        .sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc))
+        .forEach(tr => table.appendChild(tr) );
+  })));
+});
+function __color_tree_table (__table__) {
+  if (!__table__
+  ||  ! __table__.classList.contains ("alternate_row_colors")) {
+    return ;
+  }
+  let i_visible = 1;
+  for (let i = 1, row; row = __table__.rows[i]; i++) {
+    if (row.classList.contains ("_outer_row")) {
+      if (!row.classList.contains ("_tree_hidden")) {
+        i_visible ++;
+      }
+    }
+    if (i_visible % 2 == 1) {
+      row.classList.add ("_odd_row");
+    }
+    else {
+      row.classList.remove ("_odd_row");
+    }
+  }
+}
+addLoadEvent(function(){
+  document.querySelectorAll("._tree_table").forEach(tab => __color_tree_table (tab));
+  document.querySelectorAll('._tree_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    let last_id = "";
+    const t_outermost = new Array ();
+    const t_children  = new Map ();
+    for (let i = 1, row; row = table.rows[i]; i++) {
+      if (row.classList.contains ("_outer_row")) {
+        t_outermost.push (row);
+        last_id = row.id;
+        t_children [last_id] = new Array ();
+      }
+      else {
+        t_children [last_id].push (row);
+      }
+    }
+    t_outermost.sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc));
+    for (let i = 0, row; row = t_outermost[i]; i++) {
+      table.appendChild(row)
+      for (let j = 0, child; child = t_children[row.id][j]; j++) {
+        table.appendChild(child)
+      }
+    }
+    __color_tree_table (table);
+  })));
+});
+// Hide unselected tabs
+addLoadEvent(function(){
+  var x = document.getElementsByClassName("_tab_header_li");
+  for (var i = 0; i < x.length; i++) {
+    if (x[i].classList.contains("selected_tab") == false) {
+      var e = document.getElementById (x[i].dataset.tab);
+      e.style.display = "none";
+    }
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html translate="no" lang="en-US"><head><title>OV - Compare Index</title>
+<meta charset="utf-8" />
+<meta name="google" content="notranslate" />
+<link rel="stylesheet" type="text/css" media="screen" href="css/ui.jqgrid.css" />
+<link rel="stylesheet" type="text/css" href="css/themes/redmond_custom/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="css/themes/redmond_custom/jquery.jqplot.min.css" />
+<link rel="stylesheet" type="text/css" href="css/MAQAO_theme.css" />
+<link rel="stylesheet" type="text/css" href="css/maqao_modal.css" />
+<link rel="stylesheet" type="text/css" href="css/global.css" />
+<link rel="stylesheet" type="text/css" href="css/maqao_menu.css" />
+<script src="js/jquery-1.9.0.min.js" ></script>
+<script src="js/jquery-ui-1.10.3.custom.min.js" ></script>
+<script src="js/grid.locale-en.js" ></script>
+<script src="js/jquery.jqGrid.min.js" ></script>
+<script src="js/d3.min.js" ></script>
+<script class="include" src="js/chart.min.js"></script>
+<script class="include" src="js/maqao_utils.js"></script>
+<script src="js/flamegraph.js" ></script>
+<script class="include" src="js/maqao_menu.js"></script>
+<script>
+addLoadEvent(function(){
+  var theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    loadCSS("css/"+theme+".css");
+  }
+  else {
+    localStorage.setItem("__MAQAO_OV_theme__", "MAQAO_theme");
+    loadCSS("css/MAQAO_theme.css");
+  }
+});
+</script>
+</head><body>
+<div id="__chartJS_tooltip" class="tt_chartJS"></div>
+<div id="page_title"><img alt="MAQAO" id="maqao_logo" src="images/MAQAO_small_logo.png"/><ul id="maqao_menu"><li ><a class="_current_page _first_menu_level" href="index.html">Global</a><ul><li ><a  href="config.html">Configurations</a></li><li ><a  href="env.html">Environment Variables</a></li><li ><a  href="outputs.html">Outputs</a></li><li ><a  href="log.html">Logs</a></li><li ><a  href="tools_status.html">Tools Status</a></li></ul></li><li ><a  href="summary.html">Summary</a></li><li ><a  href="application.html">Application</a></li><li ><a  href="fcts_and_loops.html">Functions</a></li><li ><a  href="loops_index.html">Loops</a></li><li ><a  href="topology.html">Topology</a><ul><li ><a  href="lstopo.html">lstopo</a></li><li ><a  href="lstopo_PU.html">lstopo_PU</a></li><li ><a  href="lstopo_threads.html">lstopo_threads</a></li></ul></li></ul>
+<span><img alt="options" id="menu_options_icon" src="images/gear_20.png" onclick="__open_options ()"/></span>
+</div>
+<script>
+function __change_theme () {
+  var new_theme = document.getElementById("select_theme").value;
+  localStorage.setItem("__MAQAO_OV_theme__", new_theme);
+    loadCSS("css/"+new_theme+".css");
+}
+function __open_options () {
+  var elem = document.getElementById ("options_configuration");
+  if (elem.dataset.open == "false") {
+    elem.dataset.open = "true";
+    elem.style.display = "block";
+  }
+  else {
+    elem.dataset.open = "false";
+    elem.style.display = "none";
+  }
+}
+</script>
+<div id="anchor_file_start"></div>
+<div id="maqao_content">
+<div>
+  <div id="spacer_page_title" ></div>
+  <div id="options_configuration" data-open="false" style="display:none;">
+    <h3 id="options_configuration_header">Report Configuration</h3>
+    <span style="margin-left:10px;"><label for="select_theme">Theme: </label>    <select name="theme" id="select_theme" onchange="__change_theme ()">  <option value="MAQAO_theme">MAQAO_theme</option>  <option value="darkgrey">darkgrey</option>  <option value="cyan">cyan</option></select></span>    <span style="margin-left:10px;"><label for="select_chart_theme">Chart Theme: </label>    <select name="theme" id="select_chart_theme" onchange="__change_chart_theme ()">  <option value="Default_Chart_Theme">Default_Chart_Theme</option>  <option value="grey">grey</option></select></span></div>
+</div>
+<script>
+  let theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    document.getElementById("select_theme").value = theme;
+  }
+  theme = localStorage.getItem("__MAQAO_OV_chart_theme__");
+  if (theme) {
+    document.getElementById("select_chart_theme").value = theme;
+  }
+document.getElementById("spacer_page_title").style.height = (document.getElementById("page_title").clientHeight + 25)+"px";
+var obj = document.getElementById("page_title");
+if (obj) {
+  var elems = document.getElementsByClassName ("_first_menu_level")
+  if (obj.clientHeight < 90) {
+    for (var i = 0; i < elems.length; i++) {
+      elems.item(i).style.borderBottomLeftRadius = "";
+      elems.item(i).style.borderBottomRightRadius = "";
+    }
+  }
+  else {
+    for (var i = 0; i < elems.length; i++) {
+      elems.item(i).style.borderBottomLeftRadius = "10px";
+      elems.item(i).style.borderBottomRightRadius = "10px";
+    }
+  }
+}
+</script>
+<!--
+  ** MAQAO CONFIG
+  ** commit: 0c2f12d948125e4098d222f51fbec50774db74ff::20261130-155628
+  ** profile: 
+  ** branch: binary_release_x86_64_for_x86_64-aarch64
+  **
+-->
+<p id="help_main">Help is available by moving the cursor above any <img src="images/help_icon_20.png" style="vertical-align: middle;background-color:var(--fixed_box_header_background);"></img> symbol or by checking <a href="https://www.maqao.org/documentation.html">MAQAO website</a>.</p>
+<div id="reports_description_box"><div class="_accordion_box collapsed" ><h3 id="_accordion_header_1" class="_header collapsed" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25B6;</span>Compared Reports</h3><div id="_accordion_content_1" class="_content collapsed"><ul>
+  <li>r0: results/starpu_512</li>
+  <li>r1: results/starpu_1024</li>
+  <li>r2: results/starpu_4096</li>
+</ul>
+</div></div></div><div style="width: 100%; display: table;"><div style="display: table-row"><div id="_tab_global_metrics_box" class="_fixed_box" style="display:table-cell;width:50%;"><h3 class="_header">Global Metrics<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="0"></span></h3><div class="_content"><table id="_tab_global_metrics">
+<tr><th colspan="2" style="width:40%;">Metric</th><th style="width:20%;"><span class="tooltip-maqao" title="" tooltip_id="1" >r0</span></th><th style="width:20%;"><span class="tooltip-maqao" title="" tooltip_id="2" >r1</span></th><th style="width:20%;"><span class="tooltip-maqao" title="" tooltip_id="3" >r2</span></th></tr><tr id="tr_total_time" class="_tr_odd"  data-help="4" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="4">Total Time (s)</span></td><td style="background-color:var(--score_color_);" data-value="0.12" >0.12</td><td style="background-color:var(--score_color_);" data-value="0.17" >0.17</td><td style="background-color:var(--score_color_);" data-value="1.37" >1.37</td></tr>
+<tr id="tr_part_app_profiled" class=" border_left_hover"  style="cursor: pointer;" onclick="set_chart(-1, 8);"  data-help="5" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="5">Part of Application Profiled (%)</span></td><td style="background-color:var(--score_color_);" data-value="100" >100</td><td style="background-color:var(--score_color_);" data-value="100" >100</td><td style="background-color:var(--score_color_);" data-value="100" >100</td></tr>
+<tr id="tr_profiled_time" class="_tr_odd"  data-help="6" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="6">Max (Thread Active Time) (s)</span></td><td style="background-color:var(--score_color_bad);" data-value="0.10" ><span class="tooltip-maqao" title="" tooltip_id="7" >0.10</span></td><td style="background-color:var(--score_color_bad);" data-value="0.12" ><span class="tooltip-maqao" title="" tooltip_id="8" >0.12</span></td><td style="background-color:var(--score_color_good);" data-value="1.29" ><span class="tooltip-maqao" title="" tooltip_id="9" >1.29</span></td></tr>
+<tr id="tr_application_time" class=""  data-help="10" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="10">Application Time (s)</span></td><td style="background-color:var(--score_color_);" data-value="0.12" >0.12</td><td style="background-color:var(--score_color_);" data-value="0.17" >0.17</td><td style="background-color:var(--score_color_);" data-value="1.37" >1.37</td></tr>
+<tr id="tr_average_active_time" class="_tr_odd"  data-help="11" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="11">Average Active Time (s)</span></td><td style="background-color:var(--score_color_);" data-value="0.04" >0.04</td><td style="background-color:var(--score_color_);" data-value="0.10" >0.10</td><td style="background-color:var(--score_color_);" data-value="1.22" >1.22</td></tr>
+<tr id="tr_activity_ratio" class=""  data-helpalt="12"  data-help="13" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="13">Activity Ratio (%)</span></td><td style="background-color:var(--score_color_);" data-value="81.3"  data-valuealt="81.3" >81.3</td><td style="background-color:var(--score_color_);" data-value="77.9"  data-valuealt="77.9" >77.9</td><td style="background-color:var(--score_color_);" data-value="94.1"  data-valuealt="94.1" >94.1</td></tr>
+<tr id="tr_average_active_threads_count" class="_tr_odd border_left_hover"  style="cursor: pointer;" onclick="set_chart(-1, 6);"  data-helpalt="14"  data-help="15" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="15">Average number of active threads</span></td><td style="background-color:var(--score_color_);" data-value="3.730"  data-valuealt="3.730" >3.730</td><td style="background-color:var(--score_color_);" data-value="1.176"  data-valuealt="1.176" >1.176</td><td style="background-color:var(--score_color_);" data-value="11.556"  data-valuealt="11.556" >11.556</td></tr>
+<tr id="tr_affinity_stability" class=""  data-helpalt="16"  data-help="17" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="17">Affinity Stability (%)</span></td><td style="background-color:var(--score_color_);" data-value="83.6"  data-valuealt="83.6" >83.6</td><td style="background-color:var(--score_color_);" data-value="94.8"  data-valuealt="94.8" >94.8</td><td style="background-color:var(--score_color_);" data-value="98.2"  data-valuealt="98.2" >98.2</td></tr>
+<tr id="tr_loops_time" class="_tr_odd border_left_hover"  style="cursor: pointer;" onclick="set_chart(-1, 0);"  data-help="18" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="18">Time in analyzed loops (%)</span></td><td style="background-color:var(--score_color_);" data-value="22.0"  data-valuealt="22.0" >22.0</td><td style="background-color:var(--score_color_);" data-value="20.5"  data-valuealt="20.5" >20.5</td><td style="background-color:var(--score_color_);" data-value="63.5"  data-valuealt="63.5" >63.5</td></tr>
+<tr id="tr_innerloops_time" class=" border_left_hover"  style="cursor: pointer;" onclick="set_chart(-1, 2);"  data-help="19" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="19">Time in analyzed innermost loops (%)</span></td><td style="background-color:var(--score_color_);" data-value="22.0"  data-valuealt="22.0" >22.0</td><td style="background-color:var(--score_color_);" data-value="20.5"  data-valuealt="20.5" >20.5</td><td style="background-color:var(--score_color_);" data-value="63.5"  data-valuealt="63.5" >63.5</td></tr>
+<tr id="tr_user_time" class="_tr_odd border_left_hover"  style="cursor: pointer;" onclick="set_chart(-1, 4);"  data-help="20" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="20">Time in user code (%)</span></td><td style="background-color:var(--score_color_);" data-value="22.0"  data-valuealt="22.0" >22.0</td><td style="background-color:var(--score_color_);" data-value="20.5"  data-valuealt="20.5" >20.5</td><td style="background-color:var(--score_color_);" data-value="63.5"  data-valuealt="63.5" >63.5</td></tr>
+<tr id="tr_compilation_options" class=" border_left_hover"  style="cursor: pointer;" onclick="set_chart(-1, 5);"  data-help="21" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="21">Compilation Options Score (%)</span></td><td style="background-color:var(--score_color_acceptable);" data-value="50.0" >50.0</td><td style="background-color:var(--score_color_acceptable);" data-value="50.0" >50.0</td><td style="background-color:var(--score_color_acceptable);" data-value="50.0" >50.0</td></tr>
+<tr id="tr_array_access_efficiency" class="_tr_odd border_left_hover"  style="cursor: pointer;" onclick="window.open('loops_index.html?view=aa_eff&updls=false', '_blank').focus();"  data-help="22" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="22">Array Access Efficiency (%)</span></td><td style="background-color:var(--score_color_good);" data-value="100" >100</td><td style="background-color:var(--score_color_good);" data-value="100" >100</td><td style="background-color:var(--score_color_good);" data-value="100" >100</td></tr>
+<tr><td colspan="5" style="height: 15px;"></td></tr>
+<tbody><tr><td colspan="3" style="background-color: var(--fixed_box_header_background);color: var(--fixed_box_header_font);padding-left: 20px;">Potential Speedups</td><td colspan="2" style="background-color: var(--fixed_box_header_background);color: var(--fixed_box_header_font);"><span class="tooltip-maqao" title="" tooltip_id="23"><img style="float:right;margin-right:20px;" src="images/help_icon_20.png"></span></td></tr></tbody>
+<tr id="tr_flow_complexity" class=" border_left_hover"  style="cursor: pointer;" onclick="set_chart(-1, 1);"  data-help="24" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="24">Perfect Flow Complexity</span></td><td style="background-color:var(--score_color_good);" data-value="1.00" >1.00</td><td style="background-color:var(--score_color_good);" data-value="1.00" >1.00</td><td style="background-color:var(--score_color_good);" data-value="1.00" >1.00</td></tr>
+<tr id="tr_speedup_if_perfect_MPI_OMP_PTHREAD" class="_tr_odd"  data-help="25" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="25">Perfect OpenMP/MPI/Pthread/TBB</span></td><td style="background-color:var(--score_color_good);" data-value="1.05"  data-valuealt="1.05" >1.05</td><td style="background-color:var(--score_color_good);" data-value="1.00"  data-valuealt="1.00" >1.00</td><td style="background-color:var(--score_color_good);" data-value="1.06"  data-valuealt="1.06" >1.06</td></tr>
+<tr id="tr_speedup_if_perfect_MPI_OMP_PTHREAD_LOAD_DISTRIBUTION" class=""  data-help="26" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="26">Perfect OpenMP/MPI/Pthread/TBB + Perfect Load Distribution</span></td><td style="background-color:var(--score_color_medium);" data-value="2.86"  data-valuealt="2.86" >2.86</td><td style="background-color:var(--score_color_acceptable);" data-value="1.21"  data-valuealt="1.21" >1.21</td><td style="background-color:var(--score_color_acceptable);" data-value="1.13"  data-valuealt="1.13" >1.13</td></tr>
+<tr id="tr_gap" class="_tr_odd border_left_hover"  style="cursor: pointer;" onclick="set_chart(0);"  data-helpalt="26"  data-help="27" ><td colspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="27">Scalability - Gap</span></td><td data-value="1.000"  data-valuealt="1.000" >1.000</td><td data-value="0.227"  data-valuealt="0.227" >0.227</td><td data-value="12.180"  data-valuealt="12.180" >12.180</td></tr>
+<tbody  id="tbody_speedup_if_clean" class=" border_left_hover"  style="cursor: pointer;" onclick="set_chart(1);"  data-help="28" ><tr><td rowspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="28">No Scalar Integer</span></td><td class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="29">Potential Speedup</span></td><td style="background-color:var(--score_color_good);" data-value="1.00"  data-valuealt="1.00" >1.00</td><td style="background-color:var(--score_color_good);" data-value="1.00"  data-valuealt="1.00" >1.00</td><td style="background-color:var(--score_color_good);" data-value="1.00"  data-valuealt="1.00" >1.00</td></tr><tr><td class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="30">Nb Loops to get 80%</span></td><td style="background-color:var(--score_color_);">1</td><td style="background-color:var(--score_color_);">1</td><td style="background-color:var(--score_color_);">1</td></tr></tbody><tbody  id="tbody_speedup_if_fp_vect" class="_tr_odd border_left_hover"  style="cursor: pointer;" onclick="set_chart(2);"  data-help="31" ><tr><td rowspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="31">FP Vectorised</span></td><td class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="32">Potential Speedup</span></td><td style="background-color:var(--score_color_acceptable);" data-value="1.11"  data-valuealt="1.11" >1.11</td><td style="background-color:var(--score_color_acceptable);" data-value="1.10"  data-valuealt="1.10" >1.10</td><td style="background-color:var(--score_color_acceptable);" data-value="1.39"  data-valuealt="1.39" >1.39</td></tr><tr><td class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="33">Nb Loops to get 80%</span></td><td style="background-color:var(--score_color_);">1</td><td style="background-color:var(--score_color_);">1</td><td style="background-color:var(--score_color_);">1</td></tr></tbody><tbody  id="tbody_speedup_if_fully_vectorised" class=" border_left_hover"  style="cursor: pointer;" onclick="set_chart(3);"  data-help="34" ><tr><td rowspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="34">Fully Vectorised</span></td><td class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="35">Potential Speedup</span></td><td style="background-color:var(--score_color_acceptable);" data-value="1.24"  data-valuealt="1.24" >1.24</td><td style="background-color:var(--score_color_acceptable);" data-value="1.22"  data-valuealt="1.22" >1.22</td><td style="background-color:var(--score_color_medium);" data-value="2.25"  data-valuealt="2.25" >2.25</td></tr><tr><td class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="36">Nb Loops to get 80%</span></td><td style="background-color:var(--score_color_);">1</td><td style="background-color:var(--score_color_);">1</td><td style="background-color:var(--score_color_);">1</td></tr></tbody><tbody  id="tbody_speedup_if_FP_only" class="_tr_odd border_left_hover"  style="cursor: pointer;" onclick="set_chart(4);"  data-help="37" ><tr><td rowspan="2" class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="37">Only FP Arithmetic</span></td><td class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="38">Potential Speedup</span></td><td style="background-color:var(--score_color_good);" data-value="1.00"  data-valuealt="1.00" >1.00</td><td style="background-color:var(--score_color_good);" data-value="1.00"  data-valuealt="1.00" >1.00</td><td style="background-color:var(--score_color_good);" data-value="1.00"  data-valuealt="1.00" >1.00</td></tr><tr><td class="_td_shift_20"><span class="tooltip-maqao" title="" tooltip_id="39">Nb Loops to get 80%</span></td><td style="background-color:var(--score_color_);">1</td><td style="background-color:var(--score_color_);">1</td><td style="background-color:var(--score_color_);">1</td></tr></tbody></table></div></div>
+<div id="error_charts" style="width:100%;display:none;"></div><div id="chart_0_fixed" class="_fixed_box _OV_chart_RP" style="width:100%;"><h3 class="_header">Scalability Speedup<span class="tooltip-maqao-button extract-maqao rightpanelextract" title="" tooltip_id="40" onclick="extract_panel ('chart_0_fixed');"></span>
+</h3><div class="_content">
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_0"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_0 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_0");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "results/starpu_512", _1: 1, _2: 1, },
+      {label: "results/starpu_1024", _1: 0.74, _2: 0.17, },
+      {label: "results/starpu_4096", _1: 0.09, _2: 1.08, },
+    ];
+    const legend_labels = ["Speedup", "Ideal Speedup If Perfect Scaling", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_0"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Run"},},
+            y: {type: y_type, title: {display: true, text: "Speedup (higher is better)"},min: 0,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "line", order: 1, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#4bb2c5", backgroundColor: "#4bb2c5", },
+            {type: "line", order: 1, borderDash: [8], label: legend_labels[1], data: data.map(row => row._2),borderColor: "#eaa228", backgroundColor: "#eaa228", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_0 ();
+})();
+      </script></div></div>
+<div id="chart_1_fixed" class="_fixed_box _OV_chart_RP" style="width:100%;"><h3 class="_header">Cumulated Speedup If No Scalar Integer<span class="tooltip-maqao-button extract-maqao rightpanelextract" title="" tooltip_id="41" onclick="extract_panel ('chart_1_fixed');"></span>
+</h3><div class="_content">
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_1"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_1 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_1");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "1", _1: 1, _2: 1, _3: 1.0002, },
+      {label: "2", _1: 1, _2: 1, _3: 1.0002, },
+      {label: "3", _3: 1.0002, },
+    ];
+    const legend_labels = ["r0", "r1", "r2", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_1"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Number of Loops"},},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"},min: 1,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "line", order: 1, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#333399", backgroundColor: "#333399", },
+            {type: "line", order: 1, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#cc00cc", backgroundColor: "#cc00cc", },
+            {type: "line", order: 1, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#ffcc00", backgroundColor: "#ffcc00", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_1 ();
+})();
+      </script></div></div>
+<div id="chart_2_fixed" class="_fixed_box _OV_chart_RP" style="width:100%;"><h3 class="_header">Cumulated Speedup If FP Vectorized<span class="tooltip-maqao-button extract-maqao rightpanelextract" title="" tooltip_id="42" onclick="extract_panel ('chart_2_fixed');"></span>
+</h3><div class="_content">
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_2"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_2 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_2");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "1", _1: 1.0964, _2: 1.0867, _3: 1.3845, },
+      {label: "2", _1: 1.1098, _2: 1.102, _3: 1.3934, },
+      {label: "3", _3: 1.3942, },
+    ];
+    const legend_labels = ["r0", "r1", "r2", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_2"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Number of Loops"},},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"},min: 1,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "line", order: 1, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#333399", backgroundColor: "#333399", },
+            {type: "line", order: 1, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#cc00cc", backgroundColor: "#cc00cc", },
+            {type: "line", order: 1, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#ffcc00", backgroundColor: "#ffcc00", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_2 ();
+})();
+      </script></div></div>
+<div id="chart_3_fixed" class="_fixed_box _OV_chart_RP" style="width:100%;"><h3 class="_header">Cumulated Speedup If Fully Vectorized<span class="tooltip-maqao-button extract-maqao rightpanelextract" title="" tooltip_id="43" onclick="extract_panel ('chart_3_fixed');"></span>
+</h3><div class="_content">
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_3"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_3 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_3");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "1", _1: 1.2093, _2: 1.1863, _3: 2.2066, },
+      {label: "2", _1: 1.2381, _2: 1.2187, _3: 2.2462, },
+      {label: "3", _3: 2.2504, },
+    ];
+    const legend_labels = ["r0", "r1", "r2", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_3"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Number of Loops"},},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"},min: 1,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "line", order: 1, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#333399", backgroundColor: "#333399", },
+            {type: "line", order: 1, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#cc00cc", backgroundColor: "#cc00cc", },
+            {type: "line", order: 1, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#ffcc00", backgroundColor: "#ffcc00", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_3 ();
+})();
+      </script></div></div>
+<div id="chart_4_fixed" class="_fixed_box _OV_chart_RP" style="width:100%;"><h3 class="_header">Cumulated Speedup If Only FP Arithmetic<span class="tooltip-maqao-button extract-maqao rightpanelextract" title="" tooltip_id="44" onclick="extract_panel ('chart_4_fixed');"></span>
+</h3><div class="_content">
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_4"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_4 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_4");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "1", _1: 1, _2: 1, _3: 1.0004, },
+      {label: "2", _1: 1, _2: 1, _3: 1.0004, },
+      {label: "3", _3: 1.0004, },
+    ];
+    const legend_labels = ["r0", "r1", "r2", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_4"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Number of Loops"},},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"},min: 1,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "line", order: 1, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#333399", backgroundColor: "#333399", },
+            {type: "line", order: 1, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#cc00cc", backgroundColor: "#cc00cc", },
+            {type: "line", order: 1, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#ffcc00", backgroundColor: "#ffcc00", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_4 ();
+})();
+      </script></div></div>
+<div  id="loop_profile_charts" class="_fixed_box" style="width:100%;"><h3 class="_header">Loop Based Profiles<span class="tooltip-maqao-button extract-maqao rightpanelextract" title="" tooltip_id="45" onclick="extract_panel ('loop_profile_charts');"></span>
+</h3><div id="loop_profile_charts_content" class="_content _OV_chart_RP" style="overflow-y:auto;height:520px;max-height:520px;">
+<div class="_fixed_box" ><h3 class="_header">Innermost / Single Loops<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="46" ></span></h3>
+<div class="_content">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_5"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_5 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_5");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "> 8%", _1: 19.78, _2: 19.78, _3: 17.95, _4: 17.95, _5: 62.49, _6: 62.49, },
+      {label: "4% to 8%", _1: 0, _2: 19.78, _3: 0, _4: 17.95, _5: 0, _6: 62.49, },
+      {label: "2% to 4%", _1: 2.2, _2: 21.98, _3: 2.56, _4: 20.51, _5: 0, _6: 62.49, },
+      {label: "1% to 2%", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0, _6: 62.49, },
+      {label: "0.5% to 1%", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0.91, _6: 63.41, },
+      {label: "0.25% to 0.5%", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0, _6: 63.41, },
+      {label: "0.125% to 0.25%", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0, _6: 63.41, },
+      {label: "< 0.125%", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0.09, _6: 63.5, },
+    ];
+    const legend_labels = ["r0", "cumul. cov. r0", "r1", "cumul. cov. r1", "r2", "cumul. cov. r2", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_5"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Coverage Ranges"},},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"},min: 0,},
+            y2: {title: {display: true, text: "Cumulated Coverage (%)"}, position: "right", },
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#333399", backgroundColor: "#333399", },
+            {type: "line", order: 1, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#7979d2", backgroundColor: "#7979d2", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#cc00cc", backgroundColor: "#cc00cc", },
+            {type: "line", order: 1, label: legend_labels[3], data: data.map(row => row._4),borderColor: "#ff4dff", backgroundColor: "#ff4dff", },
+            {type: "bar", order: 2, label: legend_labels[4], data: data.map(row => row._5),borderColor: "#ffcc00", backgroundColor: "#ffcc00", },
+            {type: "line", order: 1, label: legend_labels[5], data: data.map(row => row._6),borderColor: "#ffe066", backgroundColor: "#ffe066", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_5 ();
+})();
+      </script></div></div><div class="_fixed_box" ><h3 class="_header">Inbetween Loops<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="47" ></span></h3>
+<div class="_content">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_6"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_6 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_6");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "> 8%", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "4% to 8%", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "2% to 4%", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "1% to 2%", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "0.5% to 1%", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "0.25% to 0.5%", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "0.125% to 0.25%", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "< 0.125%", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+    ];
+    const legend_labels = ["r0", "cumul. cov. r0", "r1", "cumul. cov. r1", "r2", "cumul. cov. r2", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_6"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Coverage Ranges"},},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"},min: 0,},
+            y2: {title: {display: true, text: "Cumulated Coverage (%)"}, position: "right", },
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#333399", backgroundColor: "#333399", },
+            {type: "line", order: 1, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#7979d2", backgroundColor: "#7979d2", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#cc00cc", backgroundColor: "#cc00cc", },
+            {type: "line", order: 1, label: legend_labels[3], data: data.map(row => row._4),borderColor: "#ff4dff", backgroundColor: "#ff4dff", },
+            {type: "bar", order: 2, label: legend_labels[4], data: data.map(row => row._5),borderColor: "#ffcc00", backgroundColor: "#ffcc00", },
+            {type: "line", order: 1, label: legend_labels[5], data: data.map(row => row._6),borderColor: "#ffe066", backgroundColor: "#ffe066", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_6 ();
+})();
+      </script></div></div><div class="_fixed_box" ><h3 class="_header">Outermost Loops<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="48" ></span></h3>
+<div class="_content">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_7"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_7 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_7");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "> 8%", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "4% to 8%", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "2% to 4%", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "1% to 2%", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "0.5% to 1%", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "0.25% to 0.5%", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "0.125% to 0.25%", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "< 0.125%", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+    ];
+    const legend_labels = ["r0", "cumul. cov. r0", "r1", "cumul. cov. r1", "r2", "cumul. cov. r2", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_7"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Coverage Ranges"},},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"},min: 0,},
+            y2: {title: {display: true, text: "Cumulated Coverage (%)"}, position: "right", },
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#333399", backgroundColor: "#333399", },
+            {type: "line", order: 1, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#7979d2", backgroundColor: "#7979d2", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#cc00cc", backgroundColor: "#cc00cc", },
+            {type: "line", order: 1, label: legend_labels[3], data: data.map(row => row._4),borderColor: "#ff4dff", backgroundColor: "#ff4dff", },
+            {type: "bar", order: 2, label: legend_labels[4], data: data.map(row => row._5),borderColor: "#ffcc00", backgroundColor: "#ffcc00", },
+            {type: "line", order: 1, label: legend_labels[5], data: data.map(row => row._6),borderColor: "#ffe066", backgroundColor: "#ffe066", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_7 ();
+})();
+      </script></div></div><div class="_fixed_box" ><h3 class="_header">Cumulated Coverage With All Loops</h3>
+<div class="_content">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_8"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_8 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_8");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "> 8%", _1: 19.78, _2: 17.95, _3: 62.49, },
+      {label: "4% to 8%", _1: 19.78, _2: 17.95, _3: 62.49, },
+      {label: "2% to 4%", _1: 21.98, _2: 20.51, _3: 62.49, },
+      {label: "1% to 2%", _1: 21.98, _2: 20.51, _3: 62.49, },
+      {label: "0.5% to 1%", _1: 21.98, _2: 20.51, _3: 63.41, },
+      {label: "0.25% to 0.5%", _1: 21.98, _2: 20.51, _3: 63.41, },
+      {label: "0.125% to 0.25%", _1: 21.98, _2: 20.51, _3: 63.41, },
+      {label: "< 0.125%", _1: 21.98, _2: 20.51, _3: 63.5, },
+    ];
+    const legend_labels = ["r0", "r1", "r2", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_8"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Coverage Ranges"},},
+            y: {type: y_type, title: {display: true, text: "Cumulated Coverage (%)"},min: 0,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "line", order: 1, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#333399", backgroundColor: "#333399", },
+            {type: "line", order: 1, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#cc00cc", backgroundColor: "#cc00cc", },
+            {type: "line", order: 1, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#ffcc00", backgroundColor: "#ffcc00", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_8 ();
+})();
+      </script></div></div></div></div>
+<div  id="inner_loop_profile_charts" class="_fixed_box" style="width:100%;"><h3 class="_header">Innermost Loop Based Profiles<span class="tooltip-maqao-button extract-maqao rightpanelextract" title="" tooltip_id="49" onclick="extract_panel ('inner_loop_profile_charts');"></span>
+</h3><div id="loop_profile_charts_content" class="_content _OV_chart_RP" style="overflow-y:auto;height:520px;max-height:520px;">
+<div class="_fixed_box" ><h3 class="_header">Coverage<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="50" ></span></h3>
+<div class="_content">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_9"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_9 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_9");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "> 8%", _1: 19.78, _2: 19.78, _3: 17.95, _4: 17.95, _5: 62.49, _6: 62.49, },
+      {label: "4% to 8%", _1: 0, _2: 19.78, _3: 0, _4: 17.95, _5: 0, _6: 62.49, },
+      {label: "2% to 4%", _1: 2.2, _2: 21.98, _3: 2.56, _4: 20.51, _5: 0, _6: 62.49, },
+      {label: "1% to 2%", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0, _6: 62.49, },
+      {label: "0.5% to 1%", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0.91, _6: 63.41, },
+      {label: "0.25% to 0.5%", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0, _6: 63.41, },
+      {label: "0.125% to 0.25%", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0, _6: 63.41, },
+      {label: "< 0.125%", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0.09, _6: 63.5, },
+    ];
+    const legend_labels = ["r0", "cumul. cov. r0", "r1", "cumul. cov. r1", "r2", "cumul. cov. r2", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_9"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Coverage Ranges"},},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"},min: 0,},
+            y2: {title: {display: true, text: "Cumulated Coverage (%)"}, position: "right", },
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#333399", backgroundColor: "#333399", },
+            {type: "line", order: 1, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#7979d2", backgroundColor: "#7979d2", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#cc00cc", backgroundColor: "#cc00cc", },
+            {type: "line", order: 1, label: legend_labels[3], data: data.map(row => row._4),borderColor: "#ff4dff", backgroundColor: "#ff4dff", },
+            {type: "bar", order: 2, label: legend_labels[4], data: data.map(row => row._5),borderColor: "#ffcc00", backgroundColor: "#ffcc00", },
+            {type: "line", order: 1, label: legend_labels[5], data: data.map(row => row._6),borderColor: "#ffe066", backgroundColor: "#ffe066", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_9 ();
+})();
+      </script></div></div><div class="_fixed_box" ><h3 class="_header">Count</h3>
+<div class="_content">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_10"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_10 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_10");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "> 8%", _1: 1, _2: 1, _3: 1, },
+      {label: "4% to 8%", _1: 0, _2: 0, _3: 0, },
+      {label: "2% to 4%", _1: 1, _2: 1, _3: 0, },
+      {label: "1% to 2%", _1: 0, _2: 0, _3: 0, },
+      {label: "0.5% to 1%", _1: 0, _2: 0, _3: 1, },
+      {label: "0.25% to 0.5%", _1: 0, _2: 0, _3: 0, },
+      {label: "0.125% to 0.25%", _1: 0, _2: 0, _3: 0, },
+      {label: "< 0.125%", _1: 0, _2: 0, _3: 1, },
+    ];
+    const legend_labels = ["r0", "r1", "r2", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_10"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Coverage Ranges"},},
+            y: {type: y_type, title: {display: true, text: "Count"},min: 0,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#333399", backgroundColor: "#333399", },
+            {type: "bar", order: 2, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#cc00cc", backgroundColor: "#cc00cc", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#ffcc00", backgroundColor: "#ffcc00", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_10 ();
+})();
+      </script></div></div></div></div>
+<div  id="application_categorization_charts" class="_fixed_box" style="width:100%;"><h3 class="_header">Application Categorization<span class="tooltip-maqao-button extract-maqao rightpanelextract" title="" tooltip_id="51" onclick="extract_panel ('application_categorization_charts');"></span>
+</h3><div id="application_categorization_charts_content" class="_content _OV_chart_RP" style="overflow-y:auto;height:520px;max-height:520px;">
+<div class="_fixed_box" style="margin-bottom:0px;" ><h3 class="_header">Time</h3>
+<div class="_content">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_11"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_11 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_11");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "r0", _1: 0.01, _2: 0.02, _3: 0.01, _4: 0.06, _5: 0, _6: 0, },
+      {label: "r1", _1: 0, _2: 0.02, _3: 0.02, _4: 0.06, _5: 0, _6: 0.01, },
+      {label: "r2", _1: 0.09, _2: 0.82, _3: 0.01, _4: 0.37, _5: 0, _6: 0, },
+    ];
+    const tooltips_label = ["results/starpu_512<br>", "results/starpu_1024<br>", "results/starpu_4096<br>", ];
+    const legend_labels = ["Pthread", "Binary", "System", "Others", "String", "Memory", ];
+    const tooltip = document.getElementById("__chartJS_tooltip");
+    new Chart(
+      document.getElementById("MAQAO_chart_11"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Reports"}, stacked: true,},
+            y: {type: y_type, title: {display: true, text: "Time (s)"}, stacked: true,min: 0,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#958c12", backgroundColor: "#958c12", },
+            {type: "bar", order: 2, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#4bb2c5", backgroundColor: "#4bb2c5", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#839557", backgroundColor: "#839557", },
+            {type: "bar", order: 2, label: legend_labels[3], data: data.map(row => row._4),borderColor: "#ff5800", backgroundColor: "#ff5800", },
+            {type: "bar", order: 2, label: legend_labels[4], data: data.map(row => row._5),borderColor: "#4b5de4", backgroundColor: "#4b5de4", },
+            {type: "bar", order: 2, label: legend_labels[5], data: data.map(row => row._6),borderColor: "#d8b83f", backgroundColor: "#d8b83f", },
+          ],
+        },
+        plugins: [{
+  id: "customHover",
+  afterEvent: (chart, event, opts) => {
+    const evt = event.event;
+    if (evt.type !== "mousemove") {
+      return;
+    }
+    const [found, label] = findLabel(getLabelHitboxes(chart.scales), evt);
+    if (found
+    &&  label.axis == "x") {
+      if (tooltips_label[label.index] == null) {
+        return ;
+      }
+      if (__chartJS_overing == false) {
+        __show_chartjs_tooltip (tooltips_label, label.index, tooltip, evt)
+        __chartJS_overing_labels = true
+      }
+    }
+    else {
+      if (__chartJS_overing == true && __chartJS_overing_labels == true) {
+        __hide_chartjs_tooltip (tooltip);
+        __chartJS_overing_labels = false
+      }
+    }
+  }
+        },],
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_11 ();
+})();
+      </script><script>
+addLoadEvent(function(){
+  const chart  = Chart.getChart("MAQAO_chart_11");
+  const canvas = document.getElementById("MAQAO_chart_11");
+  if (chart && canvas) {
+    canvas.onclick = (evt) => {
+      const res = chart.getElementsAtEventForMode (evt, "nearest", { intersect: true }, true);
+      if (res.length === 0) {
+        return;
+      }
+      document.getElementById("maqao_modal-body").innerHTML="<object id=\"maqao_modal-body_content\" type=\"text/html\" data=\"./modals/detailled_cat_run_"+(res[0].index + 1)+".html\"></object>";
+      var modal = document.getElementById('MaqaoModal');
+      modal.style.display = "block";
+    };
+  }
+});
+</script>
+</div></div><div class="_fixed_box" style="margin-bottom:0px;" ><h3 class="_header">Coverage</h3>
+<div class="_content">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_12"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_12 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_12");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "r0", _1: 7.69, _2: 21.98, _3: 8.79, _4: 58.24, _5: 1.1, _6: 2.2, },
+      {label: "r1", _1: 2.56, _2: 20.51, _3: 15.38, _4: 53.85, _5: 0, _6: 7.69, },
+      {label: "r2", _1: 6.91, _2: 63.53, _3: 0.79, _4: 28.77, _5: 0, _6: 0, },
+    ];
+    const tooltips_label = ["results/starpu_512<br>", "results/starpu_1024<br>", "results/starpu_4096<br>", ];
+    const legend_labels = ["Pthread", "Binary", "System", "Others", "String", "Memory", ];
+    const tooltip = document.getElementById("__chartJS_tooltip");
+    new Chart(
+      document.getElementById("MAQAO_chart_12"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Reports"}, stacked: true,},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"}, stacked: true,min: 0,max: 100,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#958c12", backgroundColor: "#958c12", },
+            {type: "bar", order: 2, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#4bb2c5", backgroundColor: "#4bb2c5", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#839557", backgroundColor: "#839557", },
+            {type: "bar", order: 2, label: legend_labels[3], data: data.map(row => row._4),borderColor: "#ff5800", backgroundColor: "#ff5800", },
+            {type: "bar", order: 2, label: legend_labels[4], data: data.map(row => row._5),borderColor: "#4b5de4", backgroundColor: "#4b5de4", },
+            {type: "bar", order: 2, label: legend_labels[5], data: data.map(row => row._6),borderColor: "#d8b83f", backgroundColor: "#d8b83f", },
+          ],
+        },
+        plugins: [{
+  id: "customHover",
+  afterEvent: (chart, event, opts) => {
+    const evt = event.event;
+    if (evt.type !== "mousemove") {
+      return;
+    }
+    const [found, label] = findLabel(getLabelHitboxes(chart.scales), evt);
+    if (found
+    &&  label.axis == "x") {
+      if (tooltips_label[label.index] == null) {
+        return ;
+      }
+      if (__chartJS_overing == false) {
+        __show_chartjs_tooltip (tooltips_label, label.index, tooltip, evt)
+        __chartJS_overing_labels = true
+      }
+    }
+    else {
+      if (__chartJS_overing == true && __chartJS_overing_labels == true) {
+        __hide_chartjs_tooltip (tooltip);
+        __chartJS_overing_labels = false
+      }
+    }
+  }
+        },],
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_12 ();
+})();
+      </script><script>
+addLoadEvent(function(){
+  const chart  = Chart.getChart("MAQAO_chart_12");
+  const canvas = document.getElementById("MAQAO_chart_12");
+  if (chart && canvas) {
+    canvas.onclick = (evt) => {
+      const res = chart.getElementsAtEventForMode (evt, "nearest", { intersect: true }, true);
+      if (res.length === 0) {
+        return;
+      }
+      document.getElementById("maqao_modal-body").innerHTML="<object id=\"maqao_modal-body_content\" type=\"text/html\" data=\"./modals/detailled_cat_run_"+(res[0].index + 1)+".html\"></object>";
+      var modal = document.getElementById('MaqaoModal');
+      modal.style.display = "block";
+    };
+  }
+});
+</script>
+</div></div></div></div>
+<div  id="compilation_options_panel" class="_fixed_box" style="width:100%;"><h3 class="_header">Compilation Options<span class="tooltip-maqao-button extract-maqao rightpanelextract" title="" tooltip_id="52" onclick="extract_panel ('compilation_options_panel');"></span>
+</h3><div id="compilation_options_panel_content" class="_content _OV_chart_RP" style="overflow-y:auto;height:520px;max-height:520px;">
+<table style="width:100%;"><tr><td><select style="text-align: center;" id="compilation_options_selector" onchange="onchange_comp_opts (this)"><option value="1">r0</option><option value="2">r1</option><option value="3">r2</option></select></td></tr></table>
+<div id="compilation_options_run_1">
+<div class="_div_table" ><div style="overflow:auto;">
+<table id="_tree_table_3" class="_tree_table _no_auto_sorting"><tr><th class="_freezed_row  _left  tooltip-maqao" title="" tooltip_id="53"><span></span>Source Object</th><th class="_freezed_row  tooltip-maqao"><span></span>Issue</th></tr>
+<tr class="_outer_row"  id="_tr_3_1" ><td id="_tr_3_1-1"  data-_i="1" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BC;</span>stencil_maqao<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_3_1-2"  data-_i="1" data-_j="2"  style="word-break:break-all;" ></td></tr>
+<tr class="_tr_3_1"  id="_tr_3_1_1" ><td id="_tr_3_1_1-1"  data-_i="2" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:15px;cursor:pointer;" >&#x25BC;</span>stencil_maqao.c<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_3_1_1-2"  data-_i="2" data-_j="2"  style="word-break:break-all;" ></td></tr>
+<tr class="_tr_3_1_1"  id="_tr_3_1_1_1" ><td id="_tr_3_1_1_1-1"  data-_i="3" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:33px;" >&#x25CB;</span></td><td id="_tr_3_1_1_1-2"  data-_i="3" data-_j="2"  style="word-break:break-all;" >-march=x86-64 is used but it should be replaced by a more architecture specific option or -march=native.</td></tr>
+<tr class="_tr_3_1_1"  id="_tr_3_1_1_2" ><td id="_tr_3_1_1_2-1"  data-_i="4" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:33px;" >&#x25CB;</span></td><td id="_tr_3_1_1_2-2"  data-_i="4" data-_j="2"  style="word-break:break-all;" >-funroll-loops is missing. </td></tr>
+</table></div>
+</div>
+</div>
+<div id="compilation_options_run_2" style="display:none;">
+<div class="_div_table" ><div style="overflow:auto;">
+<table id="_tree_table_4" class="_tree_table _no_auto_sorting"><tr><th class="_freezed_row  _left  tooltip-maqao" title="" tooltip_id="54"><span></span>Source Object</th><th class="_freezed_row  tooltip-maqao"><span></span>Issue</th></tr>
+<tr class="_outer_row"  id="_tr_4_1" ><td id="_tr_4_1-1"  data-_i="1" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BC;</span>stencil_maqao<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_4_1-2"  data-_i="1" data-_j="2"  style="word-break:break-all;" ></td></tr>
+<tr class="_tr_4_1"  id="_tr_4_1_1" ><td id="_tr_4_1_1-1"  data-_i="2" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:15px;cursor:pointer;" >&#x25BC;</span>stencil_maqao.c<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_4_1_1-2"  data-_i="2" data-_j="2"  style="word-break:break-all;" ></td></tr>
+<tr class="_tr_4_1_1"  id="_tr_4_1_1_1" ><td id="_tr_4_1_1_1-1"  data-_i="3" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:33px;" >&#x25CB;</span></td><td id="_tr_4_1_1_1-2"  data-_i="3" data-_j="2"  style="word-break:break-all;" >-march=x86-64 is used but it should be replaced by a more architecture specific option or -march=native.</td></tr>
+<tr class="_tr_4_1_1"  id="_tr_4_1_1_2" ><td id="_tr_4_1_1_2-1"  data-_i="4" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:33px;" >&#x25CB;</span></td><td id="_tr_4_1_1_2-2"  data-_i="4" data-_j="2"  style="word-break:break-all;" >-funroll-loops is missing. </td></tr>
+</table></div>
+</div>
+</div>
+<div id="compilation_options_run_3" style="display:none;">
+<div class="_div_table" ><div style="overflow:auto;">
+<table id="_tree_table_5" class="_tree_table _no_auto_sorting"><tr><th class="_freezed_row  _left  tooltip-maqao" title="" tooltip_id="55"><span></span>Source Object</th><th class="_freezed_row  tooltip-maqao"><span></span>Issue</th></tr>
+<tr class="_outer_row"  id="_tr_5_1" ><td id="_tr_5_1-1"  data-_i="1" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BC;</span>stencil_maqao<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_5_1-2"  data-_i="1" data-_j="2"  style="word-break:break-all;" ></td></tr>
+<tr class="_tr_5_1"  id="_tr_5_1_1" ><td id="_tr_5_1_1-1"  data-_i="2" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:15px;cursor:pointer;" >&#x25BC;</span>stencil_maqao.c<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_5_1_1-2"  data-_i="2" data-_j="2"  style="word-break:break-all;" ></td></tr>
+<tr class="_tr_5_1_1"  id="_tr_5_1_1_1" ><td id="_tr_5_1_1_1-1"  data-_i="3" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:33px;" >&#x25CB;</span></td><td id="_tr_5_1_1_1-2"  data-_i="3" data-_j="2"  style="word-break:break-all;" >-march=x86-64 is used but it should be replaced by a more architecture specific option or -march=native.</td></tr>
+<tr class="_tr_5_1_1"  id="_tr_5_1_1_2" ><td id="_tr_5_1_1_2-1"  data-_i="4" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:33px;" >&#x25CB;</span></td><td id="_tr_5_1_1_2-2"  data-_i="4" data-_j="2"  style="word-break:break-all;" >-funroll-loops is missing. </td></tr>
+</table></div>
+</div>
+</div>
+</div></div>
+<div  id="path_count_charts" class="_fixed_box" style="width:100%;"><h3 class="_header">Path Count Profiles<span class="tooltip-maqao-button extract-maqao rightpanelextract" title="" tooltip_id="56" onclick="extract_panel ('path_count_charts');"></span>
+</h3><div id="path_count_charts_content" class="_content _OV_chart_RP" style="overflow-y:auto;height:520px;max-height:520px;">
+<div class="_fixed_box" ><h3 class="_header">Coverage</h3>
+<div class="_content">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_13"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_13 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_13");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "1", _1: 21.98, _2: 21.98, _3: 20.51, _4: 20.51, _5: 63.5, _6: 63.5, },
+      {label: "2", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0, _6: 63.5, },
+      {label: "3 to 4", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0, _6: 63.5, },
+      {label: "5 to 8", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0, _6: 63.5, },
+      {label: "9 to 16", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0, _6: 63.5, },
+      {label: "17 to 32", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0, _6: 63.5, },
+      {label: "33 to 64", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0, _6: 63.5, },
+      {label: "> 64", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0, _6: 63.5, },
+      {label: "unknown", _1: 0, _2: 21.98, _3: 0, _4: 20.51, _5: 0, _6: 63.5, },
+    ];
+    const legend_labels = ["r0", "cumul. cov. r0", "r1", "cumul. cov. r1", "r2", "cumul. cov. r2", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_13"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Path Ranges"},},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"},min: 0,},
+            y2: {title: {display: true, text: "Cumulated Coverage (%)"}, position: "right", min: 0, },
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#333399", backgroundColor: "#333399", },
+            {type: "line", order: 1, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#7979d2", backgroundColor: "#7979d2", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#cc00cc", backgroundColor: "#cc00cc", },
+            {type: "line", order: 1, label: legend_labels[3], data: data.map(row => row._4),borderColor: "#ff4dff", backgroundColor: "#ff4dff", },
+            {type: "bar", order: 2, label: legend_labels[4], data: data.map(row => row._5),borderColor: "#ffcc00", backgroundColor: "#ffcc00", },
+            {type: "line", order: 1, label: legend_labels[5], data: data.map(row => row._6),borderColor: "#ffe066", backgroundColor: "#ffe066", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_13 ();
+})();
+      </script></div></div><div class="_fixed_box" ><h3 class="_header">Count</h3>
+<div class="_content">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_14"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_14 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_14");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "1", _1: 2, _2: 2, _3: 3, },
+      {label: "2", _1: 0, _2: 0, _3: 0, },
+      {label: "3 to 4", _1: 0, _2: 0, _3: 0, },
+      {label: "5 to 8", _1: 0, _2: 0, _3: 0, },
+      {label: "9 to 16", _1: 0, _2: 0, _3: 0, },
+      {label: "17 to 32", _1: 0, _2: 0, _3: 0, },
+      {label: "33 to 64", _1: 0, _2: 0, _3: 0, },
+      {label: "> 64", _1: 0, _2: 0, _3: 0, },
+      {label: "unknown", _1: 0, _2: 0, _3: 0, },
+    ];
+    const legend_labels = ["r0", "r1", "r2", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_14"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Path Ranges"},},
+            y: {type: y_type, title: {display: true, text: "Count"},min: 0,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#333399", backgroundColor: "#333399", },
+            {type: "bar", order: 2, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#cc00cc", backgroundColor: "#cc00cc", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#ffcc00", backgroundColor: "#ffcc00", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_14 ();
+})();
+      </script></div></div></div></div>
+<div  id="iteration_count_charts" class="_fixed_box" style="width:100%;"><h3 class="_header">Low Iteration Count Profiles<span class="tooltip-maqao-button extract-maqao rightpanelextract" title="" tooltip_id="57" onclick="extract_panel ('iteration_count_charts');"></span>
+</h3><div id="iteration_count_charts_content" class="_content _OV_chart_RP" style="overflow-y:auto;height:520px;max-height:520px;">
+<div class="_fixed_box" ><h3 class="_header">Coverage</h3>
+<div class="_content">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_15"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_15 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_15");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "1 to 10", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "10 to 25", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "25 to 50", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "50 to 100", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "> 100", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, },
+      {label: "unknown", _1: 21.98, _2: 21.98, _3: 20.51, _4: 20.51, _5: 63.5, _6: 63.5, },
+    ];
+    const legend_labels = ["r0", "cumul. cov. r0", "r1", "cumul. cov. r1", "r2", "cumul. cov. r2", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_15"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Iteration Ranges"},},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"},min: 0,},
+            y2: {title: {display: true, text: "Cumulated Coverage (%)"}, position: "right", },
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#333399", backgroundColor: "#333399", },
+            {type: "line", order: 1, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#7979d2", backgroundColor: "#7979d2", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#cc00cc", backgroundColor: "#cc00cc", },
+            {type: "line", order: 1, label: legend_labels[3], data: data.map(row => row._4),borderColor: "#ff4dff", backgroundColor: "#ff4dff", },
+            {type: "bar", order: 2, label: legend_labels[4], data: data.map(row => row._5),borderColor: "#ffcc00", backgroundColor: "#ffcc00", },
+            {type: "line", order: 1, label: legend_labels[5], data: data.map(row => row._6),borderColor: "#ffe066", backgroundColor: "#ffe066", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_15 ();
+})();
+      </script></div></div><div class="_fixed_box" ><h3 class="_header">Count</h3>
+<div class="_content">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_16"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_16 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_16");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "1 to 10", _1: 0, _2: 0, _3: 0, },
+      {label: "10 to 25", _1: 0, _2: 0, _3: 0, },
+      {label: "25 to 50", _1: 0, _2: 0, _3: 0, },
+      {label: "50 to 100", _1: 0, _2: 0, _3: 0, },
+      {label: "> 100", _1: 0, _2: 0, _3: 0, },
+      {label: "unknown", _1: 2, _2: 2, _3: 3, },
+    ];
+    const legend_labels = ["r0", "r1", "r2", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_16"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Iteration Ranges"},},
+            y: {type: y_type, title: {display: true, text: "Count"},min: 0,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#333399", backgroundColor: "#333399", },
+            {type: "bar", order: 2, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#cc00cc", backgroundColor: "#cc00cc", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#ffcc00", backgroundColor: "#ffcc00", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_16 ();
+})();
+      </script></div></div></div></div>
+<div  id="active_threads_panel" class="_fixed_box" style="width:100%;"><h3 class="_header">Average Number of Active Threads<span class="tooltip-maqao-button extract-maqao rightpanelextract" title="" tooltip_id="58" onclick="extract_panel ('active_threads_panel');"></span>
+<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="59"></span></h3><div id="active_threads_panel_content" class="_content _OV_chart_RP" style="overflow-y:auto;height:520px;max-height:520px;">
+<div class="_fixed_box" ><h3 class="_header">Run 0 - results/starpu_512</h3>
+<div class="_content">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_17"></canvas></div>
+<div style="text-align: center;"><p style="display: inline-block; margin-top: 0px;">Enable log scale <label class="switch" style="vertical-align: middle;"><input id="checkbox_toggle_scale_17" type="checkbox" onchange="__draw_MAQAO_chart_17()"><span class="slider round"></span></label></p></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_17 () {
+  let y_type = "linear";
+  let s = document.getElementById ("checkbox_toggle_scale_17");
+  if (s && s.checked == true) {
+    y_type = "logarithmic";
+  }
+  const c = Chart.getChart("MAQAO_chart_17");
+  if (c) {
+c.options.scales.y.type = y_type;
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "1", _1: 0, _2: 0, color: "#0a92f3"},
+      {label: "2", _1: 0, _2: 0, color: "#0a92f3"},
+      {label: "3", _1: 0, _2: 0, color: "#0a92f3"},
+      {label: "4", _1: 0, _2: 0, color: "#0a92f3"},
+      {label: "5", _1: 0, _2: 0, color: "#0a92f3"},
+      {label: "6", _1: 0, _2: 0, color: "#0a92f3"},
+      {label: "7", _1: 0.9327, _2: 1, color: "#138ae7"},
+      {label: "8", _1: 0.9987, _2: 1, color: "#138ae7"},
+      {label: "9", _1: 0.9987, _2: 1, color: "#138ae7"},
+      {label: "10", _1: 0.9987, _2: 1, color: "#138ae7"},
+      {label: "11", _1: 0.9987, _2: 1, color: "#138ae7"},
+      {label: "12", _1: 0.9987, _2: 1, color: "#138ae7"},
+      {label: "13", _1: 0.9987, _2: 1, color: "#138ae7"},
+      {label: "14", _1: 0.9987, _2: 1, color: "#138ae7"},
+      {label: "15", _1: 0.2729, _2: 1, color: "#0a92f3"},
+      {label: "16", _1: 0, _2: 0, color: "#0a92f3"},
+      {label: "17", _1: 0, _2: 0, color: "#0a92f3"},
+      {label: "18", _1: 0.6711, _2: 1, color: "#138ae7"},
+      {label: "19", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "20", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "21", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "22", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "23", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "24", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "25", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "26", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "27", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "28", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "29", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "30", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "31", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "32", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "33", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "34", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "35", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "36", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "37", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "38", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "39", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "40", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "41", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "42", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "43", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "44", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "45", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "46", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "47", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "48", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "49", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "50", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "51", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "52", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "53", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "54", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "55", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "56", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "57", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "58", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "59", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "60", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "61", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "62", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "63", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "64", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "65", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "66", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "67", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "68", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "69", _1: 0.934, _2: 1, color: "#138ae7"},
+      {label: "70", _1: 1.1818, _2: 2, color: "#138ae7"},
+      {label: "71", _1: 7.7484, _2: 12, color: "#883355"},
+      {label: "72", _1: 11.8451, _2: 12, color: "#c2070c"},
+      {label: "73", _1: 11.8451, _2: 12, color: "#c2070c"},
+      {label: "74", _1: 11.8451, _2: 12, color: "#c2070c"},
+      {label: "75", _1: 11.8451, _2: 12, color: "#c2070c"},
+      {label: "76", _1: 11.8451, _2: 12, color: "#c2070c"},
+      {label: "77", _1: 11.8451, _2: 12, color: "#c2070c"},
+      {label: "78", _1: 11.8451, _2: 12, color: "#c2070c"},
+      {label: "79", _1: 11.5735, _2: 12, color: "#c2070c"},
+      {label: "80", _1: 10.9111, _2: 11, color: "#b90f18"},
+      {label: "81", _1: 10.9111, _2: 11, color: "#b90f18"},
+      {label: "82", _1: 11.65, _2: 12, color: "#c2070c"},
+      {label: "83", _1: 11.7307, _2: 12, color: "#c2070c"},
+      {label: "84", _1: 11.7307, _2: 12, color: "#c2070c"},
+      {label: "85", _1: 11.7307, _2: 12, color: "#c2070c"},
+      {label: "86", _1: 11.7307, _2: 12, color: "#c2070c"},
+      {label: "87", _1: 11.7307, _2: 12, color: "#c2070c"},
+      {label: "88", _1: 11.7307, _2: 12, color: "#c2070c"},
+      {label: "89", _1: 11.7307, _2: 12, color: "#c2070c"},
+      {label: "90", _1: 11.7307, _2: 12, color: "#c2070c"},
+      {label: "91", _1: 11.7307, _2: 12, color: "#c2070c"},
+      {label: "92", _1: 11.7307, _2: 12, color: "#c2070c"},
+      {label: "93", _1: 11.7307, _2: 12, color: "#c2070c"},
+      {label: "94", _1: 11.7307, _2: 12, color: "#c2070c"},
+      {label: "95", _1: 11.7307, _2: 12, color: "#c2070c"},
+      {label: "96", _1: 11.7307, _2: 12, color: "#c2070c"},
+      {label: "97", _1: 11.7307, _2: 12, color: "#c2070c"},
+      {label: "98", _1: 11.7307, _2: 12, color: "#c2070c"},
+      {label: "99", _1: 11.6641, _2: 12, color: "#c2070c"},
+      {label: "100", _1: 5.2108, _2: 11, color: "#575792"},
+    ];
+    const legend_labels = ["average", "total", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_17"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: false,
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Time Progress (%)"},},
+            y: {type: y_type, title: {display: true, text: "Count"},},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),backgroundColor: data.map(row => row.color), borderSkipped: true, categoryPercentage: 1, barPercentage: 1, },
+            {type: "line", order: 1, label: legend_labels[1], data: data.map(row => row._2),backgroundColor: data.map(row => row.color), backgroundColor: "#666666",},
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_17 ();
+})();
+      </script></div></div><div class="_fixed_box" ><h3 class="_header">Run 1 - results/starpu_1024</h3>
+<div class="_content">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_18"></canvas></div>
+<div style="text-align: center;"><p style="display: inline-block; margin-top: 0px;">Enable log scale <label class="switch" style="vertical-align: middle;"><input id="checkbox_toggle_scale_18" type="checkbox" onchange="__draw_MAQAO_chart_18()"><span class="slider round"></span></label></p></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_18 () {
+  let y_type = "linear";
+  let s = document.getElementById ("checkbox_toggle_scale_18");
+  if (s && s.checked == true) {
+    y_type = "logarithmic";
+  }
+  const c = Chart.getChart("MAQAO_chart_18");
+  if (c) {
+c.options.scales.y.type = y_type;
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "1", _1: 0, _2: 0, color: "#0a92f3"},
+      {label: "2", _1: 0, _2: 0, color: "#0a92f3"},
+      {label: "3", _1: 0, _2: 0, color: "#0a92f3"},
+      {label: "4", _1: 0, _2: 0, color: "#0a92f3"},
+      {label: "5", _1: 0, _2: 0, color: "#0a92f3"},
+      {label: "6", _1: 0.7437, _2: 1, color: "#4e5f9e"},
+      {label: "7", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "8", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "9", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "10", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "11", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "12", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "13", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "14", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "15", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "16", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "17", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "18", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "19", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "20", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "21", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "22", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "23", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "24", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "25", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "26", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "27", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "28", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "29", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "30", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "31", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "32", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "33", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "34", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "35", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "36", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "37", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "38", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "39", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "40", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "41", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "42", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "43", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "44", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "45", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "46", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "47", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "48", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "49", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "50", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "51", _1: 0.9399, _2: 1, color: "#615086"},
+      {label: "52", _1: 1.6559, _2: 2, color: "#a51d31"},
+      {label: "53", _1: 1.937, _2: 2, color: "#c2070c"},
+      {label: "54", _1: 1.937, _2: 2, color: "#c2070c"},
+      {label: "55", _1: 1.937, _2: 2, color: "#c2070c"},
+      {label: "56", _1: 1.937, _2: 2, color: "#c2070c"},
+      {label: "57", _1: 1.937, _2: 2, color: "#c2070c"},
+      {label: "58", _1: 1.937, _2: 2, color: "#c2070c"},
+      {label: "59", _1: 1.937, _2: 2, color: "#c2070c"},
+      {label: "60", _1: 1.937, _2: 2, color: "#c2070c"},
+      {label: "61", _1: 1.937, _2: 2, color: "#c2070c"},
+      {label: "62", _1: 1.937, _2: 2, color: "#c2070c"},
+      {label: "63", _1: 1.937, _2: 2, color: "#c2070c"},
+      {label: "64", _1: 1.937, _2: 2, color: "#c2070c"},
+      {label: "65", _1: 1.937, _2: 2, color: "#c2070c"},
+      {label: "66", _1: 1.937, _2: 2, color: "#c2070c"},
+      {label: "67", _1: 1.1584, _2: 2, color: "#75426d"},
+      {label: "68", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "69", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "70", _1: 1.7805, _2: 2, color: "#af1624"},
+      {label: "71", _1: 1.9971, _2: 2, color: "#c2070c"},
+      {label: "72", _1: 1.9971, _2: 2, color: "#c2070c"},
+      {label: "73", _1: 1.2294, _2: 2, color: "#7e3a61"},
+      {label: "74", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "75", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "76", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "77", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "78", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "79", _1: 1.6241, _2: 2, color: "#a51d31"},
+      {label: "80", _1: 1.9971, _2: 2, color: "#c2070c"},
+      {label: "81", _1: 1.9971, _2: 2, color: "#c2070c"},
+      {label: "82", _1: 1.3859, _2: 2, color: "#883355"},
+      {label: "83", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "84", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "85", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "86", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "87", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "88", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "89", _1: 1.9564, _2: 2, color: "#c2070c"},
+      {label: "90", _1: 1.9971, _2: 2, color: "#c2070c"},
+      {label: "91", _1: 1.9971, _2: 2, color: "#c2070c"},
+      {label: "92", _1: 1.0535, _2: 2, color: "#6b4979"},
+      {label: "93", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "94", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "95", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "96", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "97", _1: 0.9971, _2: 1, color: "#615086"},
+      {label: "98", _1: 1.9517, _2: 2, color: "#c2070c"},
+      {label: "99", _1: 1.9971, _2: 2, color: "#c2070c"},
+      {label: "100", _1: 1.6684, _2: 2, color: "#a51d31"},
+    ];
+    const legend_labels = ["average", "total", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_18"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: false,
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Time Progress (%)"},},
+            y: {type: y_type, title: {display: true, text: "Count"},},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),backgroundColor: data.map(row => row.color), borderSkipped: true, categoryPercentage: 1, barPercentage: 1, },
+            {type: "line", order: 1, label: legend_labels[1], data: data.map(row => row._2),backgroundColor: data.map(row => row.color), backgroundColor: "#666666",},
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_18 ();
+})();
+      </script></div></div><div class="_fixed_box" ><h3 class="_header">Run 2 - results/starpu_4096</h3>
+<div class="_content">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_19"></canvas></div>
+<div style="text-align: center;"><p style="display: inline-block; margin-top: 0px;">Enable log scale <label class="switch" style="vertical-align: middle;"><input id="checkbox_toggle_scale_19" type="checkbox" onchange="__draw_MAQAO_chart_19()"><span class="slider round"></span></label></p></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_19 () {
+  let y_type = "linear";
+  let s = document.getElementById ("checkbox_toggle_scale_19");
+  if (s && s.checked == true) {
+    y_type = "logarithmic";
+  }
+  const c = Chart.getChart("MAQAO_chart_19");
+  if (c) {
+c.options.scales.y.type = y_type;
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "1", _1: 0.4789, _2: 1, color: "#0a92f3"},
+      {label: "2", _1: 0.7286, _2: 1, color: "#138ae7"},
+      {label: "3", _1: 0.9825, _2: 1, color: "#138ae7"},
+      {label: "4", _1: 0.9825, _2: 1, color: "#138ae7"},
+      {label: "5", _1: 0.9825, _2: 1, color: "#138ae7"},
+      {label: "6", _1: 0.9825, _2: 1, color: "#138ae7"},
+      {label: "7", _1: 11.0109, _2: 13, color: "#a51d31"},
+      {label: "8", _1: 12.9557, _2: 13, color: "#c2070c"},
+      {label: "9", _1: 12.9557, _2: 13, color: "#c2070c"},
+      {label: "10", _1: 12.9557, _2: 13, color: "#c2070c"},
+      {label: "11", _1: 12.9557, _2: 13, color: "#c2070c"},
+      {label: "12", _1: 12.9557, _2: 13, color: "#c2070c"},
+      {label: "13", _1: 12.9557, _2: 13, color: "#c2070c"},
+      {label: "14", _1: 12.9557, _2: 13, color: "#c2070c"},
+      {label: "15", _1: 12.9557, _2: 13, color: "#c2070c"},
+      {label: "16", _1: 12.9557, _2: 13, color: "#c2070c"},
+      {label: "17", _1: 12.9557, _2: 13, color: "#c2070c"},
+      {label: "18", _1: 12.9069, _2: 13, color: "#c2070c"},
+      {label: "19", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "20", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "21", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "22", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "23", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "24", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "25", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "26", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "27", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "28", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "29", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "30", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "31", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "32", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "33", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "34", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "35", _1: 12.9732, _2: 13, color: "#c2070c"},
+      {label: "36", _1: 12.3609, _2: 13, color: "#c2070c"},
+      {label: "37", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "38", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "39", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "40", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "41", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "42", _1: 12.3378, _2: 13, color: "#c2070c"},
+      {label: "43", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "44", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "45", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "46", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "47", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "48", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "49", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "50", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "51", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "52", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "53", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "54", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "55", _1: 12.3378, _2: 13, color: "#c2070c"},
+      {label: "56", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "57", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "58", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "59", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "60", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "61", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "62", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "63", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "64", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "65", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "66", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "67", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "68", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "69", _1: 12.3378, _2: 13, color: "#c2070c"},
+      {label: "70", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "71", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "72", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "73", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "74", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "75", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "76", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "77", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "78", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "79", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "80", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "81", _1: 12.1988, _2: 13, color: "#b90f18"},
+      {label: "82", _1: 12.1122, _2: 13, color: "#b90f18"},
+      {label: "83", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "84", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "85", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "86", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "87", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "88", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "89", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "90", _1: 12.3378, _2: 13, color: "#c2070c"},
+      {label: "91", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "92", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "93", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "94", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "95", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "96", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "97", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "98", _1: 11.9732, _2: 12, color: "#b90f18"},
+      {label: "99", _1: 12.3378, _2: 13, color: "#c2070c"},
+      {label: "100", _1: 11.2474, _2: 12, color: "#af1624"},
+    ];
+    const legend_labels = ["average", "total", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_19"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: false,
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Time Progress (%)"},},
+            y: {type: y_type, title: {display: true, text: "Count"},},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),backgroundColor: data.map(row => row.color), borderSkipped: true, categoryPercentage: 1, barPercentage: 1, },
+            {type: "line", order: 1, label: legend_labels[1], data: data.map(row => row._2),backgroundColor: data.map(row => row.color), backgroundColor: "#666666",},
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_19 ();
+})();
+      </script></div></div></div></div>
+<div  id="part_application_time_panel" class="_fixed_box" style="width:100%;"><h3 class="_header">Threads Profiling Timeline<span class="tooltip-maqao-button extract-maqao rightpanelextract" title="" tooltip_id="60" onclick="extract_panel ('part_application_time_panel');"></span>
+</h3><div id="part_application_time_panel_content" class="_content _OV_chart_RP" style="overflow-y:auto;height:520px;max-height:520px;">
+<div class="_fixed_box" ><h3 class="_header">Run 0 - results/starpu_512</h3>
+<div class="_content"><div style="width: 100%; height: 450px;" id="MAQAO_chart_20"></div>
+<script class="code">
+function __draw_MAQAO_chart_20 () {
+  let _width   = Math.floor(document.getElementById("MAQAO_chart_20").getBoundingClientRect().width);
+  document.getElementById ("MAQAO_chart_20").innerHTML = "";
+  const __id   = 0;
+  const margin = {top: 20, right: 20, bottom: 40, left: 130};
+  const width  = _width - margin.left - margin.right;
+  const height = 450 - margin.top - margin.bottom;
+  const colors = ["#1e8449", "#3498db", "#f39c12", "#d35400", "#7f8c8d", "#16a085", "#2ecc71",
+                  "#d9434d", "#f2cd49", "#4533ea", "#79da1e", "#6c11a4", "#ec6dad", "#35e082", "#b3638f",
+                  "#d2bda7", "#bd20c7", "#2e5359", "#355f2f", "#c0c082", "#d9683b", "#f52eee", "#62e9a1",
+                  "#370802", "#324c24", "#e6e37d", "#a558ef", "#ba359f", "#a2d27d", "#c5d724", "#c29c8a"];
+  let yDomain = ["72161", "72187", "72188", "72189", "72190", "72191", "72192", "72193", "72194", "72195", "72196", "72197", ];
+  let data = [
+    {"label": "72161", "llabel": "miriel006.formation.cluster - 72161 - 72161", "color": colors[(0) % colors.length], "start": 0, "stop": 0.12199997901917},
+    {"label": "72187", "llabel": "miriel006.formation.cluster - 72161 - 72187", "color": colors[(1) % colors.length], "start": 0.080199956893921, "stop": 0.1207001209259},
+    {"label": "72188", "llabel": "miriel006.formation.cluster - 72161 - 72188", "color": colors[(2) % colors.length], "start": 0.08050012588501, "stop": 0.1207001209259},
+    {"label": "72189", "llabel": "miriel006.formation.cluster - 72161 - 72189", "color": colors[(3) % colors.length], "start": 0.080600023269653, "stop": 0.12059998512268},
+    {"label": "72190", "llabel": "miriel006.formation.cluster - 72161 - 72190", "color": colors[(4) % colors.length], "start": 0.080700159072876, "stop": 0.1207001209259},
+    {"label": "72191", "llabel": "miriel006.formation.cluster - 72161 - 72191", "color": colors[(5) % colors.length], "start": 0.08080005645752, "stop": 0.12059998512268},
+    {"label": "72192", "llabel": "miriel006.formation.cluster - 72161 - 72192", "color": colors[(6) % colors.length], "start": 0.080899953842163, "stop": 0.12080001831055},
+    {"label": "72193", "llabel": "miriel006.formation.cluster - 72161 - 72193", "color": colors[(7) % colors.length], "start": 0.081000089645386, "stop": 0.1207001209259},
+    {"label": "72194", "llabel": "miriel006.formation.cluster - 72161 - 72194", "color": colors[(8) % colors.length], "start": 0.081099987030029, "stop": 0.12080001831055},
+    {"label": "72195", "llabel": "miriel006.formation.cluster - 72161 - 72195", "color": colors[(9) % colors.length], "start": 0.081200122833252, "stop": 0.12059998512268},
+    {"label": "72196", "llabel": "miriel006.formation.cluster - 72161 - 72196", "color": colors[(10) % colors.length], "start": 0.081300020217896, "stop": 0.1207001209259},
+    {"label": "72197", "llabel": "miriel006.formation.cluster - 72161 - 72197", "color": colors[(11) % colors.length], "start": 0.081400156021118, "stop": 0.12080001831055},
+  ];
+  const max_time = 0.12199997901917;
+  const max_zoom = 10 ** (Math.floor (Math.log10 (max_time)) + 2);
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let zoom = d3.zoom()
+               .scaleExtent([1, max_zoom])
+               .translateExtent([[0, 0], [width, height]])
+               .extent([[0, 0], [width, height]])
+               .on("zoom", updateChart);
+  let svg = d3.select("#MAQAO_chart_20")
+              .append("svg")
+              .attr("width", width + margin.left + margin.right)
+              .attr("height", height + margin.top + margin.bottom)
+              .append("g")
+              .attr("transform", "translate(" + margin.left + "," + margin.top + ")")
+              .call(zoom);
+  let x = d3.scaleLinear()
+            .range ([ 0, width ])
+            .domain ([0, max_time])
+  let xAxis = svg.append("g")
+                 .attr("transform", "translate(0," + height + ")")
+                 .call(d3.axisBottom(x));
+  svg.append("text")
+     .attr("transform","translate("+(width / 2)+","+(height + margin.top + 10)+")")
+     .style("text-anchor", "middle")
+     .style("fill", "var(--font)")
+     .text("Time (s)");
+  let y = d3.scaleBand()
+            .range([ 0, height ])
+            .domain(yDomain.map(function(d) { return d; }))
+            .padding(0.1);
+  let yAxis = svg.append("g")
+                 .call(d3.axisLeft(y));
+  svg.append("text")
+     .attr("transform", "rotate(-90)")
+     .attr("y", 0 - margin.left)
+     .attr("x", 0 - (height / 2))
+     .attr("dy", "1em")
+     .style("text-anchor", "middle")
+     .style("fill", "var(--font)")
+     .text("Threads");
+  let clip = svg.append("defs")
+                .append("clipPath")
+                .attr("id", "clip_"+__id)
+                .append("rect")
+                .attr("width", width )
+                .attr("height", height )
+                .attr("x", 0)
+                .attr("y", 0);
+  let bars = svg.append("g")
+                .attr("clip-path", "url(#clip_"+__id+")")
+                .selectAll("mybar")
+                .data(data)
+                .enter()
+                .append("rect")
+                .attr("x", function(d) { return x(d.start); })
+                .attr("y", function(d) { return y(d.label); })
+                .attr("height", y.bandwidth())
+                .attr("width", function(d) { return (x(d.stop - d.start)); })
+                .attr("fill", function(d) { return (d.color); })
+                .on("mousemove", function (d) {
+                  tooltip.style("left", d3.event.pageX - 100+"px")
+                         .style("top", d3.event.pageY - 50+"px")
+                         .style("display", "inline-block")
+                         .html(d.llabel+": "+d.start.toFixed(3)+" - "+d.stop.toFixed(3));
+                  })
+                .on("mouseout", function (d) {tooltip.style("display", "none");});
+  function updateChart() {
+    let newX = d3.event.transform.rescaleX(x);
+    xAxis.call (d3.axisBottom (newX))
+    bars.attr("transform", "translate("+d3.event.transform.x+",0)scale("+d3.event.transform.k+",1)");
+  }
+};
+</script>
+</div></div><div class="_fixed_box" ><h3 class="_header">Run 1 - results/starpu_1024</h3>
+<div class="_content"><div style="width: 100%; height: 450px;" id="MAQAO_chart_21"></div>
+<script class="code">
+function __draw_MAQAO_chart_21 () {
+  let _width   = Math.floor(document.getElementById("MAQAO_chart_21").getBoundingClientRect().width);
+  document.getElementById ("MAQAO_chart_21").innerHTML = "";
+  const __id   = 0;
+  const margin = {top: 20, right: 20, bottom: 40, left: 130};
+  const width  = _width - margin.left - margin.right;
+  const height = 450 - margin.top - margin.bottom;
+  const colors = ["#1e8449", "#3498db", "#f39c12", "#d35400", "#7f8c8d", "#16a085", "#2ecc71",
+                  "#d9434d", "#f2cd49", "#4533ea", "#79da1e", "#6c11a4", "#ec6dad", "#35e082", "#b3638f",
+                  "#d2bda7", "#bd20c7", "#2e5359", "#355f2f", "#c0c082", "#d9683b", "#f52eee", "#62e9a1",
+                  "#370802", "#324c24", "#e6e37d", "#a558ef", "#ba359f", "#a2d27d", "#c5d724", "#c29c8a"];
+  let yDomain = ["72286", "72322", ];
+  let data = [
+    {"label": "72286", "llabel": "miriel006.formation.cluster - 72286 - 72286", "color": colors[(0) % colors.length], "start": 0, "stop": 0.16580009460449},
+    {"label": "72322", "llabel": "miriel006.formation.cluster - 72286 - 72322", "color": colors[(1) % colors.length], "start": 0.080100059509277, "stop": 0.16470003128052},
+  ];
+  const max_time = 0.16580009460449;
+  const max_zoom = 10 ** (Math.floor (Math.log10 (max_time)) + 2);
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let zoom = d3.zoom()
+               .scaleExtent([1, max_zoom])
+               .translateExtent([[0, 0], [width, height]])
+               .extent([[0, 0], [width, height]])
+               .on("zoom", updateChart);
+  let svg = d3.select("#MAQAO_chart_21")
+              .append("svg")
+              .attr("width", width + margin.left + margin.right)
+              .attr("height", height + margin.top + margin.bottom)
+              .append("g")
+              .attr("transform", "translate(" + margin.left + "," + margin.top + ")")
+              .call(zoom);
+  let x = d3.scaleLinear()
+            .range ([ 0, width ])
+            .domain ([0, max_time])
+  let xAxis = svg.append("g")
+                 .attr("transform", "translate(0," + height + ")")
+                 .call(d3.axisBottom(x));
+  svg.append("text")
+     .attr("transform","translate("+(width / 2)+","+(height + margin.top + 10)+")")
+     .style("text-anchor", "middle")
+     .style("fill", "var(--font)")
+     .text("Time (s)");
+  let y = d3.scaleBand()
+            .range([ 0, height ])
+            .domain(yDomain.map(function(d) { return d; }))
+            .padding(0.1);
+  let yAxis = svg.append("g")
+                 .call(d3.axisLeft(y));
+  svg.append("text")
+     .attr("transform", "rotate(-90)")
+     .attr("y", 0 - margin.left)
+     .attr("x", 0 - (height / 2))
+     .attr("dy", "1em")
+     .style("text-anchor", "middle")
+     .style("fill", "var(--font)")
+     .text("Threads");
+  let clip = svg.append("defs")
+                .append("clipPath")
+                .attr("id", "clip_"+__id)
+                .append("rect")
+                .attr("width", width )
+                .attr("height", height )
+                .attr("x", 0)
+                .attr("y", 0);
+  let bars = svg.append("g")
+                .attr("clip-path", "url(#clip_"+__id+")")
+                .selectAll("mybar")
+                .data(data)
+                .enter()
+                .append("rect")
+                .attr("x", function(d) { return x(d.start); })
+                .attr("y", function(d) { return y(d.label); })
+                .attr("height", y.bandwidth())
+                .attr("width", function(d) { return (x(d.stop - d.start)); })
+                .attr("fill", function(d) { return (d.color); })
+                .on("mousemove", function (d) {
+                  tooltip.style("left", d3.event.pageX - 100+"px")
+                         .style("top", d3.event.pageY - 50+"px")
+                         .style("display", "inline-block")
+                         .html(d.llabel+": "+d.start.toFixed(3)+" - "+d.stop.toFixed(3));
+                  })
+                .on("mouseout", function (d) {tooltip.style("display", "none");});
+  function updateChart() {
+    let newX = d3.event.transform.rescaleX(x);
+    xAxis.call (d3.axisBottom (newX))
+    bars.attr("transform", "translate("+d3.event.transform.x+",0)scale("+d3.event.transform.k+",1)");
+  }
+};
+</script>
+</div></div><div class="_fixed_box" ><h3 class="_header">Run 2 - results/starpu_4096</h3>
+<div class="_content"><div style="width: 100%; height: 450px;" id="MAQAO_chart_22"></div>
+<script class="code">
+function __draw_MAQAO_chart_22 () {
+  let _width   = Math.floor(document.getElementById("MAQAO_chart_22").getBoundingClientRect().width);
+  document.getElementById ("MAQAO_chart_22").innerHTML = "";
+  const __id   = 0;
+  const margin = {top: 20, right: 20, bottom: 40, left: 130};
+  const width  = _width - margin.left - margin.right;
+  const height = 450 - margin.top - margin.bottom;
+  const colors = ["#1e8449", "#3498db", "#f39c12", "#d35400", "#7f8c8d", "#16a085", "#2ecc71",
+                  "#d9434d", "#f2cd49", "#4533ea", "#79da1e", "#6c11a4", "#ec6dad", "#35e082", "#b3638f",
+                  "#d2bda7", "#bd20c7", "#2e5359", "#355f2f", "#c0c082", "#d9683b", "#f52eee", "#62e9a1",
+                  "#370802", "#324c24", "#e6e37d", "#a558ef", "#ba359f", "#a2d27d", "#c5d724", "#c29c8a"];
+  let yDomain = ["72403", "72428", "72429", "72430", "72431", "72432", "72433", "72434", "72435", "72436", "72437", "72438", "72439", ];
+  let data = [
+    {"label": "72403", "llabel": "miriel006.formation.cluster - 72403 - 72403", "color": colors[(0) % colors.length], "start": 0, "stop": 1.371600151062},
+    {"label": "72428", "llabel": "miriel006.formation.cluster - 72403 - 72428", "color": colors[(1) % colors.length], "start": 0.078900098800659, "stop": 1.3695001602173},
+    {"label": "72429", "llabel": "miriel006.formation.cluster - 72403 - 72429", "color": colors[(2) % colors.length], "start": 0.078999996185303, "stop": 1.3694000244141},
+    {"label": "72430", "llabel": "miriel006.formation.cluster - 72403 - 72430", "color": colors[(3) % colors.length], "start": 0.079100131988525, "stop": 1.3694000244141},
+    {"label": "72431", "llabel": "miriel006.formation.cluster - 72403 - 72431", "color": colors[(4) % colors.length], "start": 0.079200029373169, "stop": 1.3696000576019},
+    {"label": "72432", "llabel": "miriel006.formation.cluster - 72403 - 72432", "color": colors[(5) % colors.length], "start": 0.079300165176392, "stop": 1.3694000244141},
+    {"label": "72433", "llabel": "miriel006.formation.cluster - 72403 - 72433", "color": colors[(6) % colors.length], "start": 0.079400062561035, "stop": 1.3693001270294},
+    {"label": "72434", "llabel": "miriel006.formation.cluster - 72403 - 72434", "color": colors[(7) % colors.length], "start": 0.079600095748901, "stop": 1.3694000244141},
+    {"label": "72435", "llabel": "miriel006.formation.cluster - 72403 - 72435", "color": colors[(8) % colors.length], "start": 0.079699993133545, "stop": 1.3693001270294},
+    {"label": "72436", "llabel": "miriel006.formation.cluster - 72403 - 72436", "color": colors[(9) % colors.length], "start": 0.079800128936768, "stop": 1.3696000576019},
+    {"label": "72437", "llabel": "miriel006.formation.cluster - 72403 - 72437", "color": colors[(10) % colors.length], "start": 0.079900026321411, "stop": 1.3694000244141},
+    {"label": "72438", "llabel": "miriel006.formation.cluster - 72403 - 72438", "color": colors[(11) % colors.length], "start": 0.080000162124634, "stop": 1.3695001602173},
+    {"label": "72439", "llabel": "miriel006.formation.cluster - 72403 - 72439", "color": colors[(12) % colors.length], "start": 0.080100059509277, "stop": 1.3694000244141},
+  ];
+  const max_time = 1.371600151062;
+  const max_zoom = 10 ** (Math.floor (Math.log10 (max_time)) + 2);
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let zoom = d3.zoom()
+               .scaleExtent([1, max_zoom])
+               .translateExtent([[0, 0], [width, height]])
+               .extent([[0, 0], [width, height]])
+               .on("zoom", updateChart);
+  let svg = d3.select("#MAQAO_chart_22")
+              .append("svg")
+              .attr("width", width + margin.left + margin.right)
+              .attr("height", height + margin.top + margin.bottom)
+              .append("g")
+              .attr("transform", "translate(" + margin.left + "," + margin.top + ")")
+              .call(zoom);
+  let x = d3.scaleLinear()
+            .range ([ 0, width ])
+            .domain ([0, max_time])
+  let xAxis = svg.append("g")
+                 .attr("transform", "translate(0," + height + ")")
+                 .call(d3.axisBottom(x));
+  svg.append("text")
+     .attr("transform","translate("+(width / 2)+","+(height + margin.top + 10)+")")
+     .style("text-anchor", "middle")
+     .style("fill", "var(--font)")
+     .text("Time (s)");
+  let y = d3.scaleBand()
+            .range([ 0, height ])
+            .domain(yDomain.map(function(d) { return d; }))
+            .padding(0.1);
+  let yAxis = svg.append("g")
+                 .call(d3.axisLeft(y));
+  svg.append("text")
+     .attr("transform", "rotate(-90)")
+     .attr("y", 0 - margin.left)
+     .attr("x", 0 - (height / 2))
+     .attr("dy", "1em")
+     .style("text-anchor", "middle")
+     .style("fill", "var(--font)")
+     .text("Threads");
+  let clip = svg.append("defs")
+                .append("clipPath")
+                .attr("id", "clip_"+__id)
+                .append("rect")
+                .attr("width", width )
+                .attr("height", height )
+                .attr("x", 0)
+                .attr("y", 0);
+  let bars = svg.append("g")
+                .attr("clip-path", "url(#clip_"+__id+")")
+                .selectAll("mybar")
+                .data(data)
+                .enter()
+                .append("rect")
+                .attr("x", function(d) { return x(d.start); })
+                .attr("y", function(d) { return y(d.label); })
+                .attr("height", y.bandwidth())
+                .attr("width", function(d) { return (x(d.stop - d.start)); })
+                .attr("fill", function(d) { return (d.color); })
+                .on("mousemove", function (d) {
+                  tooltip.style("left", d3.event.pageX - 100+"px")
+                         .style("top", d3.event.pageY - 50+"px")
+                         .style("display", "inline-block")
+                         .html(d.llabel+": "+d.start.toFixed(3)+" - "+d.stop.toFixed(3));
+                  })
+                .on("mouseout", function (d) {tooltip.style("display", "none");});
+  function updateChart() {
+    let newX = d3.event.transform.rescaleX(x);
+    xAxis.call (d3.axisBottom (newX))
+    bars.attr("transform", "translate("+d3.event.transform.x+",0)scale("+d3.event.transform.k+",1)");
+  }
+};
+</script>
+</div></div></div></div>
+</div>
+<div style="display: table-row;height:5px;"></div>
+</div>
+<div id="_OV_exp_summary_box" class="_fixed_box"><h3 class="_header">Experiment Summaries<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="61"></span></h3><div class="_content"><table id="_OV_exp_summary" style="table-layout:fixed;word-break:break-word;">
+<tr><th></th><th><span class="tooltip-maqao" title="" tooltip_id="62" >r0</span></th><th><span class="tooltip-maqao" title="" tooltip_id="63" >r1</span></th><th><span class="tooltip-maqao" title="" tooltip_id="64" >r2</span></th></tr>
+<tr><th>Experiment Name</th><td></td><td></td><td></td></tr>
+<tr><th>Application</th><td>/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th>Timestamp</th><td>2026-12-26 15:22:25</td><td>2026-12-26 15:22:37</td><td>2026-12-26 15:23:05</td></tr>
+<tr><th>Universal Timestamp</th><td>1798294945</td><td>1798294957</td><td>1798294985</td></tr>
+<tr><th>Number of processes observed</th><td>1</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th>Number of threads observed</th><td>12</td><td>2</td><td>13</td></tr>
+<tr><th>Number of nodes used</th><td>1</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th>Number of cores used</th><td>13</td><td>2</td><td>14</td></tr>
+<tr><th>Experiment Type</th><td>OpenMP; </td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th>Machine</th><td style="word-break: break-word;">miriel006.formation.cluster</td><td style="word-break: break-word;"><i>same as <b>r0</b></i></td><td style="word-break: break-word;"><i>same as <b>r0</b></i></td></tr>
+<tr><th class="comp_opt_header" onclick="toggle_comp_opts ()"><span class="tooltip-maqao" title="" tooltip_id="65" >Compilation Options</span><span class="toggle_arrow">&#x25BA</span>
+<span class="toggle_arrow toggle_arrow_hidden">&#x25BC</span>
+</th>
+<td class="comp_opt_td"><span class="comp_opts"><strong>stencil_maqao</strong>: GNU C23 16.2.0 -mavx2 -mtune=generic -march=x86-64 -g -O3 -fno-tree-vectorize -ffp-contract=off </span><span class="comp_opts comp_opts_hidden"><strong>stencil_maqao</strong>: GNU C23 16.2.0 -mavx2 -mtune=generic -march=x86-64 -g -O3 -fno-tree-vectorize -ffp-contract=off </span></td><td class="comp_opt_td"><span class="comp_opts"><i>same as <b>r0</b></i></span><span class="comp_opts comp_opts_hidden"><i>same as <b>r0</b></i></span></td><td class="comp_opt_td"><span class="comp_opts"><i>same as <b>r0</b></i></span><span class="comp_opts comp_opts_hidden"><i>same as <b>r0</b></i></span></td></tr>
+<tr><td class="exp_summary_delim_empty" colspan="4"></td></tr>
+<tr><td class="exp_summary_delim_text"  colspan="4">CPUID</td></tr>
+<tr><th>Model Name</th><td>Intel(R) Xeon(R) CPU E5-2680 v3 @ 2.50GHz</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th>Architecture</th><td>x86_64</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th>Micro Architecture</th><td>HASWELL_E</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th>Cache Size</th><td>15360 KB</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th>Cpu Cores</th><td>12</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><td class="exp_summary_delim_empty" colspan="4"></td></tr>
+<tr><td class="exp_summary_delim_text"  colspan="4">lscpu</td></tr>
+<tr><th>Number of sockets</th><td>2</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th>Number of cores per socket</th><td>12</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th>Number of cores available</th><td>24</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th>Hyperthreading</th><td>off</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><td class="exp_summary_delim_empty" colspan="4"></td></tr>
+<tr><td class="exp_summary_delim_text"  colspan="4">System</td></tr>
+<tr><th><span class="tooltip-maqao" title="" tooltip_id="66" >OS Version</span></th><td>Linux 5.14.0-687.26.1.el9_8.x86_64 #1 SMP PREEMPT_DYNAMIC Tue Jul 14 16:32:02 EDT 2026</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th><span class="tooltip-maqao" title="" tooltip_id="67" >Architecture used during static analysis</span></th><td>x86_64</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th><span class="tooltip-maqao" title="" tooltip_id="68" >Micro Architecture used during static analysis</span></th><td>HASWELL_E</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th><span class="tooltip-maqao" title="" tooltip_id="69" >Maximal Frequency</span></th><td>2.50 GHz</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th><span class="tooltip-maqao" title="" tooltip_id="70" >Frequency Driver</span></th><td>intel_cpufreq</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th><span class="tooltip-maqao" title="" tooltip_id="71" >Frequency Governor</span></th><td>performance</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th><span class="tooltip-maqao" title="" tooltip_id="72" >Huge Pages</span></th><td>always</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><td class="exp_summary_delim_empty" colspan="4"></td></tr>
+<tr><td class="exp_summary_delim_text"  colspan="4">Other</td></tr>
+<tr style="word-wrap: break-word;"><th>Comments</th><td></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr><th>MAQAO version</th><td>2026.2.0</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+<tr style="word-wrap: break-word;"><th>MAQAO build</th><td>0c2f12d948125e4098d222f51fbec50774db74ff::20261130-155628</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr>
+</table>
+<style>
+#_OV_exp_summary {
+  border-collapse: collapse;
+}
+#_OV_exp_summary tr:nth-child(odd) {
+  background-color: var(--table_row_odd_background);
+}
+.exp_summary_delim_empty {
+  background-color: var(--background);
+  height: 15px;
+}
+.exp_summary_delim_text {
+  background-color: var(--fixed_box_header_background);
+  color: var(--fixed_box_header_font);
+}
+.comp_opt_header {
+  cursor: pointer;
+  border-width: 2px 2px 2px 2px;
+  border-style: solid;
+  border-color: var(--background);
+}
+.comp_opt_header:hover {
+  border-color: var(--fixed_box_header_background);
+}
+#_OV_exp_summary tr:nth-child(odd) .comp_opt_header {
+  border-color: var(--table_row_odd_background);
+}
+#_OV_exp_summary tr:nth-child(odd) .comp_opt_header:hover {
+  border-color: var(--fixed_box_header_background);
+}
+.comp_opt_td {
+  vertical-align: top;
+}
+.comp_opts_hidden, .toggle_arrow_hidden {
+  display: none;
+}
+.toggle_arrow {
+  padding-left: 5px;
+}
+</style>
+<script>
+function toggle_comp_opts () {
+  let objs = document.getElementsByClassName ("comp_opts");
+  for (const o of objs) {
+    o.classList.toggle ("comp_opts_hidden")
+  }
+  objs = document.getElementsByClassName ("toggle_arrow");
+  for (const o of objs) {
+    o.classList.toggle ("toggle_arrow_hidden")
+  }
+}
+</script>
+</div></div>
+</div></div>
+<script>
+function set_chart(id, idsec) {
+  var ids = [0, 1, 2, 3, 4];
+  for (var i = 0; i < ids.length; i++) {
+    if (id == ids[i]) {
+      document.getElementById('chart_'+ids[i]+'_fixed').style.display = 'table-cell';
+    }
+    else {
+      document.getElementById('chart_'+ids[i]+'_fixed').style.display = 'none';
+    }
+  }
+  document.getElementById('loop_profile_charts').style.display = 'none';
+  document.getElementById('path_count_charts').style.display = 'none';
+  document.getElementById('iteration_count_charts').style.display = 'none';
+  document.getElementById('inner_loop_profile_charts').style.display = 'none';
+  document.getElementById('application_categorization_charts').style.display = 'none';
+  document.getElementById('compilation_options_panel').style.display = 'none';
+  document.getElementById('active_threads_panel').style.display = 'none';
+  document.getElementById('part_application_time_panel').style.display = 'none';
+  if (id > -1) {
+  }
+  else if (idsec == 0){
+    document.getElementById('loop_profile_charts').style.display = 'table-cell';
+  }
+  else if (idsec == 1){
+    document.getElementById('path_count_charts').style.display = 'table-cell';
+  }
+  else if (idsec == 2){
+    document.getElementById('inner_loop_profile_charts').style.display = 'table-cell';
+  }
+  else if (idsec == 3){
+    document.getElementById('iteration_count_charts').style.display = 'table-cell';
+  }
+  else if (idsec == 4){
+    document.getElementById('application_categorization_charts').style.display = 'table-cell';
+  }
+  else if (idsec == 5){
+    document.getElementById('compilation_options_panel').style.display = 'table-cell';
+  }
+  else if (idsec == 6){
+    document.getElementById('active_threads_panel').style.display = 'table-cell';
+  }
+  else if (idsec == 8){
+    document.getElementById('part_application_time_panel').style.display = 'table-cell';
+    __draw_MAQAO_chart_20();
+    __draw_MAQAO_chart_21();
+    __draw_MAQAO_chart_22();
+  }
+}
+function onchange_comp_opts (selector) {
+  let selected_id = selector.value;
+  let i           = 1;
+  let e           = document.getElementById ("compilation_options_run_"+i);
+  while (e != null) {
+    if (i == selected_id){
+      e.style.display = "block";
+    }
+    else {
+      e.style.display = "none";
+    }
+    i ++;
+    e = document.getElementById ("compilation_options_run_"+i);
+  }
+}
+function extract_panel (__id__) {
+  // Open the panel in a new window / tab
+  let url   = new URL(window.location.href);
+  window.open(url.href+"?panel="+__id__);
+}
+</script>
+<style>
+._tr_odd {background-color: var(--table_row_odd_background);}
+.border_left_hover:hover {border-left: 4px solid var(--fixed_box_borders);}
+#_OV_exp_summary,#_OV_conf_summary {border-collapse: collapse;}
+#_OV_exp_summary tr:nth-child(odd), #_OV_conf_summary tr:nth-child(odd) {background-color: var(--table_row_odd_background);}
+._OV_chart_RP {margin:0px 0px 0px 0px !important;}
+#_tab_global_metrics {border-collapse:collapse;width:100%;border-left: 4px solid var(--background);}
+.extract-maqao {
+  background:url("images/OV_extract_20.png") no-repeat;
+  width:20px;
+  height:20px;
+  float: right;
+  margin-right: 20px;
+  cursor:pointer;
+}
+#malt_report_table {
+  border-collapse: collapse;
+}
+#malt_report_table tr:nth-child(2n+1) {
+  background-color: var(--table_row_odd_background);
+}
+#malt_report_table th {
+  height: 40px;
+  background-color: var(--table_header_background);
+}
+#malt_report_table th {
+  text-align: left;
+}
+.malt_delim_1 {
+  background-color: var(--header_background);
+  color: var(--fixed_box_header_font);
+  font-weight: bold;
+  padding-left: 15px;
+}
+.malt_delim_2 {
+  background-color: var(--fixed_box_header_background);
+  color: var(--fixed_box_header_font);
+  padding-left: 40px;
+}
+.malt_delim_empty {
+  height: 20px;
+}
+</style><script>
+function _onresize (__panel__) {
+  let ids = [0, 1, 2, 3, 4];
+  let isPanelFound = false;
+  for (var i = 0; i < ids.length; i++) {
+    if (document.getElementById('chart_'+ids[i]+'_fixed').style.display != 'none' || __panel__ == 'chart_'+ids[i]+'_fixed') {
+       isPanelFound = true;
+    }
+  }
+  if (document.getElementById('loop_profile_charts').style.display != 'none' || __panel__ == 'loop_profile_charts') {
+    isPanelFound = true;
+  }
+  if (document.getElementById('path_count_charts').style.display != 'none' || __panel__ == 'path_count_charts') {
+    isPanelFound = true;
+  }
+  if (document.getElementById('iteration_count_charts').style.display != 'none' || __panel__ == 'iteration_count_charts') {
+    isPanelFound = true;
+  }
+  if (document.getElementById('inner_loop_profile_charts').style.display != 'none' || __panel__ == 'inner_loop_profile_charts') {
+    isPanelFound = true;
+  }
+  if (document.getElementById('application_categorization_charts').style.display != 'none' || __panel__ == 'application_categorization_charts') {
+    isPanelFound = true;
+  }
+  if (document.getElementById('compilation_options_panel').style.display != 'none' || __panel__ == 'compilation_options_panel') {
+    isPanelFound = true;
+  }
+  if (document.getElementById('active_threads_panel').style.display != 'none' || __panel__ == 'active_threads_panel') {
+    isPanelFound = true;
+  }
+  if (document.getElementById('part_application_time_panel').style.display != 'none' || __panel__ == 'part_application_time_panel') {
+    isPanelFound = true;
+  }
+  __maqao_legacy_onresize ();
+  if (__PANEL__ == null) {
+    let w = window,
+        d = document,
+        e = d.documentElement,
+        g = d.getElementsByTagName("body")[0],
+        x = w.innerWidth || e.clientWidth || g.clientWidth;
+    document.getElementById("_OV_exp_summary").style.width = (x - 40)+"px";
+    let charts_RP = document.getElementsByClassName("_OV_chart_RP");
+    let y = document.getElementById("_tab_global_metrics").clientHeight + 40;
+    if (y < 520) {
+      y = 520;
+    }
+    for (var i = 0; i < charts_RP.length; i++) {
+      let elem = charts_RP.item(i);
+      elem.style.height = (y)+"px";
+      elem.style.maxHeight = (y)+"px";
+    }
+  }
+  return isPanelFound;
+}
+var resizeId;
+window.addEventListener("resize", function() {
+  clearTimeout(resizeId);
+  resizeId = setTimeout(_onresize, 250);
+});
+function __toggle_time () {
+  let toggle = document.getElementById ("toggle_time_switch");
+  if (! toggle) {
+    return false;
+  }
+  const keys = ["activity_ratio", "average_active_threads_count", "affinity_stability", "loops_time", "innerloops_time", "user_time", "speedup_if_clean", "speedup_if_fp_vect", "speedup_if_fully_vectorised", "speedup_if_FP_only", ];
+  for (let k of keys) {
+    let e_val = null;
+    let e_help = null;
+    let start_i = 0
+    let obj_array = null;
+
+    // Handle case main object is a table row (single line global metric)
+    let main_obj = document.getElementById ("tr_"+k);
+    if (main_obj) {
+      e_help = main_obj.children[0];
+      start_i = 1;
+      obj_array = main_obj.children;
+    }
+    else {
+      // Handle case main object is a table body (dual lines global metric)
+      main_obj = document.getElementById ("tbody_"+k);
+      if (main_obj) {
+        e_help = main_obj.firstChild.children[0];
+        start_i = 2;
+        obj_array = main_obj.firstChild.children;
+      }
+    }
+
+    if (e_help
+    &&  e_help.firstChild
+    &&  e_help.firstChild.tagName == "SPAN") {
+      e_help = e_help.firstChild;
+    }
+
+    if (toggle.checked) {
+      if (e_help && main_obj.dataset.helpalt) {
+        e_help.setAttribute ("tooltip_id", main_obj.dataset.helpalt);
+      }
+    }
+    else {
+      if (e_help && main_obj.dataset.help) {
+        e_help.setAttribute ("tooltip_id", main_obj.dataset.help);
+      }
+    }
+
+   if (obj_array) {
+     for (let i = start_i; i < obj_array.length; i++) {
+        let obj = obj_array[i]
+        if (obj.firstChild
+        &&  obj.firstChild.tagName == "SPAN") {
+          obj = obj.firstChild;
+        }
+        if (obj) {
+          if (toggle.checked) {
+            if (obj.dataset.valuealt) {
+              obj.innerHTML = obj.dataset.valuealt;
+            }
+          }
+          else {
+            if (obj.dataset.value) {
+              obj.innerHTML = obj.dataset.value;
+            }
+          }
+        }
+      }
+    }
+  }}
+var __PANEL__ = null;
+$(document).ready(function(){
+  let ids = [0, 1, 2, 3, 4];
+  for (var i = 0; i < ids.length; i++) {
+    document.getElementById('chart_'+ids[i]+'_fixed').style.display = 'none';
+  }
+  document.getElementById('loop_profile_charts').style.display = 'none';
+  document.getElementById('path_count_charts').style.display = 'none';
+  document.getElementById('iteration_count_charts').style.display = 'none';
+  document.getElementById('inner_loop_profile_charts').style.display = 'none';
+  document.getElementById('application_categorization_charts').style.display = 'none';
+  document.getElementById('compilation_options_panel').style.display = 'none';
+  document.getElementById('active_threads_panel').style.display = 'none';
+  document.getElementById('part_application_time_panel').style.display = 'none';
+  let e = document.getElementById ('compilation_options_selector');
+  if (e) {
+    e.value = 1;
+  }
+  e = document.getElementById ('active_threads_selector');
+  if (e) {
+    e.value = 1;
+  }
+  let url   = new URL(window.location.href);
+  let panel = url.searchParams.get("panel");
+  if (panel != null) {
+    __PANEL__ = panel;
+    document.getElementById ("_OV_exp_summary_box").style.display = "none";
+    document.getElementById ("_tab_global_metrics_box").style.display = "none";
+    document.getElementById ("reports_description_box").style.display = "none";
+    document.getElementById ("help_main").style.display = "none";
+    let d = document.getElementById(panel);
+    if (d) {
+      d.style.display = 'table-cell';
+    }
+    let isPanelFound = _onresize (panel);
+    if (isPanelFound == false) {
+       let d = document.getElementById("error_charts");
+       d.innerText = "Error: No panel "+panel+" found";
+       d.style.display = "block";
+    }
+    let extracts = document.getElementsByClassName("rightpanelextract");
+    for(var i = 0; i < extracts.length; i++) {
+       extracts[i].style.display = "none";
+    }
+    let panels = document.getElementsByClassName("_OV_chart_RP");
+    for(var i = 0; i < panels.length; i++) {
+       panels[i].style.removeProperty("height");
+       panels[i].style.removeProperty("max-height");
+    }
+  }
+  else {
+    set_chart(-1, 4);
+    _onresize ();
+  }
+   __toggle_time ();
+});
+</script>
+
+  <div id="MaqaoModal" class="maqao_modal">
+    <div class="maqao_modal-content">
+      <div class="maqao_modal-header">
+        <p id="maqao_modal-title"></p>
+        <span class="maqao_close">&times;</span>
+      </div>
+      <div id="maqao_modal-body" class="maqao_modal-body">
+      </div>
+    </div>
+  </div>
+</div><script>
+var tooltips_texts = ['Details some global metrics that summarize the application performance. Moving the cursor over a metric  displays some help about the metric. Most of rows can be clicked to display a chart related to the analysis. Metrics colors are:<ul><li><span style="background:#66cc00;">green </span> when the value is good.</li><li><span style="background:#FFCC99; width:20px;">light orange </span> when the value is good but it can be improved.</li><li><span style="background:#FF950E; width:20px;">orange </span> when the value is average and shows a potential performance issue.</li><li><span style="background:#FF3333; width:20px;">red </span> when the value is bad and shows probably a performance issue.</li></ul>',
+'results/starpu_512',
+'results/starpu_1024',
+'results/starpu_4096',
+'Time spent by the application in seconds',
+'Average of the Thread Profiled Time ( = Sum of all Thread Profiled Time divided by sum of all Thread Total Time',
+'Application profiling duration in seconds. A too low value means the profiling does not last long enough, and it could lead to an inaccurate profile.<br><b>Too short run</b>: profiling results are not statistically significant (profiled time corresponds to 91.00 samples) and should not be used<br><b>Workaround</b>: Rerun with a longer workload and/or use sampling-rate=high/highest in lprof_params',
+'81.97% of the total time',
+'69.36% of the total time',
+'93.69% of the total time',
+'Time spent by the application in seconds excluding the time spent in the MPI launcher',
+'Sum of threads CPU time divided by thread count.',
+'Sum over all threads of their CPU time divided by the sum of their walltime.',
+'Sum over all threads of their CPU time divided by the sum for all threads of their Profiled Time.',
+'Sum over all threads of their active time divided by the application walltime.',
+'Sum over all threads of their active time divided by the application profiled time.',
+'Sum over all threads of the max time spent on the same CPU divided by the sum over all threads of the thread walltime.',
+'Sum over all threads of the max time spent on the same CPU divided by the sum over all threads of the thread profiled time.',
+'Percentage of the application time spent in loops (excluding loops present in modules not analyzed by the profiler). It represents 0.02 seconds.',
+'Percentage of the application time spent in innermost loops (excluding loops present in modules not analyzed by the profiler). It represents 0.02 seconds.',
+'Percentage of the application time spent in user code (meaning the time spent in the binary and external libraries specified in custom_categories).',
+'Global score based on basic options to use with the compiler to have good performance. Related report is based on the hottest profiled function, so it may not be fully representative of how each module was really compiled.',
+'Processor friendly data layout. Accessing contiguous data is faster.\nHigher is better.<br/>Clicking on this metric opens the loop index page on a new tab.',
+'Potential speedups are based on active time (not total time aka walltime).<br/>Considering two loops that can be accelerated by 2x (resp. 3x) and covering 20% (resp. 60%) of application active time, potential speedup is 100 / (20/2 + 60/3 + 20) = 2.',
+'Optimistic speedup available by reducing the number of paths in loops. Having multiple paths in a loop can prevent the compiler to vectorize the code, decreasing performances. The metric provides an estimation of a global speedup that can be achieved if all loops with more than two paths were fully vectorized.\nLower is better.',
+'Optimistic speedup if OpenMP, MPI, Pthread and TBB runtimes are perfect.\nLower is better.\nThis metric presents an estimation of the speed-up at application level if the MPI/OpenMP/Pthread/TBB behaviour is perfect.\nspeedup = MAX (time) / MAX (time without OpenMP, MPI, Pthread and TBB)',
+'Optimistic speedup if OpenMP, MPI, Pthread and TBB runtimes are perfect and the load distribution if perfect.\nLower is better.\nThis metric presents an estimation of the speed-up at application level if most common parallel bottelnecks are perfect.\nspeedup = MAX (time) / AVG (time without OpenMP, MPI, Pthread and TBB)',
+'Ratio of Ideal Speedup over Observed Speedup.<br/> = Ideal_speedup / Speedup',
+'Optimistic speedup if all instructions performing addresses computations and scalar integer computations have been deleted. \nLower is better.',
+'Lower is better.',
+'Number of loops to optimize to get 80% of the speedup.<br>Lower is better.',
+'Optimistic speedup if all floating point instructions are vectorized in all analyzed loops. Memory instructions are not considered as vectorized.\nLower is better.',
+'Lower is better.',
+'Number of loops to optimize to get 80% of the speedup.<br>Lower is better.',
+'Optimistic speedup if all instructions are vectorized in all analyzed loops.\nLower is better.',
+'Lower is better.',
+'Number of loops to optimize to get 80% of the speedup.<br>Lower is better.',
+'Optimistic speedup if only arithmetic floating point instructions are kept.\nLower is better.',
+'Lower is better.',
+'Number of loops to optimize to get 80% of the speedup.<br>Lower is better.',
+'Open on a new tab',
+'Open on a new tab',
+'Open on a new tab',
+'Open on a new tab',
+'Open on a new tab',
+'Open on a new tab',
+'Repartition of innermost loops by coverage.<br>For each range of coverage in the X-axis, each bar corresponds to a run and is the sum of coverage for all innermost loops within this range. Each line is the cumulated innermost loops coverage of all previous ranges for a given run.',
+'Repartition of inbetween loops by coverage.<br>For each range of coverage in the X-axis, each bar corresponds to a run and is the sum of coverage for all inbetween loops within this range. Each line is the cumulated inbetween loops coverage of all previous ranges for a given run.',
+'Repartition of outermost loops by coverage.<br>For each range of coverage in the X-axis, each bar corresponds to a run and is the sum of coverage for all outermost loops within this range. Each line is the cumulated outermost loops coverage of all previous ranges for a given run.',
+'Open on a new tab',
+'Repartition of innermost loops by coverage.<br>For each range of coverage in the X-axis, each bar corresponds to a run and is the sum of coverage for all innermost loops within this range. Each line is the cumulated innermost loops coverage of all previous ranges for a given run.',
+'Open on a new tab',
+'Open on a new tab',
+'Name of the source object (binary file or source file)',
+'Name of the source object (binary file or source file)',
+'Name of the source object (binary file or source file)',
+'Open on a new tab',
+'Open on a new tab',
+'Open on a new tab',
+'Average number of active threads during the run. The application execution time is split into 100 equal time slices.<br/>For each slice, the line value is equal to the total number of active threads (a thread is active if the profiler get at least one sample during the slice).<br/>A grey bar means the profiler was disabled during the slice. Else a colored or empty bar indicates the average count of threads that were active.<br/>',
+'Open on a new tab',
+'Details about how experiments have been run',
+'results/starpu_512',
+'results/starpu_1024',
+'results/starpu_4096',
+'Options are based on the hottest profiled source file, it may not be fully representative of compilation options really used to generate the binary file. Click to expand / collapse the row.',
+'Retrieved by C call to uname',
+'Retrieved by MAQAO',
+'Retrieved by MAQAO',
+'/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq',
+'/sys/devices/system/cpu/cpu0/cpufreq/scaling_driver',
+'/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor',
+'/sys/kernel/mm/transparent_hugepage/enabled'];
+var modal = document.getElementById('MaqaoModal');
+var span = document.getElementsByClassName("maqao_close")[0];
+span.onclick = function() {
+    modal.style.display = "none";
+}
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+const getCellValue = (tr, idx) => tr.children[idx].innerText || tr.children[idx].textContent;
+const comparer = (idx, asc) => (a, b) => ((v1, v2) => 
+    v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v2 - v1 : v1.toString().localeCompare(v2)
+    )(getCellValue(asc ? a : b, idx) === '' ? -1: (getCellValue(asc ? a : b, idx).replace(/\s/g,'')), 
+      getCellValue(asc ? b : a, idx) === '' ? -1: (getCellValue(asc ? b : a, idx).replace(/\s/g,'')));
+addLoadEvent(function(){
+  document.querySelectorAll('._fixed_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    Array.from(table.querySelectorAll('tr:nth-child(n+2)'))
+        .sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc))
+        .forEach(tr => table.appendChild(tr) );
+  })));
+});
+function __color_tree_table (__table__) {
+  if (!__table__
+  ||  ! __table__.classList.contains ("alternate_row_colors")) {
+    return ;
+  }
+  let i_visible = 1;
+  for (let i = 1, row; row = __table__.rows[i]; i++) {
+    if (row.classList.contains ("_outer_row")) {
+      if (!row.classList.contains ("_tree_hidden")) {
+        i_visible ++;
+      }
+    }
+    if (i_visible % 2 == 1) {
+      row.classList.add ("_odd_row");
+    }
+    else {
+      row.classList.remove ("_odd_row");
+    }
+  }
+}
+addLoadEvent(function(){
+  document.querySelectorAll("._tree_table").forEach(tab => __color_tree_table (tab));
+  document.querySelectorAll('._tree_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    let last_id = "";
+    const t_outermost = new Array ();
+    const t_children  = new Map ();
+    for (let i = 1, row; row = table.rows[i]; i++) {
+      if (row.classList.contains ("_outer_row")) {
+        t_outermost.push (row);
+        last_id = row.id;
+        t_children [last_id] = new Array ();
+      }
+      else {
+        t_children [last_id].push (row);
+      }
+    }
+    t_outermost.sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc));
+    for (let i = 0, row; row = t_outermost[i]; i++) {
+      table.appendChild(row)
+      for (let j = 0, child; child = t_children[row.id][j]; j++) {
+        table.appendChild(child)
+      }
+    }
+    __color_tree_table (table);
+  })));
+});
+// Hide unselected tabs
+addLoadEvent(function(){
+  var x = document.getElementsByClassName("_tab_header_li");
+  for (var i = 0; i < x.length; i++) {
+    if (x[i].classList.contains("selected_tab") == false) {
+      var e = document.getElementById (x[i].dataset.tab);
+      e.style.display = "none";
+    }
+  }
+});
+</script>
+</body>
+</html>

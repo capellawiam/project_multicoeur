@@ -1,0 +1,7 @@
+/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c: 338 - 341
+--------------------------------------------------------------------------------
+
+338:                 for (x = margin_x; x < p_settings->mesh_width - margin_x; x++)
+339:                 {
+340:                         ELEMENT_TYPE value = rand() / (ELEMENT_TYPE)RAND_MAX * 20 - 10;
+341:                         p_mesh[y * p_settings->mesh_width + x] = value;

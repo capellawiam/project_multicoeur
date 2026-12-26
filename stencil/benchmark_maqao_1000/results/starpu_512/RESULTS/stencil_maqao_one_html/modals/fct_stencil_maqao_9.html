@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html translate="no" lang="en-US"><head><title>ONEVIEW</title>
+<meta charset="utf-8" />
+<meta name="google" content="notranslate" />
+<link rel="stylesheet" type="text/css" media="screen" href="../css/ui.jqgrid.css" />
+<link rel="stylesheet" type="text/css" href="../css/themes/redmond_custom/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="../css/themes/redmond_custom/jquery.jqplot.min.css" />
+<link rel="stylesheet" type="text/css" href="../css/MAQAO_theme.css" />
+<link rel="stylesheet" type="text/css" href="../css/maqao_modal.css" />
+<link rel="stylesheet" type="text/css" href="../css/global.css" />
+<script src="../js/jquery-1.9.0.min.js" ></script>
+<script src="../js/jquery-ui-1.10.3.custom.min.js" ></script>
+<script src="../js/grid.locale-en.js" ></script>
+<script src="../js/jquery.jqGrid.min.js" ></script>
+<script src="../js/d3.min.js" ></script>
+<script class="include" src="../js/chart.min.js"></script>
+<script class="include" src="../js/maqao_utils.js"></script>
+<script src="../js/flamegraph.js" ></script>
+<link rel="stylesheet" href="../css/hljs_default.css" />
+<script src="../js/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+<script>
+addLoadEvent(function(){
+  var theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    loadCSS("../css/"+theme+".css");
+  }
+  else {
+    localStorage.setItem("__MAQAO_OV_theme__", "MAQAO_theme");
+    loadCSS("../css/MAQAO_theme.css");
+  }
+});
+</script>
+</head><body>
+<div id="__chartJS_tooltip" class="tt_chartJS"></div>
+<div id="anchor_file_start"></div>
+<div id="maqao_content">
+<div id="div_">
+<div class="_fixed_box" ><h3 class="_header">stencil_cpu - Load Distribution</h3>
+<div class="_content">  <table style="width:100%;text-align:center;">
+    <tr style="height:30px;">
+      <td><button type="button" style="cursor:pointer;" onclick="set_previous_ldbal_input_ ();">&larr;</button></td>
+      <td style="border-bottom: 1px solid var(--fixed_box_borders); width: 70%;"> 
+        <select id="ldbal_select_run_" size="1" onchange="set_ldbal_input_ ();" autocomplete="off" style="cursor:pointer;">
+           <option value="1">Run 1
+        </select>
+      </td>
+      <td><button type="button" style="cursor:pointer;" onclick="set_next_ldbal_input_ ();">&rarr;</button></td>
+    </tr>
+  </table>
+<div style="margin: 10px; overflow-x:auto; overflow-y:hidden;"><div id="MAQAO_chart_324" style="height:500px" ></div><div style="text-align:center;"></div></div>
+<script class="code">
+</script>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;"><tr><th>min</th><th>med</th><th>avg</th><th>max</th>
+<tr><td id="_stats_cov_min"></td><td id="_stats_cov_med"></td><td id="_stats_cov_avg"></td><td id="_stats_cov_max"></td></table>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;margin-top: 5px;">
+<tr><th>Percentile Index</th><th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>70</th>
+<th>80</th>
+<th>90</th>
+<th>100</th>
+</tr><tr><th>Value</th><td id="_stats_cov_p1"></td>
+<td id="_stats_cov_p2"></td>
+<td id="_stats_cov_p3"></td>
+<td id="_stats_cov_p4"></td>
+<td id="_stats_cov_p5"></td>
+<td id="_stats_cov_p6"></td>
+<td id="_stats_cov_p7"></td>
+<td id="_stats_cov_p8"></td>
+<td id="_stats_cov_p9"></td>
+<td id="_stats_cov_p10"></td>
+</tr></table><hr><hr>
+<div style="margin: 10px; overflow-x:auto; overflow-y:hidden;"><div id="MAQAO_chart_325" style="height:500px" ></div><div style="text-align:center;"></div></div>
+<script class="code">
+</script>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;"><tr><th>min</th><th>med</th><th>avg</th><th>max</th>
+<tr><td id="_stats_tps_min"></td><td id="_stats_tps_med"></td><td id="_stats_tps_avg"></td><td id="_stats_tps_max"></td></table>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;margin-top: 5px;">
+<tr><th>Percentile Index</th><th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>70</th>
+<th>80</th>
+<th>90</th>
+<th>100</th>
+</tr><tr><th>Value</th><td id="_stats_tps_p1"></td>
+<td id="_stats_tps_p2"></td>
+<td id="_stats_tps_p3"></td>
+<td id="_stats_tps_p4"></td>
+<td id="_stats_tps_p5"></td>
+<td id="_stats_tps_p6"></td>
+<td id="_stats_tps_p7"></td>
+<td id="_stats_tps_p8"></td>
+<td id="_stats_tps_p9"></td>
+<td id="_stats_tps_p10"></td>
+</tr></table>
+  <script>
+function set_ldbal_input_ () {
+  var selector_run  = document.getElementById ("ldbal_select_run_");
+  var _width = Math.floor(document.getElementById("MAQAO_chart_324").getBoundingClientRect().width);
+  if (selector_run.value  == "1") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_324").innerHTML = "";
+  let ordinals = ['miriel006.formation.cluster_75662_75689','miriel006.formation.cluster_75662_75691','miriel006.formation.cluster_75662_75698'];
+  let data = [{value:16.666666030884,offset:0, i:0,color:"#333399"},{value:11.111110687256,offset:0, i:1,color:"#333399"},{value:50,offset:0, i:2,color:"#333399"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_324')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Coverage (%)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_324')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_324_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+$("#zoom_chart_324_0").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75689");});
+$("#zoom_chart_324_1").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75691");});
+$("#zoom_chart_324_2").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75698");});
+    document.getElementById ("_stats_cov_min").innerText = "11.11";
+    document.getElementById ("_stats_cov_med").innerText = "16.67";
+    document.getElementById ("_stats_cov_avg").innerText = "25.93";
+    document.getElementById ("_stats_cov_max").innerText = "50.00";
+    document.getElementById ("_stats_cov_p1").innerText = "11.11";
+    document.getElementById ("_stats_cov_p2").innerText = "11.11";
+    document.getElementById ("_stats_cov_p3").innerText = "11.11";
+    document.getElementById ("_stats_cov_p4").innerText = "11.11";
+    document.getElementById ("_stats_cov_p5").innerText = "11.11";
+    document.getElementById ("_stats_cov_p6").innerText = "11.11";
+    document.getElementById ("_stats_cov_p7").innerText = "16.67";
+    document.getElementById ("_stats_cov_p8").innerText = "16.67";
+    document.getElementById ("_stats_cov_p9").innerText = "16.67";
+    document.getElementById ("_stats_cov_p10").innerText = "50.00";
+  }
+  if (selector_run.value  == "1") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_325").innerHTML = "";
+  let ordinals = ['miriel006.formation.cluster_75662_75689','miriel006.formation.cluster_75662_75691','miriel006.formation.cluster_75662_75698'];
+  let data = [{value:0.0049999998882413,offset:0, i:0,color:"#333399"},{value:0.0050000003539026,offset:0, i:1,color:"#333399"},{value:0.0099999997764826,offset:0, i:2,color:"#333399"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_325')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Time (s)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_325')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_325_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+$("#zoom_chart_325_0").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75689");});
+$("#zoom_chart_325_1").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75691");});
+$("#zoom_chart_325_2").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75698");});
+    document.getElementById ("_stats_tps_min").innerText = "0.00";
+    document.getElementById ("_stats_tps_med").innerText = "0.01";
+    document.getElementById ("_stats_tps_avg").innerText = "0.01";
+    document.getElementById ("_stats_tps_max").innerText = "0.01";
+    document.getElementById ("_stats_tps_p1").innerText = "0.00";
+    document.getElementById ("_stats_tps_p2").innerText = "0.00";
+    document.getElementById ("_stats_tps_p3").innerText = "0.00";
+    document.getElementById ("_stats_tps_p4").innerText = "0.00";
+    document.getElementById ("_stats_tps_p5").innerText = "0.00";
+    document.getElementById ("_stats_tps_p6").innerText = "0.00";
+    document.getElementById ("_stats_tps_p7").innerText = "0.01";
+    document.getElementById ("_stats_tps_p8").innerText = "0.01";
+    document.getElementById ("_stats_tps_p9").innerText = "0.01";
+    document.getElementById ("_stats_tps_p10").innerText = "0.01";
+  }
+}
+function set_previous_ldbal_input_ () {
+  var selector_run  = document.getElementById ("ldbal_select_run_");
+  if (parseInt (selector_run.value) > 1) {
+     selector_run.value = parseInt (selector_run.value) - 1;
+     set_ldbal_input_ ();
+  }
+}
+function set_next_ldbal_input_ () {
+  var selector_run  = document.getElementById ("ldbal_select_run_");
+  if (parseInt (selector_run.value) < 1) {
+     selector_run.value = parseInt (selector_run.value) + 1;
+     set_ldbal_input_ ();
+  }
+}
+addLoadEvent(function(){
+    document.getElementById("div_").style.display = "none";
+});
+</script>
+</div></div></div>
+<div id="div_sorted">
+<div class="_fixed_box" ><h3 class="_header">stencil_cpu - Sorted Load Distribution</h3>
+<div class="_content">  <table style="width:100%;text-align:center;">
+    <tr style="height:30px;">
+      <td><button type="button" style="cursor:pointer;" onclick="set_previous_ldbal_input_sorted ();">&larr;</button></td>
+      <td style="border-bottom: 1px solid var(--fixed_box_borders); width: 70%;"> 
+        <select id="ldbal_select_run_sorted" size="1" onchange="set_ldbal_input_sorted ();" autocomplete="off" style="cursor:pointer;">
+           <option value="1">Run 1
+        </select>
+      </td>
+      <td><button type="button" style="cursor:pointer;" onclick="set_next_ldbal_input_sorted ();">&rarr;</button></td>
+    </tr>
+  </table>
+<div style="margin: 10px; overflow-x:auto; overflow-y:hidden;"><div id="MAQAO_chart_328" style="height:500px" ></div><div style="text-align:center;"></div></div>
+<script class="code">
+</script>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;"><tr><th>min</th><th>med</th><th>avg</th><th>max</th>
+<tr><td id="sorted_stats_cov_min"></td><td id="sorted_stats_cov_med"></td><td id="sorted_stats_cov_avg"></td><td id="sorted_stats_cov_max"></td></table>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;margin-top: 5px;">
+<tr><th>Percentile Index</th><th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>70</th>
+<th>80</th>
+<th>90</th>
+<th>100</th>
+</tr><tr><th>Value</th><td id="sorted_stats_cov_p1"></td>
+<td id="sorted_stats_cov_p2"></td>
+<td id="sorted_stats_cov_p3"></td>
+<td id="sorted_stats_cov_p4"></td>
+<td id="sorted_stats_cov_p5"></td>
+<td id="sorted_stats_cov_p6"></td>
+<td id="sorted_stats_cov_p7"></td>
+<td id="sorted_stats_cov_p8"></td>
+<td id="sorted_stats_cov_p9"></td>
+<td id="sorted_stats_cov_p10"></td>
+</tr></table><hr><hr>
+<div style="margin: 10px; overflow-x:auto; overflow-y:hidden;"><div id="MAQAO_chart_329" style="height:500px" ></div><div style="text-align:center;"></div></div>
+<script class="code">
+</script>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;"><tr><th>min</th><th>med</th><th>avg</th><th>max</th>
+<tr><td id="sorted_stats_tps_min"></td><td id="sorted_stats_tps_med"></td><td id="sorted_stats_tps_avg"></td><td id="sorted_stats_tps_max"></td></table>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;margin-top: 5px;">
+<tr><th>Percentile Index</th><th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>70</th>
+<th>80</th>
+<th>90</th>
+<th>100</th>
+</tr><tr><th>Value</th><td id="sorted_stats_tps_p1"></td>
+<td id="sorted_stats_tps_p2"></td>
+<td id="sorted_stats_tps_p3"></td>
+<td id="sorted_stats_tps_p4"></td>
+<td id="sorted_stats_tps_p5"></td>
+<td id="sorted_stats_tps_p6"></td>
+<td id="sorted_stats_tps_p7"></td>
+<td id="sorted_stats_tps_p8"></td>
+<td id="sorted_stats_tps_p9"></td>
+<td id="sorted_stats_tps_p10"></td>
+</tr></table>
+  <script>
+function set_ldbal_input_sorted () {
+  var selector_run  = document.getElementById ("ldbal_select_run_sorted");
+  var _width = Math.floor(document.getElementById("MAQAO_chart_328").getBoundingClientRect().width);
+  if (selector_run.value  == "1") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_328").innerHTML = "";
+  let ordinals = ['miriel006.formation.cluster_75662_75698','miriel006.formation.cluster_75662_75689','miriel006.formation.cluster_75662_75691'];
+  let data = [{value:50,offset:0, i:0,color:"#333399"},{value:16.666666030884,offset:0, i:1,color:"#333399"},{value:11.111110687256,offset:0, i:2,color:"#333399"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_328')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Coverage (%)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_328')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_328_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+$("#zoom_chart_328_0").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75698");});
+$("#zoom_chart_328_1").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75689");});
+$("#zoom_chart_328_2").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75691");});
+    document.getElementById ("sorted_stats_cov_min").innerText = "11.11";
+    document.getElementById ("sorted_stats_cov_med").innerText = "16.67";
+    document.getElementById ("sorted_stats_cov_avg").innerText = "25.93";
+    document.getElementById ("sorted_stats_cov_max").innerText = "50.00";
+    document.getElementById ("sorted_stats_cov_p1").innerText = "11.11";
+    document.getElementById ("sorted_stats_cov_p2").innerText = "11.11";
+    document.getElementById ("sorted_stats_cov_p3").innerText = "11.11";
+    document.getElementById ("sorted_stats_cov_p4").innerText = "11.11";
+    document.getElementById ("sorted_stats_cov_p5").innerText = "11.11";
+    document.getElementById ("sorted_stats_cov_p6").innerText = "11.11";
+    document.getElementById ("sorted_stats_cov_p7").innerText = "16.67";
+    document.getElementById ("sorted_stats_cov_p8").innerText = "16.67";
+    document.getElementById ("sorted_stats_cov_p9").innerText = "16.67";
+    document.getElementById ("sorted_stats_cov_p10").innerText = "50.00";
+  }
+  if (selector_run.value  == "1") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_329").innerHTML = "";
+  let ordinals = ['miriel006.formation.cluster_75662_75698','miriel006.formation.cluster_75662_75691','miriel006.formation.cluster_75662_75689'];
+  let data = [{value:0.0099999997764826,offset:0, i:0,color:"#333399"},{value:0.0050000003539026,offset:0, i:1,color:"#333399"},{value:0.0049999998882413,offset:0, i:2,color:"#333399"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_329')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Time (s)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_329')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_329_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+$("#zoom_chart_329_0").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75698");});
+$("#zoom_chart_329_1").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75691");});
+$("#zoom_chart_329_2").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75689");});
+    document.getElementById ("sorted_stats_tps_min").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_med").innerText = "0.01";
+    document.getElementById ("sorted_stats_tps_avg").innerText = "0.01";
+    document.getElementById ("sorted_stats_tps_max").innerText = "0.01";
+    document.getElementById ("sorted_stats_tps_p1").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p2").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p3").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p4").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p5").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p6").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p7").innerText = "0.01";
+    document.getElementById ("sorted_stats_tps_p8").innerText = "0.01";
+    document.getElementById ("sorted_stats_tps_p9").innerText = "0.01";
+    document.getElementById ("sorted_stats_tps_p10").innerText = "0.01";
+  }
+}
+function set_previous_ldbal_input_sorted () {
+  var selector_run  = document.getElementById ("ldbal_select_run_sorted");
+  if (parseInt (selector_run.value) > 1) {
+     selector_run.value = parseInt (selector_run.value) - 1;
+     set_ldbal_input_sorted ();
+  }
+}
+function set_next_ldbal_input_sorted () {
+  var selector_run  = document.getElementById ("ldbal_select_run_sorted");
+  if (parseInt (selector_run.value) < 1) {
+     selector_run.value = parseInt (selector_run.value) + 1;
+     set_ldbal_input_sorted ();
+  }
+}
+addLoadEvent(function(){
+    document.getElementById("div_sorted").style.display = "none";
+});
+</script>
+</div></div></div>
+<div id="div_all">
+<div class="_fixed_box" ><h3 class="_header">stencil_cpu - Load Distribution All Threads</h3>
+<div class="_content">  <table style="width:100%;text-align:center;">
+    <tr style="height:30px;">
+      <td><button type="button" style="cursor:pointer;" onclick="set_previous_ldbal_input_all ();">&larr;</button></td>
+      <td style="border-bottom: 1px solid var(--fixed_box_borders); width: 70%;"> 
+        <select id="ldbal_select_run_all" size="1" onchange="set_ldbal_input_all ();" autocomplete="off" style="cursor:pointer;">
+           <option value="1">Run 1
+        </select>
+      </td>
+      <td><button type="button" style="cursor:pointer;" onclick="set_next_ldbal_input_all ();">&rarr;</button></td>
+    </tr>
+  </table>
+<div style="margin: 10px; overflow-x:auto; overflow-y:hidden;"><div id="MAQAO_chart_332" style="height:500px" ></div><div style="text-align:center;"></div></div>
+<script class="code">
+</script>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;"><tr><th>min</th><th>med</th><th>avg</th><th>max</th>
+<tr><td id="all_stats_cov_min"></td><td id="all_stats_cov_med"></td><td id="all_stats_cov_avg"></td><td id="all_stats_cov_max"></td></table>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;margin-top: 5px;">
+<tr><th>Percentile Index</th><th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>70</th>
+<th>80</th>
+<th>90</th>
+<th>100</th>
+</tr><tr><th>Value</th><td id="all_stats_cov_p1"></td>
+<td id="all_stats_cov_p2"></td>
+<td id="all_stats_cov_p3"></td>
+<td id="all_stats_cov_p4"></td>
+<td id="all_stats_cov_p5"></td>
+<td id="all_stats_cov_p6"></td>
+<td id="all_stats_cov_p7"></td>
+<td id="all_stats_cov_p8"></td>
+<td id="all_stats_cov_p9"></td>
+<td id="all_stats_cov_p10"></td>
+</tr></table><hr><hr>
+<div style="margin: 10px; overflow-x:auto; overflow-y:hidden;"><div id="MAQAO_chart_333" style="height:500px" ></div><div style="text-align:center;"></div></div>
+<script class="code">
+</script>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;"><tr><th>min</th><th>med</th><th>avg</th><th>max</th>
+<tr><td id="all_stats_tps_min"></td><td id="all_stats_tps_med"></td><td id="all_stats_tps_avg"></td><td id="all_stats_tps_max"></td></table>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;margin-top: 5px;">
+<tr><th>Percentile Index</th><th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>70</th>
+<th>80</th>
+<th>90</th>
+<th>100</th>
+</tr><tr><th>Value</th><td id="all_stats_tps_p1"></td>
+<td id="all_stats_tps_p2"></td>
+<td id="all_stats_tps_p3"></td>
+<td id="all_stats_tps_p4"></td>
+<td id="all_stats_tps_p5"></td>
+<td id="all_stats_tps_p6"></td>
+<td id="all_stats_tps_p7"></td>
+<td id="all_stats_tps_p8"></td>
+<td id="all_stats_tps_p9"></td>
+<td id="all_stats_tps_p10"></td>
+</tr></table>
+  <script>
+function set_ldbal_input_all () {
+  var selector_run  = document.getElementById ("ldbal_select_run_all");
+  var _width = Math.floor(document.getElementById("MAQAO_chart_332").getBoundingClientRect().width);
+  if (selector_run.value  == "1") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_332").innerHTML = "";
+  let ordinals = ['miriel006.formation.cluster_75662_75662','miriel006.formation.cluster_75662_75687','miriel006.formation.cluster_75662_75688','miriel006.formation.cluster_75662_75689','miriel006.formation.cluster_75662_75690','miriel006.formation.cluster_75662_75691','miriel006.formation.cluster_75662_75692','miriel006.formation.cluster_75662_75693','miriel006.formation.cluster_75662_75694','miriel006.formation.cluster_75662_75695','miriel006.formation.cluster_75662_75696','miriel006.formation.cluster_75662_75697','miriel006.formation.cluster_75662_75698'];
+  let data = [{value:0,offset:0, i:0,color:"#333399"},{value:0,offset:0, i:1,color:"#333399"},{value:0,offset:0, i:2,color:"#333399"},{value:16.666666030884,offset:0, i:3,color:"#333399"},{value:0,offset:0, i:4,color:"#333399"},{value:11.111110687256,offset:0, i:5,color:"#333399"},{value:0,offset:0, i:6,color:"#333399"},{value:0,offset:0, i:7,color:"#333399"},{value:0,offset:0, i:8,color:"#333399"},{value:0,offset:0, i:9,color:"#333399"},{value:0,offset:0, i:10,color:"#333399"},{value:0,offset:0, i:11,color:"#333399"},{value:50,offset:0, i:12,color:"#333399"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_332')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Coverage (%)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_332')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_332_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+$("#zoom_chart_332_3").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75689");});
+$("#zoom_chart_332_5").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75691");});
+$("#zoom_chart_332_12").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75698");});
+    document.getElementById ("all_stats_cov_min").innerText = "0.00";
+    document.getElementById ("all_stats_cov_med").innerText = "0.00";
+    document.getElementById ("all_stats_cov_avg").innerText = "5.98";
+    document.getElementById ("all_stats_cov_max").innerText = "50.00";
+    document.getElementById ("all_stats_cov_p1").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p2").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p3").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p4").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p5").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p6").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p7").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p8").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p9").innerText = "11.11";
+    document.getElementById ("all_stats_cov_p10").innerText = "50.00";
+  }
+  if (selector_run.value  == "1") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_333").innerHTML = "";
+  let ordinals = ['miriel006.formation.cluster_75662_75662','miriel006.formation.cluster_75662_75687','miriel006.formation.cluster_75662_75688','miriel006.formation.cluster_75662_75689','miriel006.formation.cluster_75662_75690','miriel006.formation.cluster_75662_75691','miriel006.formation.cluster_75662_75692','miriel006.formation.cluster_75662_75693','miriel006.formation.cluster_75662_75694','miriel006.formation.cluster_75662_75695','miriel006.formation.cluster_75662_75696','miriel006.formation.cluster_75662_75697','miriel006.formation.cluster_75662_75698'];
+  let data = [{value:0,offset:0, i:0,color:"#333399"},{value:0,offset:0, i:1,color:"#333399"},{value:0,offset:0, i:2,color:"#333399"},{value:0.0049999998882413,offset:0, i:3,color:"#333399"},{value:0,offset:0, i:4,color:"#333399"},{value:0.0050000003539026,offset:0, i:5,color:"#333399"},{value:0,offset:0, i:6,color:"#333399"},{value:0,offset:0, i:7,color:"#333399"},{value:0,offset:0, i:8,color:"#333399"},{value:0,offset:0, i:9,color:"#333399"},{value:0,offset:0, i:10,color:"#333399"},{value:0,offset:0, i:11,color:"#333399"},{value:0.0099999997764826,offset:0, i:12,color:"#333399"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_333')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Time (s)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_333')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_333_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+$("#zoom_chart_333_3").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75689");});
+$("#zoom_chart_333_5").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75691");});
+$("#zoom_chart_333_12").click( function () {window.open("../topo/redirect.html?thread=0_miriel006.formation.cluster_75662_75698");});
+    document.getElementById ("all_stats_tps_min").innerText = "0.00";
+    document.getElementById ("all_stats_tps_med").innerText = "0.00";
+    document.getElementById ("all_stats_tps_avg").innerText = "0.00";
+    document.getElementById ("all_stats_tps_max").innerText = "0.01";
+    document.getElementById ("all_stats_tps_p1").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p2").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p3").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p4").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p5").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p6").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p7").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p8").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p9").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p10").innerText = "0.01";
+  }
+}
+function set_previous_ldbal_input_all () {
+  var selector_run  = document.getElementById ("ldbal_select_run_all");
+  if (parseInt (selector_run.value) > 1) {
+     selector_run.value = parseInt (selector_run.value) - 1;
+     set_ldbal_input_all ();
+  }
+}
+function set_next_ldbal_input_all () {
+  var selector_run  = document.getElementById ("ldbal_select_run_all");
+  if (parseInt (selector_run.value) < 1) {
+     selector_run.value = parseInt (selector_run.value) + 1;
+     set_ldbal_input_all ();
+  }
+}
+addLoadEvent(function(){
+    document.getElementById("div_all").style.display = "none";
+});
+</script>
+</div></div></div>
+<div id="div_callchains">
+<script>
+let flameGraph_module = new FlameGraph_M;
+let flamegraphs = {};
+</script>
+<table style="width:100%;"><tr><td style="text-align:center;"><select id="callchains_select_run" size="1" onchange="set_callchains_input ();" autocomplete="off" style="cursor:pointer;">
+           <option value="1">Run 1
+</select></td></tr></table>
+<div id="div_callchains_1"><div id="div-flamegraph-1"></div>
+<script>
+const data_fg_1 = [
+{label: "stencil_maqao#stencil_cpu", value: 75.0000, children: [
+{label: "libstarpu-1.4.so.10.0.0#starpu_sched_component_initialize_simple_scheduler", value: 75.0000, children: [
+{label: "libstarpu-1.4.so.10.0.0#starpu_sched_component_initialize_simple_scheduler", value: 75.0000, children: [
+{label: "libstarpu-1.4.so.10.0.0#starpu_sched_component_initialize_simple_scheduler", value: 75.0000, children: [
+{label: "libc.so.6#start_thread", value: 75.0000, children: [
+{label: "libc.so.6#__GI___clone3", value: 75.0000, },
+]},]},]},]},]},];
+flamegraphs [1] = flameGraph_module.create ("div-flamegraph-1", data_fg_1, {
+  title : "MAQAO FlameGraph Prototype 0.1",
+  view  : "top-down",
+  color : "red",
+});
+</script>
+<div class="_div_table" ><table id="_tree_table_55" class="_tree_table _no_auto_sorting"><tr><th class="_freezed_row  _left  tooltip-maqao" title="" tooltip_id="0" style="width:20%;"><span></span>Coverage (%)</th><th class="_freezed_row  tooltip-maqao" title="" tooltip_id="1" style="width:30%;"><span></span>Name</th><th class="_freezed_row  tooltip-maqao" title="" tooltip_id="2" style="width:30%;"><span></span>Source Location</th><th class="_freezed_row  tooltip-maqao" title="" tooltip_id="3" style="width:20%;"><span></span>Module</th></tr>
+<tr class="_outer_row"  id="_tr_55_1" ><td id="_tr_55_1-1"  data-_i="1" data-_j="1"  class=" _left" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BA;</span>75.00<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_55_1-2"  data-_i="1" data-_j="2"  title="" tooltip_id="4" class=" tooltip-maqao" >starpu_sched_component_initial[...]</td><td id="_tr_55_1-3"  data-_i="1" data-_j="3"  title="" tooltip_id="5" class=" tooltip-maqao" ></td><td id="_tr_55_1-4"  data-_i="1" data-_j="4"  class=" _centered" >libstarpu-1.4.so.10.0.0</td></tr>
+<tr class="_tr_55_1 _tree_hidden"  id="_tr_55_1_1" ><td id="_tr_55_1_1-1"  data-_i="2" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_55_1_1-2"  data-_i="2" data-_j="2"  title="" tooltip_id="6" class=" tooltip-maqao" >starpu_sched_component_initial[...]</td><td id="_tr_55_1_1-3"  data-_i="2" data-_j="3"  title="" tooltip_id="7" class=" tooltip-maqao" ></td><td id="_tr_55_1_1-4"  data-_i="2" data-_j="4"  class=" _centered" >libstarpu-1.4.so.10.0.0</td></tr>
+<tr class="_tr_55_1 _tree_hidden"  id="_tr_55_1_2" ><td id="_tr_55_1_2-1"  data-_i="3" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_55_1_2-2"  data-_i="3" data-_j="2"  title="" tooltip_id="8" class=" tooltip-maqao" >starpu_sched_component_initial[...]</td><td id="_tr_55_1_2-3"  data-_i="3" data-_j="3"  title="" tooltip_id="9" class=" tooltip-maqao" ></td><td id="_tr_55_1_2-4"  data-_i="3" data-_j="4"  class=" _centered" >libstarpu-1.4.so.10.0.0</td></tr>
+<tr class="_tr_55_1 _tree_hidden"  id="_tr_55_1_3" ><td id="_tr_55_1_3-1"  data-_i="4" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_55_1_3-2"  data-_i="4" data-_j="2" >start_thread</td><td id="_tr_55_1_3-3"  data-_i="4" data-_j="3"  title="" tooltip_id="10" class=" tooltip-maqao" ></td><td id="_tr_55_1_3-4"  data-_i="4" data-_j="4"  class=" _centered" >libc.so.6</td></tr>
+<tr class="_tr_55_1 _tree_hidden"  id="_tr_55_1_4" ><td id="_tr_55_1_4-1"  data-_i="5" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_55_1_4-2"  data-_i="5" data-_j="2" >__GI___clone3</td><td id="_tr_55_1_4-3"  data-_i="5" data-_j="3"  title="" tooltip_id="11" class=" tooltip-maqao" ></td><td id="_tr_55_1_4-4"  data-_i="5" data-_j="4"  class=" _centered" >libc.so.6</td></tr>
+</table></div>
+</div>
+<script>
+function set_callchains_input () {
+  var selector = document.getElementById ("callchains_select_run");
+  var selected_run = selector.value;
+  for (let i = 1; i <= 1; i++) {
+    var e = document.getElementById ("div_callchains_"+i);
+    if (i == selected_run) {
+      e.style.display = "";
+      flameGraph_module.draw (flamegraphs [i]);
+    }
+    else {
+      e.style.display = "none";
+    }
+  }
+}
+addLoadEvent(function() {
+  document.getElementById("div_callchains").style.display = "none";
+});
+</script>
+</div>
+<div id="div_static">
+<table style="width: 100%;" id="main_section_div" data-path="0" data-maxpath="1">
+<tr><th>Source Code</th><th>CQA Report</th></tr>
+<tr><td id="td_src" style="vertical-align: top;"><table id="table_src" style="width:100%; overflow: auto; display: block;"<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_nil" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_nil"><td><pre><code class="language-c" >/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c: 79 - 134</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_nil" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_nil"><td><pre><code class="language-c" >--------------------------------------------------------------------------------</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_nil" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_nil"><td><pre><code class="language-c" ></code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_79" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_79" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_79"><td><pre><code class="language-c" >79: {</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_80" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_80" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_80"><td><pre><code class="language-c" >80:     int width;</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_81" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_81" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_81"><td><pre><code class="language-c" >81: </code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_82" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_82" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_82"><td><pre><code class="language-c" >82:     starpu_codelet_unpack_args(cl_arg, &amp;width);</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_83" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_83" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_83"><td><pre><code class="language-c" >83: </code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_84" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_84" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_84"><td><pre><code class="language-c" >84:     const ELEMENT_TYPE *top =</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_85" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_85" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_85"><td><pre><code class="language-c" >85:         (const ELEMENT_TYPE *)STARPU_VECTOR_GET_PTR(buffers[0]);</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_86" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_86" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_86"><td><pre><code class="language-c" >86: </code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_87" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_87" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_87"><td><pre><code class="language-c" >87:     const ELEMENT_TYPE *center =</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_88" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_88" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_88"><td><pre><code class="language-c" >88:         (const ELEMENT_TYPE *)STARPU_VECTOR_GET_PTR(buffers[1]);</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_89" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_89" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_89"><td><pre><code class="language-c" >89: </code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_90" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_90" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_90"><td><pre><code class="language-c" >90:     const ELEMENT_TYPE *bottom =</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_91" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_91" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_91"><td><pre><code class="language-c" >91:         (const ELEMENT_TYPE *)STARPU_VECTOR_GET_PTR(buffers[2]);</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_92" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_92" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_92"><td><pre><code class="language-c" >92: </code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_93" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_93" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_93"><td><pre><code class="language-c" >93:     ELEMENT_TYPE *dst =</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_94" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_94" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_94"><td><pre><code class="language-c" >94:         (ELEMENT_TYPE *)STARPU_VECTOR_GET_PTR(buffers[3]);</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_95" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_95" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_95"><td><pre><code class="language-c" >95: </code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_96" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_96" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_96"><td><pre><code class="language-c" >96:     int rows = STARPU_VECTOR_GET_NX(buffers[1]) / width;</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_97" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_97" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_97"><td><pre><code class="language-c" >97:     int top_rows = STARPU_VECTOR_GET_NX(buffers[0]) / width;</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_98" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_98" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_98"><td><pre><code class="language-c" >98: </code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_99" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_99" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_99"><td><pre><code class="language-c" >99:     for (int y = 0; y &lt; rows; y++)</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_100" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_100" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_100"><td><pre><code class="language-c" >100:     {</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_101" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_101" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_101"><td><pre><code class="language-c" >101:         const ELEMENT_TYPE *lines[3];</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_102" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_102" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_102"><td><pre><code class="language-c" >102: </code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_103" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_103" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_103"><td><pre><code class="language-c" >103:         lines[0] = y == 0</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_104" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_104" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_104"><td><pre><code class="language-c" >104:             ? top + (top_rows - 1) * width</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_105" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_105" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_105"><td><pre><code class="language-c" >105:             : center + (y - 1) * width;</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_106" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_106" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_106"><td><pre><code class="language-c" >106: </code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_107" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_107" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_107"><td><pre><code class="language-c" >107:         lines[1] = center + y * width;</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_108" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_108" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_108"><td><pre><code class="language-c" >108: </code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_109" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_109" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_109"><td><pre><code class="language-c" >109:         lines[2] = y == rows - 1</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_110" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_110" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_110"><td><pre><code class="language-c" >110:             ? bottom</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_111" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_111" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_111"><td><pre><code class="language-c" >111:             : center + (y + 1) * width;</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_112" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_112" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_112"><td><pre><code class="language-c" >112: </code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_113" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_113" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_113"><td><pre><code class="language-c" >113:         dst[y * width] = center[y * width];</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_114" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_114" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_114"><td><pre><code class="language-c" >114: </code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_115" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_115" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_115"><td><pre><code class="language-c" >115:         for (int x = 1; x &lt; width - 1; x++)</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_116" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_116" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_116"><td><pre><code class="language-c" >116:         {</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_117" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_117" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_117"><td><pre><code class="language-c" >117:             ELEMENT_TYPE value = center[y * width + x];</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_nil" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_nil"><td><pre><code class="language-c" >[...]</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_123" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_123" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_123"><td><pre><code class="language-c" >123:                     value += lines[sy][x + sx - 1]</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_124" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_124" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_124"><td><pre><code class="language-c" >124:                         * stencil_coefs[sy * STENCIL_WIDTH + sx];</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_125" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_125" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_125"><td><pre><code class="language-c" >125:                 }</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_126" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_126" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_126"><td><pre><code class="language-c" >126:             }</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_127" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_127" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_127"><td><pre><code class="language-c" >127: </code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_128" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_128" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_128"><td><pre><code class="language-c" >128:             dst[y * width + x] = value;</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_129" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_129" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_129"><td><pre><code class="language-c" >129:         }</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_130" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_130" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_130"><td><pre><code class="language-c" >130: </code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_131" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_131" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_131"><td><pre><code class="language-c" >131:         dst[y * width + width - 1] =</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_132" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_132" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_132"><td><pre><code class="language-c" >132:             center[y * width + width - 1];</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_133" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_133" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_133"><td><pre><code class="language-c" >133:     }</code></pre></td></tr>
+<tr class="panel_src__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_134" data-src="_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_134" id="panel_src_line__home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_134"><td><pre><code class="language-c" >134: }</code></pre></td></tr>
+  </table></td>
+<td id="td_cqa" style="overflow: auto; display: block">
+<div class="panelcontent" id="OV_panel_cqa">
+  <div id="path_selection" style="padding-bottom:15px;" >
+    <table style="width:100%;text-align:center;">
+      <tr>
+        <td>
+          <button type="button" class="tooltip-maqao-button" title="" tooltip_id="12" onclick="set_previous_path ();">&#8592;</button>
+        </td>
+        <td style="border-bottom: 1px solid var(--fixed_box_borders);">Path <input id="path_selection_input" type="number" min="0" max="1" value="0" style="width:35px;"> / <span id="path_selection_input_max"></span><button type="button" class="tooltip-maqao-button" title="" tooltip_id="13" style="margin-left: 10px;" onclick="set_path_input ('path_selection_input')" >OK</button></td>
+        <td><button type="button" class="tooltip-maqao-button" title="" tooltip_id="14" onclick="set_next_path ();">&#8594;</button></td>
+      </tr>
+    </table>
+  </div>
+  <div id="loop_cqa">
+    <div id="loop_cqa_path_0">
+      <div style="padding-left:10px;margin-bottom: 10px;">
+<strong>Average path</strong>: Display a virtual path defined by average values of all real paths
+      </div>
+      <div style="padding-left:10px;margin-bottom: 10px;">
+<p><strong>The code analyzed by CQA in that panel excludes loops and represents 0.00% of application time for run run_0</strong></p>        <table>
+          <tr><td class="_td_shift_20">Source file and lines</td><td>stencil_maqao.c:79-134</td></tr>
+          <tr><td class="_td_shift_20">Module</td><td>stencil_maqao</td></tr>
+        </table>
+        <br />The function is defined in /home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:79-117,123-134.<br /><br />Warnings:<br />Ignoring paths for analysis<br />      </div><div class="_tab_box">
+  <div class="_tab_header">
+    <ul>
+      <li class="_tab_header_li selected_tab" data-tab="tab7-1" onclick="change_tab (this, 'tab7-')">gain</li>
+      <li class="_tab_header_li " data-tab="tab7-2" onclick="change_tab (this, 'tab7-')">potential</li>
+      <li class="_tab_header_li " data-tab="tab7-3" onclick="change_tab (this, 'tab7-')">hint</li>
+      <li class="_tab_header_li " data-tab="tab7-4" onclick="change_tab (this, 'tab7-')">expert</li>
+    </ul>
+  </div>
+  <div class="_tab_content">
+  <div id="tab7-1">
+<div class="_fixed_box" ><h3 class="_header">Code clean check</h3>
+<div class="_content">Detected a slowdown caused by scalar integer instructions (typically used for address computation).
+By removing them, you can lower the cost of an iteration from 25.00 to 3.75 cycles (6.67x speedup).
+<div class="_fixed_box" style="overflow-x: auto;" ><h3 class="_header">Workaround</h3>
+<div class="_content"><ul><li>Try to reorganize arrays of structures to structures of arrays</li><li>Consider to permute loops (see vectorization gain report)</li></ul>
+</div></div></div></div><div class="_fixed_box" ><h3 class="_header">Vectorization</h3>
+<div class="_content">Your function is not vectorized.
+Only 19% of vector register length is used (average across all SSE/AVX instructions).
+By vectorizing your function, you can lower the cost of an iteration from 25.00 to 3.71 cycles (6.73x speedup).
+<div class="_fixed_box" style="overflow-x: auto;" ><h3 class="_header">Details</h3>
+<div class="_content">All SSE/AVX instructions are used in scalar version (process only one data element in vector registers).
+Since your execution units are vector units, only a vectorized function can use their full power.
+
+</div></div><div class="_fixed_box" style="overflow-x: auto;" ><h3 class="_header">Workaround</h3>
+<div class="_content"><ul><li>Try another compiler or update/tune your current one</li><li>Make array accesses unit-stride:
+<ul><li>If your function streams arrays of structures (AoS), try to use structures of arrays instead (SoA):
+for(i) a[i].x = b[i].x; (slow, non stride 1) =&gt; for(i) a.x[i] = b.x[i]; (fast, stride 1)</li></ul></li></ul>
+</div></div></div></div><div class="_fixed_box" ><h3 class="_header">Execution units bottlenecks</h3>
+<div class="_content">Found no such bottlenecks but see expert reports for more complex bottlenecks.
+</div></div></div>
+  <div id="tab7-2">
+No data for this section</div>
+  <div id="tab7-3">
+<div class="_fixed_box" ><h3 class="_header">CALL instructions</h3>
+<div class="_content">Detected function call instructions.
+
+<div class="_fixed_box" style="overflow-x: auto;" ><h3 class="_header">Details</h3>
+<div class="_content">Calling (and then returning from) a function prevents many compiler optimizations (like vectorization), breaks control flow (which reduces pipeline performance) and executes extra instructions to save/restore the registers used inside it, which is very expensive (dozens of cycles). Consider to inline small functions.
+<ul><li>starpu_codelet_unpack_args@plt: 1 occurrences<span><span onclick="_click_list_header (this)" style="margin-right: 10px;cursor: pointer;">&#x25BA;</span></span>
+<ul><li class="_list_hidden">/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:82</li></ul></li></ul>
+</div></div></div></div><div class="_fixed_box" ><h3 class="_header">Conversion instructions</h3>
+<div class="_content">Detected expensive conversion instructions.
+<div class="_fixed_box" style="overflow-x: auto;" ><h3 class="_header">Details</h3>
+<div class="_content"><ul><li>CLTQ: 1 occurrences<span><span onclick="_click_list_header (this)" style="margin-right: 10px;cursor: pointer;">&#x25BA;</span></span>
+<ul><li class="_list_hidden">/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:104</li></ul></li></ul>
+</div></div><div class="_fixed_box" style="overflow-x: auto;" ><h3 class="_header">Workaround</h3>
+<div class="_content">Avoid mixing data with different types. In particular, check if the type of constants is the same as array elements.
+</div></div></div></div><div class="_fixed_box" ><h3 class="_header">Type of elements and instruction set</h3>
+<div class="_content">No instructions are processing arithmetic or math operations on FP elements. This function is probably writing/copying data or processing integer elements.
+</div></div><div class="_fixed_box" ><h3 class="_header">Matching between your function (in the source code) and the binary function</h3>
+<div class="_content">The binary function does not contain any FP arithmetical operations.
+The binary function is loading 168 bytes.
+The binary function is storing 112 bytes.
+</div></div></div>
+  <div id="tab7-4">
+<div class="_fixed_box" ><h3 class="_header">General properties</h3>
+<div class="_content"><table><tr><td>nb instructions</td><td>101</td></tr><tr><td>nb uops</td><td>100</td></tr><tr><td>loop length</td><td>436</td></tr><tr><td>used x86 registers</td><td>16</td></tr><tr><td>used mmx registers</td><td>0</td></tr><tr><td>used xmm registers</td><td>3</td></tr><tr><td>used ymm registers</td><td>0</td></tr><tr><td>used zmm registers</td><td>0</td></tr><tr><td>nb stack references</td><td>16</td></tr></table>
+</div></div><div class="_fixed_box" ><h3 class="_header">Front-end<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="15" ></span></h3>
+<div class="_content">MACRO FUSION NOT POSSIBLE
+FIT IN UOP CACHE
+<table><tr><td>micro-operation queue</td><td>25.00 cycles</td></tr><tr><td>front end</td><td>25.00 cycles</td></tr></table>
+</div></div><div class="_fixed_box" ><h3 class="_header">Back-end<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="16" ></span></h3>
+<div class="_content"><table><tr><th>      </th><th>P0</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th><th>P7</th></tr><tr><td>uops</td><td>10.75</td><td>10.75</td><td>14.67</td><td>14.67</td><td>17.00</td><td>10.75</td><td>10.75</td><td>14.67</td></tr><tr><td>cycles</td><td>10.75</td><td>10.75</td><td>14.67</td><td>14.67</td><td>17.00</td><td>10.75</td><td>10.75</td><td>14.67</td></tr></table>
+Execution ports to units layout:
+<ul><li>P0 (256 bits): VPU, DIV/SQRT, ALU, BRU</li><li>P1 (256 bits): ALU, VPU</li><li>P2 (256 bits): store address, load</li><li>P3 (256 bits): store address, load</li><li>P4 (256 bits): store data</li><li>P5 (256 bits): ALU</li><li>P6: ALU, BRU</li><li>P7: store address</li></ul>
+<table><tr><td>Cycles executing div or sqrt instructions</td><td>NA</td></tr></table>
+</div></div><div class="_fixed_box" ><h3 class="_header">Cycles summary</h3>
+<div class="_content"><table><tr><td>Front-end</td><td>25.00</td></tr><tr><td>Dispatch</td><td>17.00</td></tr><tr><td>Overall L1</td><td>25.00</td></tr></table>
+</div></div><div class="_fixed_box" ><h3 class="_header">Vectorization ratios<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="17" ></span></h3>
+<div class="_content">INT
+<table><tr><td>all</td><td>0%</td></tr><tr><td>load</td><td>0%</td></tr><tr><td>store</td><td>0%</td></tr><tr><td>mul</td><td>NA (no mul vectorizable/vectorized instructions)</td></tr><tr><td>add-sub</td><td>0%</td></tr><tr><td>fma</td><td>NA (no fma vectorizable/vectorized instructions)</td></tr><tr><td>other</td><td>0%</td></tr></table>FP
+<table><tr><td>all</td><td>0%</td></tr><tr><td>load</td><td>0%</td></tr><tr><td>store</td><td>0%</td></tr><tr><td>mul</td><td>NA (no mul vectorizable/vectorized instructions)</td></tr><tr><td>add-sub</td><td>NA (no add-sub vectorizable/vectorized instructions)</td></tr><tr><td>fma</td><td>NA (no fma vectorizable/vectorized instructions)</td></tr><tr><td>div/sqrt</td><td>NA (no div/sqrt vectorizable/vectorized instructions)</td></tr><tr><td>other</td><td>NA (no other vectorizable/vectorized instructions)</td></tr></table>INT+FP
+<table><tr><td>all</td><td>0%</td></tr><tr><td>load</td><td>0%</td></tr><tr><td>store</td><td>0%</td></tr><tr><td>mul</td><td>NA (no mul vectorizable/vectorized instructions)</td></tr><tr><td>add-sub</td><td>0%</td></tr><tr><td>fma</td><td>NA (no fma vectorizable/vectorized instructions)</td></tr><tr><td>div/sqrt</td><td>0%</td></tr><tr><td>other</td><td>0%</td></tr></table>
+</div></div><div class="_fixed_box" ><h3 class="_header">Vector efficiency ratios<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="18" ></span></h3>
+<div class="_content">INT
+<table><tr><td>all</td><td>21%</td></tr><tr><td>load</td><td>20%</td></tr><tr><td>store</td><td>23%</td></tr><tr><td>mul</td><td>NA (no mul vectorizable/vectorized instructions)</td></tr><tr><td>add-sub</td><td>25%</td></tr><tr><td>fma</td><td>NA (no fma vectorizable/vectorized instructions)</td></tr><tr><td>other</td><td>17%</td></tr></table>FP
+<table><tr><td>all</td><td>12%</td></tr><tr><td>load</td><td>12%</td></tr><tr><td>store</td><td>12%</td></tr><tr><td>mul</td><td>NA (no mul vectorizable/vectorized instructions)</td></tr><tr><td>add-sub</td><td>NA (no add-sub vectorizable/vectorized instructions)</td></tr><tr><td>fma</td><td>NA (no fma vectorizable/vectorized instructions)</td></tr><tr><td>div/sqrt</td><td>NA (no div/sqrt vectorizable/vectorized instructions)</td></tr><tr><td>other</td><td>NA (no other vectorizable/vectorized instructions)</td></tr></table>INT+FP
+<table><tr><td>all</td><td>19%</td></tr><tr><td>load</td><td>15%</td></tr><tr><td>store</td><td>21%</td></tr><tr><td>mul</td><td>NA (no mul vectorizable/vectorized instructions)</td></tr><tr><td>add-sub</td><td>25%</td></tr><tr><td>fma</td><td>NA (no fma vectorizable/vectorized instructions)</td></tr><tr><td>div/sqrt</td><td>12%</td></tr><tr><td>other</td><td>18%</td></tr></table>
+</div></div><div class="_fixed_box" ><h3 class="_header">Cycles and memory resources usage<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="19" ></span></h3>
+<div class="_content">Assuming all data fit into the L1 cache, each call to the function takes 25.00 cycles. At this rate:
+<ul><li>10% of peak load performance is reached (6.72 out of 64.00 bytes loaded per cycle (GB/s @ 1GHz))</li><li>14% of peak store performance is reached (4.48 out of 32.00 bytes stored per cycle (GB/s @ 1GHz))</li></ul>
+</div></div><div class="_fixed_box" ><h3 class="_header">Front-end bottlenecks</h3>
+<div class="_content">Performance is limited by instruction throughput (loading/decoding program instructions to execution core) (front-end is a bottleneck).
+
+By removing all these bottlenecks, you can lower the cost of an iteration from 25.00 to 17.00 cycles (1.47x speedup).
+
+</div></div><div class="_fixed_box" ><h3 class="_header">ASM code</h3>
+<div class="_content">In the binary file, the address of the function is: 402ce0
+
+<table><tr><th>Instruction</th><th><span class="tooltip-maqao" title="" tooltip_id="20">Nb FU</span></th><th>P0</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th><th>P7</th><th>Latency</th><th><span class="tooltip-maqao" title="" tooltip_id="21">Recip. throughput</span></th><th><span class="tooltip-maqao" title="" tooltip_id="22">Vectorization</span></th></tr><tr><td style='word-break:break-all;'>SUB $0x88,%RSP</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>XOR %EAX,%EAX</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %RBX,0x58(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV %RDI,%RBX</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %RSI,%RDI</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>LEA 0x4c(%RSP),%RSI</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %RBP,0x60(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>CALL 401170 &lt;starpu_codelet_unpack_args@plt&gt;</td><td>2</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>1</td><td>0.33</td><td>0</td><td>2</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x8(%RBX),%RCX</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x4c(%RSP),%EBP</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>XOR %EDX,%EDX</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x20(%RCX),%EAX</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>DIV %EBP</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>MOV %EAX,0x8(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>TEST %EAX,%EAX</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>JLE 402fbd &lt;stencil_cpu+0x2dd&gt;</td><td>1</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0.50-1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x10(%RBX),%RDX</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %EAX,%EDI</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x8(%RCX),%R10</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %R12,0x68(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV (%RBX),%RAX</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>SUB $0x1,%EDI</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %R15,0x80(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV 0x8(%RDX),%RCX</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x18(%RBX),%RDX</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %EDI,0xc(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>MOVSXD %EBP,%RDI</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x8(%RAX),%RSI</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x20(%RAX),%EAX</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %RCX,0x38(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV 0x8(%RDX),%R15</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>JE 402d60 &lt;stencil_cpu+0x80&gt;</td><td>1</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0.50-1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>LEA (%R10,%RDI,4),%RCX</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>VMOVSS (%R10),%XMM0</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>VMOVSS %XMM0,(%R15)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>CMP $0x2,%EBP</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>JLE 402e2b &lt;stencil_cpu+0x14b&gt;</td><td>1</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0.50-1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>XOR %EDX,%EDX</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV $-0x4,%R8</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>MOV %R15,%R11</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>VMOVSS 0x1619(%RIP),%XMM2</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>DIV %EBP</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>VMOVSS 0x162f(%RIP),%XMM1</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>LEA -0x3(%RBP),%EDX</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>SUB %R10,%R8</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>SUB %R10,%R11</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>LEA 0x8(%R10,%RDX,4),%R12</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %RCX,%RDX</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>SUB %R10,%RDX</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>SUB $0x1,%EAX</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>IMUL %EBP,%EAX</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>CLTQ</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.50</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>LEA (%RSI,%RAX,4),%R9</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV $0x4,%ESI</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>LEA 0x4(%R10),%RAX</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %R9,%RBX</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>SUB %R10,%RSI</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>SUB %R10,%RBX</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>LEA -0x1(%RDI),%RAX</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>VMOVSS (%R10,%RAX,4),%XMM0</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>VMOVSS %XMM0,(%R15,%RAX,4)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>CMPL $0x1,0x8(%RSP)</td><td>1</td><td>0.25</td><td>0.25</td><td>0.50</td><td>0.50</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.50</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>JE 402fdc &lt;stencil_cpu+0x2fc&gt;</td><td>1</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0.50-1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %RDI,%RAX</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %R15,0x28(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV %R15,%R9</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV %EBP,%R11D</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>NEG %RAX</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %R14,0x78(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV $0x1,%EBX</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>SUB %R10,%R9</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>LEA (,%RAX,4),%R8</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>LEA -0x3(%RBP),%EAX</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>VMOVSS 0x1529(%RIP),%XMM2</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>VMOVSS 0x1541(%RIP),%XMM1</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>LEA (,%RDI,4),%R12</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>ADD %RDI,%RAX</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %R8,0x10(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV %R8,%R14</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>LEA 0x8(%R10,%RAX,4),%RDI</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>LEA -0x4(%R10,%R12,1),%RAX</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %R13,0x70(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>NEG %R14</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV %RAX,0x18(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>LEA -0x4(%R15,%R12,1),%RAX</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>XOR %R13D,%R13D</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>MOV %RAX,0x20(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>LEA 0x4(%R10),%RAX</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %RAX,0x30(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV 0x68(%RSP),%R12</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x70(%RSP),%R13</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV 0x78(%RSP),%R14</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV 0x80(%RSP),%R15</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x58(%RSP),%RBX</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x60(%RSP),%RBP</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>ADD $0x88,%RSP</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>RET</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>0</td><td>0</td><td>1</td><td>0.33</td><td>0</td><td>1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x68(%RSP),%R12</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x80(%RSP),%R15</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>JMP 402fbd &lt;stencil_cpu+0x2dd&gt;</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1-2</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>NOPL (%RAX,%RAX,1)</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr></table>
+</div></div></div>
+</div></div>
+    </div>
+    <div id="loop_cqa_path_1">
+      <div style="padding-left:10px;margin-bottom: 10px;">
+<p><strong>The code analyzed by CQA in that panel excludes loops and represents 0.00% of application time for run run_0</strong></p>        <table>
+          <tr><td class="_td_shift_20">Source file and lines</td><td>stencil_maqao.c:79-134</td></tr>
+          <tr><td class="_td_shift_20">Module</td><td>stencil_maqao</td></tr>
+        </table>
+        <br />The function is defined in /home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:79-117,123-134.<br /><br />Warnings:<br />Ignoring paths for analysis<br />      </div><div class="_tab_box">
+  <div class="_tab_header">
+    <ul>
+      <li class="_tab_header_li selected_tab" data-tab="tab8-1" onclick="change_tab (this, 'tab8-')">gain</li>
+      <li class="_tab_header_li " data-tab="tab8-2" onclick="change_tab (this, 'tab8-')">potential</li>
+      <li class="_tab_header_li " data-tab="tab8-3" onclick="change_tab (this, 'tab8-')">hint</li>
+      <li class="_tab_header_li " data-tab="tab8-4" onclick="change_tab (this, 'tab8-')">expert</li>
+    </ul>
+  </div>
+  <div class="_tab_content">
+  <div id="tab8-1">
+<div class="_fixed_box" ><h3 class="_header">Code clean check</h3>
+<div class="_content">Detected a slowdown caused by scalar integer instructions (typically used for address computation).
+By removing them, you can lower the cost of an iteration from 25.00 to 3.75 cycles (6.67x speedup).
+<div class="_fixed_box" style="overflow-x: auto;" ><h3 class="_header">Workaround</h3>
+<div class="_content"><ul><li>Try to reorganize arrays of structures to structures of arrays</li><li>Consider to permute loops (see vectorization gain report)</li></ul>
+</div></div></div></div><div class="_fixed_box" ><h3 class="_header">Vectorization</h3>
+<div class="_content">Your function is not vectorized.
+Only 19% of vector register length is used (average across all SSE/AVX instructions).
+By vectorizing your function, you can lower the cost of an iteration from 25.00 to 3.71 cycles (6.73x speedup).
+<div class="_fixed_box" style="overflow-x: auto;" ><h3 class="_header">Details</h3>
+<div class="_content">All SSE/AVX instructions are used in scalar version (process only one data element in vector registers).
+Since your execution units are vector units, only a vectorized function can use their full power.
+
+</div></div><div class="_fixed_box" style="overflow-x: auto;" ><h3 class="_header">Workaround</h3>
+<div class="_content"><ul><li>Try another compiler or update/tune your current one</li><li>Make array accesses unit-stride:
+<ul><li>If your function streams arrays of structures (AoS), try to use structures of arrays instead (SoA):
+for(i) a[i].x = b[i].x; (slow, non stride 1) =&gt; for(i) a.x[i] = b.x[i]; (fast, stride 1)</li></ul></li></ul>
+</div></div></div></div><div class="_fixed_box" ><h3 class="_header">Execution units bottlenecks</h3>
+<div class="_content">Found no such bottlenecks but see expert reports for more complex bottlenecks.
+</div></div></div>
+  <div id="tab8-2">
+No data for this section</div>
+  <div id="tab8-3">
+<div class="_fixed_box" ><h3 class="_header">CALL instructions</h3>
+<div class="_content">Detected function call instructions.
+
+<div class="_fixed_box" style="overflow-x: auto;" ><h3 class="_header">Details</h3>
+<div class="_content">Calling (and then returning from) a function prevents many compiler optimizations (like vectorization), breaks control flow (which reduces pipeline performance) and executes extra instructions to save/restore the registers used inside it, which is very expensive (dozens of cycles). Consider to inline small functions.
+<ul><li>starpu_codelet_unpack_args@plt: 1 occurrences<span><span onclick="_click_list_header (this)" style="margin-right: 10px;cursor: pointer;">&#x25BA;</span></span>
+<ul><li class="_list_hidden">/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:82</li></ul></li></ul>
+</div></div></div></div><div class="_fixed_box" ><h3 class="_header">Conversion instructions</h3>
+<div class="_content">Detected expensive conversion instructions.
+<div class="_fixed_box" style="overflow-x: auto;" ><h3 class="_header">Details</h3>
+<div class="_content"><ul><li>CLTQ: 1 occurrences<span><span onclick="_click_list_header (this)" style="margin-right: 10px;cursor: pointer;">&#x25BA;</span></span>
+<ul><li class="_list_hidden">/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:104</li></ul></li></ul>
+</div></div><div class="_fixed_box" style="overflow-x: auto;" ><h3 class="_header">Workaround</h3>
+<div class="_content">Avoid mixing data with different types. In particular, check if the type of constants is the same as array elements.
+</div></div></div></div><div class="_fixed_box" ><h3 class="_header">Type of elements and instruction set</h3>
+<div class="_content">No instructions are processing arithmetic or math operations on FP elements. This function is probably writing/copying data or processing integer elements.
+</div></div><div class="_fixed_box" ><h3 class="_header">Matching between your function (in the source code) and the binary function</h3>
+<div class="_content">The binary function does not contain any FP arithmetical operations.
+The binary function is loading 168 bytes.
+The binary function is storing 112 bytes.
+</div></div></div>
+  <div id="tab8-4">
+<div class="_fixed_box" ><h3 class="_header">General properties</h3>
+<div class="_content"><table><tr><td>nb instructions</td><td>101</td></tr><tr><td>nb uops</td><td>100</td></tr><tr><td>loop length</td><td>436</td></tr><tr><td>used x86 registers</td><td>16</td></tr><tr><td>used mmx registers</td><td>0</td></tr><tr><td>used xmm registers</td><td>3</td></tr><tr><td>used ymm registers</td><td>0</td></tr><tr><td>used zmm registers</td><td>0</td></tr><tr><td>nb stack references</td><td>16</td></tr></table>
+</div></div><div class="_fixed_box" ><h3 class="_header">Front-end<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="23" ></span></h3>
+<div class="_content">MACRO FUSION NOT POSSIBLE
+FIT IN UOP CACHE
+<table><tr><td>micro-operation queue</td><td>25.00 cycles</td></tr><tr><td>front end</td><td>25.00 cycles</td></tr></table>
+</div></div><div class="_fixed_box" ><h3 class="_header">Back-end<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="24" ></span></h3>
+<div class="_content"><table><tr><th>      </th><th>P0</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th><th>P7</th></tr><tr><td>uops</td><td>10.75</td><td>10.75</td><td>14.67</td><td>14.67</td><td>17.00</td><td>10.75</td><td>10.75</td><td>14.67</td></tr><tr><td>cycles</td><td>10.75</td><td>10.75</td><td>14.67</td><td>14.67</td><td>17.00</td><td>10.75</td><td>10.75</td><td>14.67</td></tr></table>
+Execution ports to units layout:
+<ul><li>P0 (256 bits): VPU, DIV/SQRT, ALU, BRU</li><li>P1 (256 bits): ALU, VPU</li><li>P2 (256 bits): store address, load</li><li>P3 (256 bits): store address, load</li><li>P4 (256 bits): store data</li><li>P5 (256 bits): ALU</li><li>P6: ALU, BRU</li><li>P7: store address</li></ul>
+<table><tr><td>Cycles executing div or sqrt instructions</td><td>NA</td></tr></table>
+</div></div><div class="_fixed_box" ><h3 class="_header">Cycles summary</h3>
+<div class="_content"><table><tr><td>Front-end</td><td>25.00</td></tr><tr><td>Dispatch</td><td>17.00</td></tr><tr><td>Overall L1</td><td>25.00</td></tr></table>
+</div></div><div class="_fixed_box" ><h3 class="_header">Vectorization ratios<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="25" ></span></h3>
+<div class="_content">INT
+<table><tr><td>all</td><td>0%</td></tr><tr><td>load</td><td>0%</td></tr><tr><td>store</td><td>0%</td></tr><tr><td>mul</td><td>NA (no mul vectorizable/vectorized instructions)</td></tr><tr><td>add-sub</td><td>0%</td></tr><tr><td>fma</td><td>NA (no fma vectorizable/vectorized instructions)</td></tr><tr><td>other</td><td>0%</td></tr></table>FP
+<table><tr><td>all</td><td>0%</td></tr><tr><td>load</td><td>0%</td></tr><tr><td>store</td><td>0%</td></tr><tr><td>mul</td><td>NA (no mul vectorizable/vectorized instructions)</td></tr><tr><td>add-sub</td><td>NA (no add-sub vectorizable/vectorized instructions)</td></tr><tr><td>fma</td><td>NA (no fma vectorizable/vectorized instructions)</td></tr><tr><td>div/sqrt</td><td>NA (no div/sqrt vectorizable/vectorized instructions)</td></tr><tr><td>other</td><td>NA (no other vectorizable/vectorized instructions)</td></tr></table>INT+FP
+<table><tr><td>all</td><td>0%</td></tr><tr><td>load</td><td>0%</td></tr><tr><td>store</td><td>0%</td></tr><tr><td>mul</td><td>NA (no mul vectorizable/vectorized instructions)</td></tr><tr><td>add-sub</td><td>0%</td></tr><tr><td>fma</td><td>NA (no fma vectorizable/vectorized instructions)</td></tr><tr><td>div/sqrt</td><td>0%</td></tr><tr><td>other</td><td>0%</td></tr></table>
+</div></div><div class="_fixed_box" ><h3 class="_header">Vector efficiency ratios<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="26" ></span></h3>
+<div class="_content">INT
+<table><tr><td>all</td><td>21%</td></tr><tr><td>load</td><td>20%</td></tr><tr><td>store</td><td>23%</td></tr><tr><td>mul</td><td>NA (no mul vectorizable/vectorized instructions)</td></tr><tr><td>add-sub</td><td>25%</td></tr><tr><td>fma</td><td>NA (no fma vectorizable/vectorized instructions)</td></tr><tr><td>other</td><td>17%</td></tr></table>FP
+<table><tr><td>all</td><td>12%</td></tr><tr><td>load</td><td>12%</td></tr><tr><td>store</td><td>12%</td></tr><tr><td>mul</td><td>NA (no mul vectorizable/vectorized instructions)</td></tr><tr><td>add-sub</td><td>NA (no add-sub vectorizable/vectorized instructions)</td></tr><tr><td>fma</td><td>NA (no fma vectorizable/vectorized instructions)</td></tr><tr><td>div/sqrt</td><td>NA (no div/sqrt vectorizable/vectorized instructions)</td></tr><tr><td>other</td><td>NA (no other vectorizable/vectorized instructions)</td></tr></table>INT+FP
+<table><tr><td>all</td><td>19%</td></tr><tr><td>load</td><td>15%</td></tr><tr><td>store</td><td>21%</td></tr><tr><td>mul</td><td>NA (no mul vectorizable/vectorized instructions)</td></tr><tr><td>add-sub</td><td>25%</td></tr><tr><td>fma</td><td>NA (no fma vectorizable/vectorized instructions)</td></tr><tr><td>div/sqrt</td><td>12%</td></tr><tr><td>other</td><td>18%</td></tr></table>
+</div></div><div class="_fixed_box" ><h3 class="_header">Cycles and memory resources usage<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="27" ></span></h3>
+<div class="_content">Assuming all data fit into the L1 cache, each call to the function takes 25.00 cycles. At this rate:
+<ul><li>10% of peak load performance is reached (6.72 out of 64.00 bytes loaded per cycle (GB/s @ 1GHz))</li><li>14% of peak store performance is reached (4.48 out of 32.00 bytes stored per cycle (GB/s @ 1GHz))</li></ul>
+</div></div><div class="_fixed_box" ><h3 class="_header">Front-end bottlenecks</h3>
+<div class="_content">Performance is limited by instruction throughput (loading/decoding program instructions to execution core) (front-end is a bottleneck).
+
+By removing all these bottlenecks, you can lower the cost of an iteration from 25.00 to 17.00 cycles (1.47x speedup).
+
+</div></div><div class="_fixed_box" ><h3 class="_header">ASM code</h3>
+<div class="_content">In the binary file, the address of the function is: 402ce0
+
+<table><tr><th>Instruction</th><th><span class="tooltip-maqao" title="" tooltip_id="20">Nb FU</span></th><th>P0</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th><th>P7</th><th>Latency</th><th><span class="tooltip-maqao" title="" tooltip_id="21">Recip. throughput</span></th><th><span class="tooltip-maqao" title="" tooltip_id="22">Vectorization</span></th></tr><tr><td style='word-break:break-all;'>SUB $0x88,%RSP</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>XOR %EAX,%EAX</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %RBX,0x58(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV %RDI,%RBX</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %RSI,%RDI</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>LEA 0x4c(%RSP),%RSI</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %RBP,0x60(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>CALL 401170 &lt;starpu_codelet_unpack_args@plt&gt;</td><td>2</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>1</td><td>0.33</td><td>0</td><td>2</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x8(%RBX),%RCX</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x4c(%RSP),%EBP</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>XOR %EDX,%EDX</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x20(%RCX),%EAX</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>DIV %EBP</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>MOV %EAX,0x8(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>TEST %EAX,%EAX</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>JLE 402fbd &lt;stencil_cpu+0x2dd&gt;</td><td>1</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0.50-1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x10(%RBX),%RDX</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %EAX,%EDI</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x8(%RCX),%R10</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %R12,0x68(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV (%RBX),%RAX</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>SUB $0x1,%EDI</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %R15,0x80(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV 0x8(%RDX),%RCX</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x18(%RBX),%RDX</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %EDI,0xc(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>MOVSXD %EBP,%RDI</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x8(%RAX),%RSI</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x20(%RAX),%EAX</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %RCX,0x38(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV 0x8(%RDX),%R15</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>JE 402d60 &lt;stencil_cpu+0x80&gt;</td><td>1</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0.50-1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>LEA (%R10,%RDI,4),%RCX</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>VMOVSS (%R10),%XMM0</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>VMOVSS %XMM0,(%R15)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>CMP $0x2,%EBP</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>JLE 402e2b &lt;stencil_cpu+0x14b&gt;</td><td>1</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0.50-1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>XOR %EDX,%EDX</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV $-0x4,%R8</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>MOV %R15,%R11</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>VMOVSS 0x1619(%RIP),%XMM2</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>DIV %EBP</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>VMOVSS 0x162f(%RIP),%XMM1</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>LEA -0x3(%RBP),%EDX</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>SUB %R10,%R8</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>SUB %R10,%R11</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>LEA 0x8(%R10,%RDX,4),%R12</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %RCX,%RDX</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>SUB %R10,%RDX</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>SUB $0x1,%EAX</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>IMUL %EBP,%EAX</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>CLTQ</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.50</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>LEA (%RSI,%RAX,4),%R9</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV $0x4,%ESI</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>LEA 0x4(%R10),%RAX</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %R9,%RBX</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>SUB %R10,%RSI</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>SUB %R10,%RBX</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>LEA -0x1(%RDI),%RAX</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>VMOVSS (%R10,%RAX,4),%XMM0</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>VMOVSS %XMM0,(%R15,%RAX,4)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>CMPL $0x1,0x8(%RSP)</td><td>1</td><td>0.25</td><td>0.25</td><td>0.50</td><td>0.50</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.50</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>JE 402fdc &lt;stencil_cpu+0x2fc&gt;</td><td>1</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0.50-1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %RDI,%RAX</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %R15,0x28(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV %R15,%R9</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV %EBP,%R11D</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>NEG %RAX</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %R14,0x78(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV $0x1,%EBX</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>SUB %R10,%R9</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>LEA (,%RAX,4),%R8</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>LEA -0x3(%RBP),%EAX</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>VMOVSS 0x1529(%RIP),%XMM2</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>VMOVSS 0x1541(%RIP),%XMM1</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>LEA (,%RDI,4),%R12</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>ADD %RDI,%RAX</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %R8,0x10(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV %R8,%R14</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>LEA 0x8(%R10,%RAX,4),%RDI</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>LEA -0x4(%R10,%R12,1),%RAX</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %R13,0x70(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>NEG %R14</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV %RAX,0x18(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>LEA -0x4(%R15,%R12,1),%RAX</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>XOR %R13D,%R13D</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>scal (12.5%)</td></tr><tr><td style='word-break:break-all;'>MOV %RAX,0x20(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>LEA 0x4(%R10),%RAX</td><td>1</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0.50</td><td>0</td><td>0</td><td>1</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV %RAX,0x30(%RSP)</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>3</td><td>1</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV 0x68(%RSP),%R12</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x70(%RSP),%R13</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV 0x78(%RSP),%R14</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>scal (25.0%)</td></tr><tr><td style='word-break:break-all;'>MOV 0x80(%RSP),%R15</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x58(%RSP),%RBX</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x60(%RSP),%RBP</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>ADD $0x88,%RSP</td><td>1</td><td>0.25</td><td>0.25</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>0.25</td><td>0</td><td>1</td><td>0.25</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>RET</td><td>1</td><td>0</td><td>0</td><td>0.33</td><td>0.33</td><td>0</td><td>0</td><td>1</td><td>0.33</td><td>0</td><td>1</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x68(%RSP),%R12</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>MOV 0x80(%RSP),%R15</td><td>1</td><td>0</td><td>0</td><td>0.50</td><td>0.50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0.50</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>JMP 402fbd &lt;stencil_cpu+0x2dd&gt;</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1-2</td><td>N/A</td></tr><tr><td style='word-break:break-all;'>NOPL (%RAX,%RAX,1)</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.25</td><td>N/A</td></tr></table>
+</div></div></div>
+</div></div>
+    </div>
+  </div>
+  <script>
+const cqa_panel_srcs = ["_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_79","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_80","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_81","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_82","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_83","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_84","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_85","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_86","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_87","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_88","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_89","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_90","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_91","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_92","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_93","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_94","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_95","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_96","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_97","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_98","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_99","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_100","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_101","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_102","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_103","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_104","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_105","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_106","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_107","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_108","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_109","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_110","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_111","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_112","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_113","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_114","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_115","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_116","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_117","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_123","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_124","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_125","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_126","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_127","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_128","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_129","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_130","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_131","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_132","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_133","_home_cisd-arezqi_project_multicoeur_stencil_stencil_maqao.c_134"];
+function _click_list_header (__obj__) {
+  if (__obj__.innerHTML == "\u25BC") {
+    __obj__.textContent = "\u25BA";
+  }
+  else if (__obj__.innerHTML == "\u25BA"){
+    __obj__.textContent = "\u25BC";
+  }
+  let children = __obj__.parentNode.nextSibling.nextSibling.children;
+  for (var k in children) {
+    if (children[k].tagName == "LI") {
+      children[k].classList.toggle("_list_hidden");
+    }
+  }
+}
+function cqa_onresize ()
+{
+  var cur_path = parseInt (document.getElementById ("main_section_div").dataset.path);
+  var max_path = parseInt (document.getElementById ("main_section_div").dataset.maxpath);
+  document.getElementById ("path_selection_input").max = max_path;
+  document.getElementById ("path_selection_input_max").innerHTML = max_path;
+  _set_path (cur_path, max_path)
+}
+function cqa_loadhelp (divId) {
+  var e = document.getElementById (divId);
+  if (e != null) {
+    e.setAttribute ("tooltip_id", "28");
+  }
+  for (let i = 0; i < cqa_panel_srcs.length; i++) {
+    let obj = document.getElementById ("panel_src_line_"+cqa_panel_srcs [i]);
+    if (obj) {
+      obj.style.background = "var(--table_row_background_hover)";
+      obj.dataset.is_cqa_panel = "true";
+    }
+  }
+}
+function cqa_onunload () {
+  for (let i = 0; i < cqa_panel_srcs.length; i++) {
+    let obj = document.getElementById ("panel_src_line_"+cqa_panel_srcs [i]);
+    if (obj) {
+      obj.style.background = "";
+      obj.dataset.is_cqa_panel = "false";
+    }
+  }
+}
+  </script>
+  <style>
+  ._list_hidden {display: none;}
+  </style>
+</div>
+</td></table>
+<script>
+function _set_path (p, nb_path) {
+  for (var i = 0; i < nb_path + 1; i++) {
+    if (i == p) {
+      if (document.getElementById("loop_static_path_" + i) != null) {
+        document.getElementById("loop_static_path_" + i).style.display = "table";
+      }
+      if (document.getElementById("loop_cqa_path_" + i) != null) {
+        document.getElementById("loop_cqa_path_" + i).style.display = "initial";
+      }
+      if (document.getElementById("cmp_cqa_" + i) != null) {      
+        document.getElementById("cmp_cqa_" + i).style.removeProperty("display");
+      }
+    }
+    else {
+      if (document.getElementById("loop_static_path_" + i) != null) {
+        document.getElementById("loop_static_path_" + i).style.display = "none";
+      }
+      if (document.getElementById("loop_cqa_path_" + i) != null) {
+        document.getElementById("loop_cqa_path_" + i).style.display = "none";
+      }
+      if (document.getElementById("cmp_cqa_" + i) != null) {
+        document.getElementById("cmp_cqa_" + i).style.display = "none";
+      }
+    }
+  }
+  document.getElementById ("main_section_div").dataset.path = p;
+  if (document.getElementById("path_selection_input") != null) {
+    document.getElementById("path_selection_input").value = p;
+  }
+  if (document.getElementById("path_selection_adv_input") != null) {
+    document.getElementById("path_selection_adv_input").value = p;
+  }
+  if (document.getElementById("path_selection_cmp_input") != null) {
+    document.getElementById("path_selection_cmp_input").value = p;
+  }
+}
+function set_path_input (id_input) {
+  var p = document.getElementById(id_input).value;
+  var nb_path = parseInt(document.getElementById("main_section_div").dataset.maxpath);
+  if (0 <= p && p <= nb_path) {
+    _set_path (p, nb_path);
+  }
+}
+function set_previous_path () {
+  var p = parseInt(document.getElementById("main_section_div").dataset.path);
+  var nb_path = parseInt(document.getElementById("main_section_div").dataset.maxpath);
+  if (p >= 1) {
+    _set_path (p - 1, nb_path);
+  }
+}
+function set_next_path () {
+  var p = parseInt(document.getElementById("main_section_div").dataset.path);
+  var nb_path = parseInt(document.getElementById("main_section_div").dataset.maxpath);
+  if (p < nb_path) {
+    _set_path (p + 1, nb_path);
+  }
+}
+addLoadEvent(function(){
+  _set_path (0, 1);
+  let cqa_div = document.getElementById ("loop_cqa");
+  if (cqa_div) {
+    cqa_div.style.overflow = "auto";
+  }
+   cqa_loadhelp (null);
+   static_onresize ();
+  document.getElementById("div_static").style.display = "none";
+});
+function static_onresize () {
+  const main_div = document.getElementById ("div_static");
+  if (main_div) {
+    let src_div = document.getElementById ("table_src");
+    if (src_div) {
+      src_div.style.width = (main_div.clientWidth * 0.4)+"px";
+      src_div.style.maxWidth = (main_div.clientWidth * 0.4)+"px";
+      src_div.style.maxHeight = (window.innerHeight - getPos (src_div).y - 20)+"px";
+    }
+    let cqa_div = document.getElementById ("td_cqa");
+    if (cqa_div) {
+      cqa_div.style.width = (main_div.clientWidth * 0.6)+"px";
+      cqa_div.style.maxWidth = (main_div.clientWidth * 0.6)+"px";
+      cqa_div.style.maxHeight = (window.innerHeight - getPos (cqa_div).y - 20)+"px";
+    }
+  }
+}
+</script>
+<style>
+pre {margin: 0px;}
+</style>
+</div>
+<script>
+addLoadEvent(function(){
+  const queryString = window.location.search;
+  const params = new URLSearchParams(queryString);
+  const mode = params.get("mode");
+  if (false) {}
+  else if (mode === "loadbal") {
+    document.getElementById("div_").style.display = "";
+    set_ldbal_input_ ();
+  }
+  else if (mode === "loadbal_sorted") {
+    document.getElementById("div_sorted").style.display = "";
+    set_ldbal_input_sorted ();
+  }
+  else if (mode === "loadbal_all") {
+    document.getElementById("div_all").style.display = "";
+    set_ldbal_input_all ();
+  }
+  else if (mode === "scalability") {
+    document.getElementById("div_scalability").style.display = "";
+  }
+  else if (mode === "callchains") {
+    document.getElementById("div_callchains").style.display = "";
+    set_callchains_input ();
+  }
+  else if (mode === "static") {
+    document.getElementById("div_static").style.display = "";
+    window.onresize = static_onresize;
+  }
+  else {
+    console.error ("Unknown mode: "+mode);
+  }
+});
+</script>
+
+  <div id="MaqaoModal" class="maqao_modal">
+    <div class="maqao_modal-content">
+      <div class="maqao_modal-header">
+        <p id="maqao_modal-title"></p>
+        <span class="maqao_close">&times;</span>
+      </div>
+      <div id="maqao_modal-body" class="maqao_modal-body">
+      </div>
+    </div>
+  </div>
+</div><script>
+var tooltips_texts = ['Coverage of the callchain',
+'Name of the function',
+'Location of the function source code',
+'Name of the module (binary file) that contains the function',
+'starpu_sched_component_initialize_simple_scheduler',
+'',
+'starpu_sched_component_initialize_simple_scheduler',
+'',
+'starpu_sched_component_initialize_simple_scheduler',
+'',
+'',
+'',
+'Show previous path',
+'Show selected path',
+'Show next path',
+'Front-end corresponds to instructions fetching and decoding into macro/micro operations',
+'Back-end corresponds to macro/micro operations execution (includes allocating registers, fetching operands etc.)',
+'Proportion of vectorizable instructions that are actually vectorized. Higher is better.',
+'Effective/average relative length/width used in vector/SIMD registers. Higher is better.',
+'Compare the CQA-computed load/store/compute metrics with the capacity of the core. For instance if CQA computes 24 bytes in the loop in 2 cycles (that is 12 cycles per cycle) and if the core can process up to 16 bytes per cycle, that metric is 75%.',
+'Number of Fused (Front-end) uops',
+'Average number of cycles to retire that instruction if repeated (assuming independent instructions, with no read-after-write dependency)',
+'Portion of vector registers that is actually used. Available only for instructions belonging to a SIMD/vector instructions set (like x86 AVX)',
+'Front-end corresponds to instructions fetching and decoding into macro/micro operations',
+'Back-end corresponds to macro/micro operations execution (includes allocating registers, fetching operands etc.)',
+'Proportion of vectorizable instructions that are actually vectorized. Higher is better.',
+'Effective/average relative length/width used in vector/SIMD registers. Higher is better.',
+'Compare the CQA-computed load/store/compute metrics with the capacity of the core. For instance if CQA computes 24 bytes in the loop in 2 cycles (that is 12 cycles per cycle) and if the core can process up to 16 bytes per cycle, that metric is 75%.',
+'CQA analysis of the object (loop or function).'];
+var modal = document.getElementById('MaqaoModal');
+var span = document.getElementsByClassName("maqao_close")[0];
+span.onclick = function() {
+    modal.style.display = "none";
+}
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+const getCellValue = (tr, idx) => tr.children[idx].innerText || tr.children[idx].textContent;
+const comparer = (idx, asc) => (a, b) => ((v1, v2) => 
+    v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v2 - v1 : v1.toString().localeCompare(v2)
+    )(getCellValue(asc ? a : b, idx) === '' ? -1: (getCellValue(asc ? a : b, idx).replace(/\s/g,'')), 
+      getCellValue(asc ? b : a, idx) === '' ? -1: (getCellValue(asc ? b : a, idx).replace(/\s/g,'')));
+addLoadEvent(function(){
+  document.querySelectorAll('._fixed_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    Array.from(table.querySelectorAll('tr:nth-child(n+2)'))
+        .sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc))
+        .forEach(tr => table.appendChild(tr) );
+  })));
+});
+function __color_tree_table (__table__) {
+  if (!__table__
+  ||  ! __table__.classList.contains ("alternate_row_colors")) {
+    return ;
+  }
+  let i_visible = 1;
+  for (let i = 1, row; row = __table__.rows[i]; i++) {
+    if (row.classList.contains ("_outer_row")) {
+      if (!row.classList.contains ("_tree_hidden")) {
+        i_visible ++;
+      }
+    }
+    if (i_visible % 2 == 1) {
+      row.classList.add ("_odd_row");
+    }
+    else {
+      row.classList.remove ("_odd_row");
+    }
+  }
+}
+addLoadEvent(function(){
+  document.querySelectorAll("._tree_table").forEach(tab => __color_tree_table (tab));
+  document.querySelectorAll('._tree_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    let last_id = "";
+    const t_outermost = new Array ();
+    const t_children  = new Map ();
+    for (let i = 1, row; row = table.rows[i]; i++) {
+      if (row.classList.contains ("_outer_row")) {
+        t_outermost.push (row);
+        last_id = row.id;
+        t_children [last_id] = new Array ();
+      }
+      else {
+        t_children [last_id].push (row);
+      }
+    }
+    t_outermost.sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc));
+    for (let i = 0, row; row = t_outermost[i]; i++) {
+      table.appendChild(row)
+      for (let j = 0, child; child = t_children[row.id][j]; j++) {
+        table.appendChild(child)
+      }
+    }
+    __color_tree_table (table);
+  })));
+});
+// Hide unselected tabs
+addLoadEvent(function(){
+  var x = document.getElementsByClassName("_tab_header_li");
+  for (var i = 0; i < x.length; i++) {
+    if (x[i].classList.contains("selected_tab") == false) {
+      var e = document.getElementById (x[i].dataset.tab);
+      e.style.display = "none";
+    }
+  }
+});
+</script>
+</body>
+</html>

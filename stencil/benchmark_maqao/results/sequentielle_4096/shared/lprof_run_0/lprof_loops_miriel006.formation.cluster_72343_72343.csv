@@ -1,0 +1,4 @@
+loop_id;module;function_name;function_id;source_info;level;inc_time_p;inc_time_s;inc_time_s_min;inc_time_s_avg;inc_time_s_max;inc_cov_deviation;inc_time_deviation;exc_time_p;exc_time_s;exc_time_s_min;exc_time_s_avg;exc_time_s_max;exc_cov_deviation;exc_time_deviation;nb_threads;flops;flops_sca;flops_vec;flops_sp;flops_dp;flops_sca_sp;flops_sca_dp;flops_vec_sp;flops_vec_dp;
+13;stencil_maqao;main;4;stencil_maqao.c:491-491,stencil_maqao.c:499-503;Innermost;63.074558258057;6.1749997138977;0;0;0;0;0;63.074558258057;6.1749997138977;0;0;0;0;0;;;;;;;;;;;
+17;stencil_maqao;main;4;stencil_maqao.c:338-341;Innermost;0.10214503109455;0.0099999997764826;0;0;0;0;0;0.10214503109455;0.0099999997764826;0;0;0;0;0;;;;;;;;;;;
+11;stencil_maqao;main;4;stencil_maqao.c:489-493,stencil_maqao.c:499-500,stencil_maqao.c:503-503;InBetween;63.125625610352;6.1799998283386;0;0;0;0;0;0.051072515547276;0.0049999998882413;0;0;0;0;0;;;;;;;;;;;

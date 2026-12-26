@@ -1,0 +1,382 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{style.tex}
+\title{Projet de multicœurs et accélérateurs de calcul}
+\author{Wiam Arezqi et Alexandre Lou-Poueyou}
+\hypersetup{pdftitle={Projet de multicœurs et accélérateurs de calcul},pdfauthor={Wiam Arezqi et Alexandre Lou-Poueyou}}
+\begin{document}
+% Oral : 10 s
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Blue] (current page.north west) rectangle ([yshift=-1mm]current page.north east);
+  \node[anchor=north,align=center,text width=144mm,inner sep=0] at ([yshift=-17mm]current page.north)
+    {{\fontsize{24}{29}\selectfont\bfseries Projet de multicœurs\\et accélérateurs de calcul}};
+  \draw[Teal,line width=1mm] ([xshift=-12mm,yshift=-42mm]current page.north) -- ++(24mm,0);
+  \node[anchor=north,align=center,inner sep=0] at ([yshift=-49mm]current page.north)
+    {{\fontsize{14}{17}\selectfont Wiam Arezqi\enspace\textperiodcentered\enspace Alexandre Lou-Poueyou}};
+  \node[anchor=north,align=center,inner sep=0] at ([yshift=-62mm]current page.north)
+    {{\small\color{Muted}Encadrants et intervenants :}};
+  \node[anchor=north,align=center,inner sep=0] at ([yshift=-68mm]current page.north)
+    {{\normalsize Olivier Aumage\enspace\textperiodcentered\enspace Amina Guermouche}};
+  \node[anchor=south west,inner sep=0] at ([xshift=10mm,yshift=6mm]current page.south west)
+    {\includegraphics[width=25mm]{assets/logo_enseirb_matmeca.jpg}};
+\end{tikzpicture}
+\end{frame}
+
+% Oral : 20 s
+\begin{frame}[fragile]{V0 — Version naïve et protocole}
+\relax
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\textbf{Stencil $3\times3$}\par
+\small Flottants de 32 bits ; bords fixes.
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=5.5mm]
+\foreach \j in {0,1,2} {\foreach \i in {0,1,2} {
+  \draw[draw=Blue,fill=Pale] (\i,-\j) rectangle ++(1,-1);
+  \node[font=\small] at (\i+.5,-\j-.5) {$u$};
+}}
+\draw[Teal,very thick] (1,-1) rectangle (2,-2);
+\foreach \i/\txt in {0/{x-1},1/x,2/{x+1}}
+  {\node[font=\scriptsize] at (\i+.5,.35) {$\txt$};}
+\foreach \j/\txt in {0/{y-1},1/y,2/{y+1}}
+  {\node[anchor=east,font=\scriptsize] at (-.1,-\j-.5) {$\txt$};}
+\draw[fleche] (3.3,-1.5)--(5,-1.5)
+  node[midway,above,font=\scriptsize] {$\sum c\,u$};
+\node[boite,minimum width=13mm,minimum height=9mm] at (6,-1.5) {$u'_{y,x}$};
+\node[font=\scriptsize,align=center] at (3.3,-3.6)
+  {Neuf valeurs lues à $t$, pondérées par $c_{j,i}$ ;\\centre ajouté, résultat écrit à $t+1$};
+\end{tikzpicture}
+\end{center}
+\vspace{-1mm}
+\[u'_{y,x}=u_{y,x}+\sum_{i,j=0}^{2} c_{j,i}\,u_{y+j-1,x+i-1}\]
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+for (x = 1; x < W-1; x++)
+  for (y = 1; y < H-1; y++)
+    /* calcul, puis recopie */
+\end{lstlisting}
+\small À $1024^2$ : \textbf{1\,182 ms} pour 100 pas.
+\end{column}
+\begin{column}{.47\textwidth}
+\textbf{Mesures CPU sur Miriel}\par
+\small Nœud réservé exclusivement.\\
+$128^2$, $256^2$, $512^2$, $1024^2$, $2048^2$, $4096^2$.\\
+100 pas, 5 répétitions ; moyennes arithmétiques.
+\vspace{3mm}\par
+\textbf{Validation}\par
+\small Comparaison cellule par cellule au naïf :\\
+$|u-u_{\mathrm{ref}}|\leq10^{-3}$.
+\vspace{3mm}\par
+\textbf{Mesures distinctes}\par
+\small Temps : \texttt{run()}.\\
+Énergie LIKWID : processus complet, vérification comprise.
+\end{column}
+\end{columns}
+
+\end{frame}
+
+% Oral : 25 s
+\begin{frame}[fragile]{V1 — Inversion des boucles}
+\relax
+\begin{onlyenv}<1>
+\small Tableau stocké par lignes : \texttt{mesh[y*W+x]}.
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\textwidth}
+\begin{lstlisting}
+/* V0 */
+for (x = 1; x < W-1; x++)
+  for (y = 1; y < H-1; y++)
+    /* acces espaces de W floats */
+/* V1 : calcul et recopie */
+for (y = 1; y < H-1; y++)
+  for (x = 1; x < W-1; x++)
+    /* acces contigus */
+\end{lstlisting}
+\end{column}
+\begin{column}{.49\textwidth}
+\centering
+\begin{tikzpicture}[x=5.9mm,y=7mm]
+\foreach \j in {0,1,2} {\foreach \i in {0,...,7} {\draw[draw=Muted,fill=Pale] (\i,-\j) rectangle ++(1,-.65);}}
+\draw[fleche,Teal] (.3,.35)--(7.7,.35) node[midway,above,font=\small]{V1 : $x$ varie};
+\draw[fleche] (-.45,-.1)--(-.45,-2.5) node[midway,left,font=\small]{V0};
+\draw[Teal,very thick] (0,-.7)--(7.9,-.7);
+\node[font=\small,align=center] at (4,-3.3) {Accès voisins dans une ligne de cache\\$\Rightarrow$ meilleure localité spatiale};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{onlyenv}
+\begin{onlyenv}<2>
+\begin{center}
+\includegraphics[width=\linewidth,height=51mm,keepaspectratio]{../benchmark_seq_optimise/results/gflops.png}
+\end{center}
+\small V1 : \textbf{5,9 GFLOP/s} à $1024^2$, puis \textbf{4,1} à $4096^2$.
+\precision{Miriel, 100 pas, 5 répétitions ; moyenne $\pm$ écart-type. Échelle verticale resserrée.}
+\end{onlyenv}
+\resultat{Miriel, $1024^2$ : \textbf{1\,182 $\rightarrow$ 318 ms} ; gain \textbf{$\times3{,}72$}. Allocations et recopies encore présentes à chaque pas.}
+
+\end{frame}
+
+% Oral : 25 s
+\begin{frame}[fragile]{V2 — Vectorisation AVX2}
+\relax
+\begin{onlyenv}<1>
+\small V1 parcourt les lignes ; AVX2 calcule \textbf{huit cellules simultanément}.
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.64\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=7mm,y=7mm]
+\foreach \i in {0,...,7}{\draw[fill=Pale,draw=Blue] (\i,0) rectangle ++(1,1);\node[font=\small] at (\i+.5,.5) {$x{+}\i$};}
+\node[font=\small] at (4,-.6) {256 bits = $8\times32$ bits};
+\end{tikzpicture}
+\end{center}
+\begin{lstlisting}
+for (; x <= W-9; x += 8) {
+  /* loadu -> mul_ps / add_ps -> storeu */
+}
+for (; x < W-1; x++) { /* reste scalaire */ }
+\end{lstlisting}
+\small Les neuf coefficients sont diffusés dans les registres ; l'ordre des produits et additions est conservé.
+\end{column}
+\begin{column}{.33\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,sep=2mm]{block body}
+\small\textbf{Diagnostic MAQAO}\\
+\footnotesize Séquentiel, $1024^2$, 1\,000 pas.
+\vspace{2mm}\par
+Boucle dominante : \textbf{90,2\,\%}\\du temps profilé.\\
+Taux de vectorisation : \textbf{0\,\%}.\\
+Auto-vectorisation désactivée pour ce profil.
+\vspace{3mm}\par
+\centering\small Potentiel SIMD estimé\par
+{\Large\color{Teal}\textbf{$\times3{,}94$}}\par
+\vspace{2mm}\footnotesize Estimation optimiste,\\pas un gain mesuré.
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\end{onlyenv}
+\begin{onlyenv}<2>
+\begin{center}
+\includegraphics[width=\linewidth,height=48mm,keepaspectratio]{../benchmark_avx2/results/gflops.png}
+\end{center}
+\small V2 : \textbf{20,8 GFLOP/s} à $1024^2$, puis \textbf{7,4} à $4096^2$.
+\precision{Miriel, 100 pas, 5 répétitions ; moyenne $\pm$ écart-type. Échelle verticale resserrée.}
+\end{onlyenv}
+\resultat{Miriel, $1024^2$ : \textbf{318 $\rightarrow$ 90,6 ms} ; \textbf{$\times3{,}51$} face à V1.\\Débit : \textbf{5,9 $\rightarrow$ 20,8 GFLOP/s}.}
+
+\end{frame}
+
+% Oral : 20 s
+\begin{frame}[fragile]{V2.1 — AVX2 + Ping-Pong}
+\relax
+\begin{onlyenv}<1>
+\small V2 recopie les résultats après chaque pas. Deux buffers permettent de supprimer ces recopies.
+\begin{center}
+\begin{tikzpicture}[node distance=23mm]
+\node[boite,minimum width=28mm] (a) {Buffer A\\lecture};
+\node[boite,right=of a,minimum width=28mm] (b) {Buffer B\\écriture};
+\draw[fleche] (a.north east) to[bend left=25] node[above,font=\small]{pas $t$} (b.north west);
+\draw[fleche,Teal] (b.south west) to[bend left=25] node[below,font=\small]{pas $t+1$ : rôles inversés} (a.south east);
+\end{tikzpicture}
+\end{center}
+\begin{lstlisting}
+avx2_stencil_func(src, dst, settings);
+float *tmp = src; src = dst; dst = tmp;
+\end{lstlisting}
+\small Bords initialisés dans les deux buffers ; copie finale seulement si nécessaire.
+\end{onlyenv}
+\begin{onlyenv}<2>
+\begin{center}
+\includegraphics[width=\linewidth,height=47mm,keepaspectratio]{../benchmark_avx2_ping_pong/results/gflops.png}
+\end{center}
+\small V2.1 : \textbf{28,2 GFLOP/s} à $1024^2$, \textbf{9,7} à $2048^2$, \textbf{20,7} à $4096^2$.
+\precision{Miriel, 100 pas, 5 répétitions ; moyenne $\pm$ écart-type. Échelle verticale resserrée.}
+\end{onlyenv}
+\resultat{Miriel : $1024^2$, \textbf{90,6 $\rightarrow$ 66,6 ms}.\\À $2048^2$ : \textbf{590 $\rightarrow$ 779 ms} (+32\,\%). Cette anomalie reste inexpliquée.}
+
+\end{frame}
+
+% Oral : 30 s
+\begin{frame}{V3 — Tâches et granularité StarPU CPU}
+\relax
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.32\textwidth}
+\small Une tâche par bande.\\Un worker = un thread CPU.
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=.65mm]
+\foreach \y/\txt in {24/{b-1 : R},14/{b : R},4/{b+1 : R}} {\draw[Blue,fill=Pale] (0,\y) rectangle (29,\y+7);\node[font=\small] at (14.5,\y+3.5) {$\txt$};}
+\draw[fleche] (29,27.5)--(38,17.5);
+\draw[fleche] (29,17.5)--(38,17.5);
+\draw[fleche] (29,7.5)--(38,17.5);
+\node[font=\small,rotate=90] at (41,17.5) {bande sortie : W};
+\end{tikzpicture}
+\end{center}
+\small R/W : dépendances.\\Barrière à chaque pas.\\Double buffer conservé.\\Noyau sans intrinsics AVX2.
+\end{column}
+\begin{column}{.66\textwidth}
+\includegraphics[width=\linewidth,height=45mm,keepaspectratio]{assets/granularite.png}\par
+\footnotesize À 12 workers, 24 / 48 / 96 bandes (GFLOP/s) :\\
+$1024^2$ : \textbf{38,0 / 35,5 / 19,4} ; $2048^2$ : \textbf{47,1 / 44,6 / 40,2}.
+\end{column}
+\end{columns}
+\resultat{Miriel, $1024^2$, 12 workers : V2.1 \textbf{66,6} $\rightarrow$ V3 \textbf{50,8 ms}.}
+\precision{20 pas, 3 répétitions. 24 bandes retenues jusqu'à $1024^2$. À $2048^2$, 48 bandes gagnent à 16 workers (58,9 GFLOP/s), mais pas à 12 : ce choix de campagne n'est pas optimal partout.}
+
+\end{frame}
+
+% Oral : 20 s
+\begin{frame}{V3 — Scalabilité}
+\relax
+
+\begin{center}
+\includegraphics[width=\linewidth,height=44mm,keepaspectratio]{assets/scalabilite.png}
+\end{center}
+\small $1024^2$ : meilleur temps à \textbf{12 workers}, \textbf{42,7 ms} ; 16 : 55,8 ; 24 : 56,3 ms.\\
+$512^2$ : maximum à \textbf{6 workers} ($\times3{,}75$) ; $2048^2$ : à \textbf{24} ($\times12{,}93$).
+\resultat{12 workers : réglage commun aux comparaisons, appuyé par le résultat à $1024^2$.\\24 bandes jusqu'à $1024^2$ ; 48 au-delà. Aucun optimum unique sur toutes les tailles.}
+\precision{Miriel, 100 pas, 5 répétitions. Accélération rapportée à StarPU à 1 worker. Étude de granularité distincte : 20 pas.}
+
+\end{frame}
+
+% Oral : 40 s
+\begin{frame}{V4 — StarPU CPU + AVX2}
+\relax
+\only<1>{
+\small V3 exécute des tâches concurrentes ; V4 vectorise aussi le calcul \textbf{dans chaque tâche}.
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=.65mm]
+\foreach \y/\n in {25/0,10/1,-5/2} {
+\node[anchor=east,font=\small] at (0,\y+4) {worker \n};
+\draw[Blue] (3,\y-1) rectangle (94,\y+10);
+\foreach \x in {5,16,27,38,49,60,71,82} {\draw[fill=Pale,draw=Teal] (\x,\y) rectangle ++(10,8);}
+}
+\node[font=\small] at (48,-17) {Tâches sur plusieurs cœurs ; huit flottants par instruction AVX2};
+\end{tikzpicture}
+\end{center}
+\resultat{Miriel, 12 workers : $1024^2$, \textbf{50,8 $\rightarrow$ 27,5 ms} ; \textbf{$\times1{,}85$}.\\À $4096^2$ : 884 $\rightarrow$ 831 ms, soit seulement \textbf{$\times1{,}06$}.}
+\precision{Le faible gain à grande taille ne démontre pas une saturation mémoire. Mémoire et synchronisations restent des pistes à mesurer.}
+
+}
+\only<2>{
+\grandgraphe{cpu_gflops}
+\small Miriel, $1024^2$ : V0 \textbf{1,6} $\rightarrow$ V2.1 \textbf{28,2} $\rightarrow$ V4 \textbf{68,4 GFLOP/s}.\\
+V4 accélère le calcul de \textbf{$\times43$} face au naïf ; le gain dépend de la taille.
+
+}
+\end{frame}
+
+% Oral : 40 s
+\begin{frame}{Consommation énergétique sur Miriel}
+\relax
+
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.59\textwidth}
+\includegraphics[width=\linewidth,height=48mm,keepaspectratio]{assets/cpu_energie.png}
+\end{column}
+\begin{column}{.39\textwidth}
+\footnotesize À $1024^2$ :\par
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{lrrr} & V0 & V2.1 & V4\\\hline
+Temps (ms) & 1\,182 & 66,6 & 27,5\\
+Énergie (J) & 225 & 120 & 203\\
+Puissance (W) & 95 & 95 & 155\\
+GFLOP/J & 0,0084 & 0,0157 & 0,0093
+\end{tabular}
+\end{column}
+\end{columns}
+\resultat{Face à V0 : énergie \textbf{$-$47\,\%} pour V2.1 et \textbf{$-$10\,\%} pour V4.\\V4 calcule $\times2{,}42$ plus vite que V2.1, mais consomme \textbf{69\,\%} de plus.}
+\precision{Temps : \texttt{run()}. LIKWID : CPU + DRAM du processus complet, \textbf{vérification naïve comprise}. L'énergie du noyau seul n'est pas isolée.}
+
+\end{frame}
+
+% Oral : 35 s
+\begin{frame}{V5 — Extension hybride CPU AVX2 + GPU CUDA}
+\relax
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.37\textwidth}
+\small\textbf{Sirocco · Tesla K40m}\\12 workers CPU + 1 GPU.
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+\node[boite] (s) {Tâches StarPU\\DMDA};
+\node[boite,below left=8mm and -4mm of s,font=\footnotesize] (c) {CPU\\AVX2};
+\node[boite,below right=8mm and -4mm of s,font=\footnotesize] (g) {GPU\\CUDA};
+\draw[fleche] (s)--(c);\draw[fleche] (s)--(g);
+\end{tikzpicture}
+\end{center}
+\small Deux implémentations du codelet.\\
+CUDA : blocs de $32\times8$ threads ;\\8 warps de 32 threads par bloc.\\
+Un warp parcourt des $x$ contigus.
+\end{column}
+\begin{column}{.60\textwidth}
+\includegraphics[width=\linewidth,height=43mm,keepaspectratio]{assets/hyb_taches.png}
+\small DMDA estime calcul et transferts.\\À $4096^2$ : \textbf{$\approx98\,\%$ des tâches sur le GPU}.
+\end{column}
+\end{columns}
+\precision{StarPU gère les transferts et les dépendances. La répartition observée n'est pas un partage CPU/GPU équilibré.}
+
+\end{frame}
+
+% Oral : 35 s
+\begin{frame}{V5 — Performances et énergie sur Sirocco}
+\relax
+
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.65\textwidth}
+\includegraphics[width=\linewidth,height=49mm,keepaspectratio]{assets/hyb_gflops.png}
+\end{column}
+\begin{column}{.32\textwidth}
+\small À $4096^2$, DMDA :\\
+\textbf{$\approx90$ GFLOP/s}, soit \textbf{$\times2{,}5$}\\face au CPU de Sirocco.
+\vspace{3mm}\par
+\small\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{lrr} & CPU & Hybride\\\hline
+Énergie & $\approx13{,}3$ & $\approx17{,}2$\\
+(kJ) & & \\
+GFLOP/J & 0,0023 & 0,0017
+\end{tabular}
+\end{column}
+\end{columns}
+\resultat{Le gain dépend de la taille et de l'ordonnanceur.\\Le calcul plus rapide ne réduit pas ici l'énergie du processus mesuré.}
+\precision{Énergie CPU + DRAM + GPU, vérification comprise. Comparaison entre variantes de Sirocco uniquement.}
+
+\end{frame}
+
+\appendix
+\begin{frame}{Annexe — Temps d'exécution CPU}
+\grandgraphe{cpu_temps}
+\small Miriel : 100 pas, 5 répétitions ; temps du calcul optimisé.
+\end{frame}
+\begin{frame}{Annexe — Puissance moyenne sur Miriel}
+\grandgraphe{cpu_puissance}
+\small Énergie CPU + DRAM divisée par la durée LIKWID du processus.
+\end{frame}
+\begin{frame}{Annexe — Efficacité énergétique sur Miriel}
+\grandgraphe{cpu_efficacite}
+\small Travail utile rapporté à l'énergie du processus, vérification naïve comprise.
+\end{frame}
+\begin{frame}{Annexe — Énergie consommée sur Sirocco}
+\grandgraphe{hyb_energie}
+\small CPU + DRAM : LIKWID ; GPU : intégration de la puissance NVML.
+\end{frame}
+\begin{frame}{Annexe — Efficacité énergétique sur Sirocco}
+\grandgraphe{hyb_efficacite}
+\small Dans cette campagne, le CPU seul reste plus efficace en GFLOP/J sur toutes les tailles.
+\end{frame}
+\begin{frame}{Annexe — Protocole et validation}
+\small
+\textbf{Agrégation}\par
+Moyenne arithmétique des cinq mesures de chaque métrique.\\
+$F=18(N-2)^2 I$ ; débit $F/t_{run}$ ; efficacité $F/E$.\\
+Les moyennes de ratios diffèrent des ratios de moyennes.
+\vspace{4mm}\par
+\textbf{Validation}\par
+Recalcul par le naïf et comparaison de toutes les cellules, bords compris.\\
+Tolérance absolue : $10^{-3}$.\\
+Points de contrôle : rectangles, reste SIMD, pas pairs et impairs, copie finale.
+\vspace{4mm}\par
+\textbf{Limites expérimentales}\par
+Anomalie du ping-pong à $2048^2$ ; dispersion de certaines mesures StarPU.\\
+Énergie du noyau non isolée ; campagnes Miriel et Sirocco distinctes.
+\end{frame}
+\end{document}

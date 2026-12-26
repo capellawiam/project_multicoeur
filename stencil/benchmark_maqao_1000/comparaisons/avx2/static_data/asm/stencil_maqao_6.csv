@@ -1,0 +1,9 @@
+address;source_location;insn;indent
+0x4025d0;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:600;MOV	%R12,%RSI;
+0x4025d3;:0;MOV	%R14,%RDX;
+0x4025d6;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:596;ADD	$0x1,%EBX;
+0x4025d9;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:596;ADD	%R15,%R12;
+0x4025dc;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:600;CALL	4010b0 <memcpy@plt>;
+0x4025e1;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:596;LEA	(%RAX,%R15,1),%RDI;
+0x4025e5;:0;CMP	%EBX,%R13D;
+0x4025e8;:0;JNE	4025d0 <main+0x1390>;

@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html translate="no" lang="en-US"><head><title>OV - stencil_maqao - Application</title>
+<meta charset="utf-8" />
+<meta name="google" content="notranslate" />
+<link rel="stylesheet" type="text/css" media="screen" href="css/ui.jqgrid.css" />
+<link rel="stylesheet" type="text/css" href="css/themes/redmond_custom/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="css/themes/redmond_custom/jquery.jqplot.min.css" />
+<link rel="stylesheet" type="text/css" href="css/MAQAO_theme.css" />
+<link rel="stylesheet" type="text/css" href="css/maqao_modal.css" />
+<link rel="stylesheet" type="text/css" href="css/global.css" />
+<link rel="stylesheet" type="text/css" href="css/maqao_menu.css" />
+<script src="js/jquery-1.9.0.min.js" ></script>
+<script src="js/jquery-ui-1.10.3.custom.min.js" ></script>
+<script src="js/grid.locale-en.js" ></script>
+<script src="js/jquery.jqGrid.min.js" ></script>
+<script src="js/d3.min.js" ></script>
+<script class="include" src="js/chart.min.js"></script>
+<script class="include" src="js/maqao_utils.js"></script>
+<script src="js/flamegraph.js" ></script>
+<script class="include" src="js/maqao_menu.js"></script>
+<script>
+addLoadEvent(function(){
+  var theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    loadCSS("css/"+theme+".css");
+  }
+  else {
+    localStorage.setItem("__MAQAO_OV_theme__", "MAQAO_theme");
+    loadCSS("css/MAQAO_theme.css");
+  }
+});
+</script>
+</head><body>
+<div id="__chartJS_tooltip" class="tt_chartJS"></div>
+<div id="page_title"><img alt="MAQAO" id="maqao_logo" src="images/MAQAO_small_logo.png"/><ul id="maqao_menu"><li ><a  href="index.html">Global</a><ul><li ><a  href="config.html">Configurations</a></li><li ><a  href="env.html">Environment Variables</a></li><li ><a  href="outputs.html">Outputs</a></li><li ><a  href="log.html">Logs</a></li><li ><a  href="tools_status.html">Tools Status</a></li></ul></li><li ><a  href="summary.html">Summary</a></li><li ><a class="_current_page _first_menu_level" href="application.html">Application</a></li><li ><a  href="fcts_and_loops.html">Functions</a></li><li ><a  href="loops_index.html">Loops</a></li><li ><a  href="topology.html">Topology</a><ul><li ><a  href="lstopo.html">lstopo</a></li><li ><a  href="lstopo_PU.html">lstopo_PU</a></li><li ><a  href="lstopo_threads.html">lstopo_threads</a></li></ul></li></ul>
+<span><img alt="options" id="menu_options_icon" src="images/gear_20.png" onclick="__open_options ()"/></span>
+</div>
+<script>
+function __change_theme () {
+  var new_theme = document.getElementById("select_theme").value;
+  localStorage.setItem("__MAQAO_OV_theme__", new_theme);
+    loadCSS("css/"+new_theme+".css");
+}
+function __open_options () {
+  var elem = document.getElementById ("options_configuration");
+  if (elem.dataset.open == "false") {
+    elem.dataset.open = "true";
+    elem.style.display = "block";
+  }
+  else {
+    elem.dataset.open = "false";
+    elem.style.display = "none";
+  }
+}
+</script>
+<div id="anchor_file_start"></div>
+<div id="maqao_content">
+<div>
+  <div id="spacer_page_title" ></div>
+  <div id="options_configuration" data-open="false" style="display:none;">
+    <h3 id="options_configuration_header">Report Configuration</h3>
+    <span style="margin-left:10px;"><label for="select_theme">Theme: </label>    <select name="theme" id="select_theme" onchange="__change_theme ()">  <option value="MAQAO_theme">MAQAO_theme</option>  <option value="darkgrey">darkgrey</option>  <option value="cyan">cyan</option></select></span>    <span style="margin-left:10px;"><label for="select_chart_theme">Chart Theme: </label>    <select name="theme" id="select_chart_theme" onchange="__change_chart_theme ()">  <option value="Default_Chart_Theme">Default_Chart_Theme</option>  <option value="grey">grey</option></select></span></div>
+</div>
+<script>
+  let theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    document.getElementById("select_theme").value = theme;
+  }
+  theme = localStorage.getItem("__MAQAO_OV_chart_theme__");
+  if (theme) {
+    document.getElementById("select_chart_theme").value = theme;
+  }
+document.getElementById("spacer_page_title").style.height = (document.getElementById("page_title").clientHeight + 25)+"px";
+var obj = document.getElementById("page_title");
+if (obj) {
+  var elems = document.getElementsByClassName ("_first_menu_level")
+  if (obj.clientHeight < 90) {
+    for (var i = 0; i < elems.length; i++) {
+      elems.item(i).style.borderBottomLeftRadius = "";
+      elems.item(i).style.borderBottomRightRadius = "";
+    }
+  }
+  else {
+    for (var i = 0; i < elems.length; i++) {
+      elems.item(i).style.borderBottomLeftRadius = "10px";
+      elems.item(i).style.borderBottomRightRadius = "10px";
+    }
+  }
+}
+</script>
+<div id="main_div" style="width: 100%; display: table;" class="main_section_div">
+<div style="display: table-row">
+<div id="selector_table" class="_fixed_box" style="width:30%;display: table-cell;overflow-y: auto;"><table style="width: 100%;">
+<tr><td id="select_det_app_cat" onclick="__load_det_app_cat(this);" class="td_app_selector">Detailed Application Categorization<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="0" style="background-color:var(--fixed_box_header_background);"></span></td></tr>
+<tr><td id="select_fct_tps" onclick="__load_fct_tps(this);" class="td_app_selector">Detailed Function Times<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="1" style="background-color:var(--fixed_box_header_background);"></span></td></tr>
+<tr><td id="select_scala_cov_cat" onclick="__load_scala_cov_cat(this);" class="td_app_selector">Scalability - Coverage per Category<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="2" style="background-color:var(--fixed_box_header_background);"></span></td></tr>
+<tr><td id="select_scala_tps_cat" onclick="__load_scala_tps_cat(this);" class="td_app_selector">Scalability - Time per Category<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="3" style="background-color:var(--fixed_box_header_background);"></span></td></tr>
+<tr><td id="select_scala_eff" onclick="__load_scala_eff(this);" class="td_app_selector">Scalability - Efficiency<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="4" style="background-color:var(--fixed_box_header_background);"></span></td></tr>
+<tr><td id="select_fct_prof" onclick="__load_fct_prof(this);" class="td_app_selector">Function Based Profile<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="5" style="background-color:var(--fixed_box_header_background);"></span></td></tr>
+<tr><td id="select_scala_para_eff" onclick="__load_scala_para_eff(this);" class="td_app_selector">Scalability - Coverage per Parallel Efficiency<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="6" style="background-color:var(--fixed_box_header_background);"></span></td></tr>
+<tr><td id="select_scala_para_spd" onclick="__load_scala_para_spd(this);" class="td_app_selector">Scalability - Coverage per Parallel Speedup<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="7" style="background-color:var(--fixed_box_header_background);"></span></td></tr>
+<tr><td id="select_libraries" onclick="__load_libraries(this);" class="td_app_selector">Libraries<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="8" style="background-color:var(--fixed_box_header_background);"></span></td></tr>
+</table></div>
+<div id="selected_table" class="_fixed_box" style="width:70%;display: table-cell;overflow-y: auto;">
+<div id="panel_det_app_cat" class="td_app_selected">
+<h3 class="selected_panel_h3">Detailed Application Categorization</h3>
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_2904"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_2904 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_2904");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "results/starpu_512", _1: 7.69, _2: 21.98, _3: 8.79, _4: 58.24, _5: 1.1, _6: 2.2, },
+      {label: "results/starpu_1024", _1: 2.56, _2: 20.51, _3: 15.38, _4: 53.85, _5: 0, _6: 7.69, },
+      {label: "results/starpu_4096", _1: 6.91, _2: 63.53, _3: 0.79, _4: 28.77, _5: 0, _6: 0, },
+    ];
+    const tooltips_label = ["results/starpu_512<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", "results/starpu_1024<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 1024 --mesh-height 1024 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", "results/starpu_4096<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", ];
+    const legend_labels = ["Pthread", "Exe", "System", "Others", "String", "Memory", ];
+    const tooltip = document.getElementById("__chartJS_tooltip");
+    new Chart(
+      document.getElementById("MAQAO_chart_2904"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Reports"}, stacked: true,},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"}, stacked: true,min: 0,max: 100,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#958c12", backgroundColor: "#958c12", },
+            {type: "bar", order: 2, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#4bb2c5", backgroundColor: "#4bb2c5", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#839557", backgroundColor: "#839557", },
+            {type: "bar", order: 2, label: legend_labels[3], data: data.map(row => row._4),borderColor: "#ff5800", backgroundColor: "#ff5800", },
+            {type: "bar", order: 2, label: legend_labels[4], data: data.map(row => row._5),borderColor: "#4b5de4", backgroundColor: "#4b5de4", },
+            {type: "bar", order: 2, label: legend_labels[5], data: data.map(row => row._6),borderColor: "#d8b83f", backgroundColor: "#d8b83f", },
+          ],
+        },
+        plugins: [{
+  id: "customHover",
+  afterEvent: (chart, event, opts) => {
+    const evt = event.event;
+    if (evt.type !== "mousemove") {
+      return;
+    }
+    const [found, label] = findLabel(getLabelHitboxes(chart.scales), evt);
+    if (found
+    &&  label.axis == "x") {
+      if (tooltips_label[label.index] == null) {
+        return ;
+      }
+      if (__chartJS_overing == false) {
+        __show_chartjs_tooltip (tooltips_label, label.index, tooltip, evt)
+        __chartJS_overing_labels = true
+      }
+    }
+    else {
+      if (__chartJS_overing == true && __chartJS_overing_labels == true) {
+        __hide_chartjs_tooltip (tooltip);
+        __chartJS_overing_labels = false
+      }
+    }
+  }
+        },],
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_2904 ();
+})();
+      </script><div id="det_cat_table"><div class="_div_table" ><div style="overflow:auto;">
+<input class='downloadCSVButton' id='save_button_493' type='button' value='Download table as CSV' onclick='downloadFileAsCSV(_tree_table_493)' />
+<table id="_tree_table_493" class="_tree_table"><tr><th class="_freezed_row  _left "><span></span>ID</th><th class="_freezed_row "><span></span>Time(s)</th><th class="_freezed_row "><span></span>Binary(%)</th><th class="_freezed_row "><span></span>MPI(%)</th><th class="_freezed_row "><span></span>OMP(%)</th><th class="_freezed_row "><span></span>TBB(%)</th><th class="_freezed_row "><span></span>Math(%)</th><th class="_freezed_row "><span></span>System(%)</th><th class="_freezed_row "><span></span>Pthread(%)</th><th class="_freezed_row "><span></span>IO(%)</th><th class="_freezed_row "><span></span>String(%)</th><th class="_freezed_row "><span></span>Memory(%)</th><th class="_freezed_row "><span></span>Others(%)</th></tr>
+<tr class="_outer_row"  id="_tr_493_1" ><td id="_tr_493_1-1"  data-_i="1" data-_j="1"  class=" _left" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BC;</span>results/starpu_512<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_493_1-2"  data-_i="1" data-_j="2"  class=" _centered" >0.10</td><td id="_tr_493_1-3"  data-_i="1" data-_j="3"  class=" _centered" >21.98</td><td id="_tr_493_1-4"  data-_i="1" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_1-5"  data-_i="1" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_1-6"  data-_i="1" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_1-7"  data-_i="1" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_1-8"  data-_i="1" data-_j="8"  class=" _centered" >8.79</td><td id="_tr_493_1-9"  data-_i="1" data-_j="9"  class=" _centered" >7.69</td><td id="_tr_493_1-10"  data-_i="1" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_1-11"  data-_i="1" data-_j="11"  class=" _centered" >1.10</td><td id="_tr_493_1-12"  data-_i="1" data-_j="12"  class=" _centered" >2.20</td><td id="_tr_493_1-13"  data-_i="1" data-_j="13"  class=" _centered" >58.24</td></tr>
+<tr class="_tr_493_1"  id="_tr_493_1_1" ><td id="_tr_493_1_1-1"  data-_i="2" data-_j="1"  class=" _left" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:15px;cursor:pointer;" >&#x25BC;</span>Node miriel006.formation.cluster<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_493_1_1-2"  data-_i="2" data-_j="2"  class=" _centered" >0.10</td><td id="_tr_493_1_1-3"  data-_i="2" data-_j="3"  class=" _centered" >21.98</td><td id="_tr_493_1_1-4"  data-_i="2" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_1_1-5"  data-_i="2" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_1_1-6"  data-_i="2" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_1_1-7"  data-_i="2" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_1_1-8"  data-_i="2" data-_j="8"  class=" _centered" >8.79</td><td id="_tr_493_1_1-9"  data-_i="2" data-_j="9"  class=" _centered" >7.69</td><td id="_tr_493_1_1-10"  data-_i="2" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_1_1-11"  data-_i="2" data-_j="11"  class=" _centered" >1.10</td><td id="_tr_493_1_1-12"  data-_i="2" data-_j="12"  class=" _centered" >2.20</td><td id="_tr_493_1_1-13"  data-_i="2" data-_j="13"  class=" _centered" >58.24</td></tr>
+<tr class="_tr_493_1_1"  id="_tr_493_1_1_1" ><td id="_tr_493_1_1_1-1"  data-_i="3" data-_j="1"  class=" _left" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:30px;cursor:pointer;" >&#x25BC;</span>Process 72161<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_493_1_1_1-2"  data-_i="3" data-_j="2"  class=" _centered" >0.10</td><td id="_tr_493_1_1_1-3"  data-_i="3" data-_j="3"  class=" _centered" >21.98</td><td id="_tr_493_1_1_1-4"  data-_i="3" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1-5"  data-_i="3" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1-6"  data-_i="3" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1-7"  data-_i="3" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1-8"  data-_i="3" data-_j="8"  class=" _centered" >8.79</td><td id="_tr_493_1_1_1-9"  data-_i="3" data-_j="9"  class=" _centered" >7.69</td><td id="_tr_493_1_1_1-10"  data-_i="3" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1-11"  data-_i="3" data-_j="11"  class=" _centered" >1.10</td><td id="_tr_493_1_1_1-12"  data-_i="3" data-_j="12"  class=" _centered" >2.20</td><td id="_tr_493_1_1_1-13"  data-_i="3" data-_j="13"  class=" _centered" >58.24</td></tr>
+<tr class="_tr_493_1_1_1"  id="_tr_493_1_1_1_1"  ondblclick="_action_194(this,4,-1, 'topo/run_0_miriel006.formation.cluster_72161_72161.html');"  style="cursor:pointer;"><td id="_tr_493_1_1_1_1-1"  data-_i="4" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72161</td><td id="_tr_493_1_1_1_1-2"  data-_i="4" data-_j="2"  class=" _centered" >0.10</td><td id="_tr_493_1_1_1_1-3"  data-_i="4" data-_j="3"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_1-4"  data-_i="4" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_1-5"  data-_i="4" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_1-6"  data-_i="4" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_1-7"  data-_i="4" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_1-8"  data-_i="4" data-_j="8"  class=" _centered" >35.00</td><td id="_tr_493_1_1_1_1-9"  data-_i="4" data-_j="9"  class=" _centered" >5.00</td><td id="_tr_493_1_1_1_1-10"  data-_i="4" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_1-11"  data-_i="4" data-_j="11"  class=" _centered" >5.00</td><td id="_tr_493_1_1_1_1-12"  data-_i="4" data-_j="12"  class=" _centered" >10.00</td><td id="_tr_493_1_1_1_1-13"  data-_i="4" data-_j="13"  class=" _centered" >45.00</td></tr>
+<tr class="_tr_493_1_1_1"  id="_tr_493_1_1_1_2"  ondblclick="_action_194(this,5,-1, 'topo/run_0_miriel006.formation.cluster_72161_72187.html');"  style="cursor:pointer;"><td id="_tr_493_1_1_1_2-1"  data-_i="5" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72187</td><td id="_tr_493_1_1_1_2-2"  data-_i="5" data-_j="2"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_2-3"  data-_i="5" data-_j="3"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_2-4"  data-_i="5" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_2-5"  data-_i="5" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_2-6"  data-_i="5" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_2-7"  data-_i="5" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_2-8"  data-_i="5" data-_j="8"  class=" _centered" >100.00</td><td id="_tr_493_1_1_1_2-9"  data-_i="5" data-_j="9"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_2-10"  data-_i="5" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_2-11"  data-_i="5" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_2-12"  data-_i="5" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_2-13"  data-_i="5" data-_j="13"  class=" _centered" >0.00</td></tr>
+<tr class="_tr_493_1_1_1"  id="_tr_493_1_1_1_3"  ondblclick="_action_194(this,6,-1, 'topo/run_0_miriel006.formation.cluster_72161_72188.html');"  style="cursor:pointer;"><td id="_tr_493_1_1_1_3-1"  data-_i="6" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72188</td><td id="_tr_493_1_1_1_3-2"  data-_i="6" data-_j="2"  class=" _centered" >0.04</td><td id="_tr_493_1_1_1_3-3"  data-_i="6" data-_j="3"  class=" _centered" >14.29</td><td id="_tr_493_1_1_1_3-4"  data-_i="6" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_3-5"  data-_i="6" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_3-6"  data-_i="6" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_3-7"  data-_i="6" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_3-8"  data-_i="6" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_3-9"  data-_i="6" data-_j="9"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_3-10"  data-_i="6" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_3-11"  data-_i="6" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_3-12"  data-_i="6" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_3-13"  data-_i="6" data-_j="13"  class=" _centered" >85.71</td></tr>
+<tr class="_tr_493_1_1_1"  id="_tr_493_1_1_1_4"  ondblclick="_action_194(this,7,-1, 'topo/run_0_miriel006.formation.cluster_72161_72189.html');"  style="cursor:pointer;"><td id="_tr_493_1_1_1_4-1"  data-_i="7" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72189</td><td id="_tr_493_1_1_1_4-2"  data-_i="7" data-_j="2"  class=" _centered" >0.04</td><td id="_tr_493_1_1_1_4-3"  data-_i="7" data-_j="3"  class=" _centered" >14.29</td><td id="_tr_493_1_1_1_4-4"  data-_i="7" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_4-5"  data-_i="7" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_4-6"  data-_i="7" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_4-7"  data-_i="7" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_4-8"  data-_i="7" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_4-9"  data-_i="7" data-_j="9"  class=" _centered" >14.29</td><td id="_tr_493_1_1_1_4-10"  data-_i="7" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_4-11"  data-_i="7" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_4-12"  data-_i="7" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_4-13"  data-_i="7" data-_j="13"  class=" _centered" >71.43</td></tr>
+<tr class="_tr_493_1_1_1"  id="_tr_493_1_1_1_5"  ondblclick="_action_194(this,8,-1, 'topo/run_0_miriel006.formation.cluster_72161_72190.html');"  style="cursor:pointer;"><td id="_tr_493_1_1_1_5-1"  data-_i="8" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72190</td><td id="_tr_493_1_1_1_5-2"  data-_i="8" data-_j="2"  class=" _centered" >0.04</td><td id="_tr_493_1_1_1_5-3"  data-_i="8" data-_j="3"  class=" _centered" >14.29</td><td id="_tr_493_1_1_1_5-4"  data-_i="8" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_5-5"  data-_i="8" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_5-6"  data-_i="8" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_5-7"  data-_i="8" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_5-8"  data-_i="8" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_5-9"  data-_i="8" data-_j="9"  class=" _centered" >28.57</td><td id="_tr_493_1_1_1_5-10"  data-_i="8" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_5-11"  data-_i="8" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_5-12"  data-_i="8" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_5-13"  data-_i="8" data-_j="13"  class=" _centered" >57.14</td></tr>
+<tr class="_tr_493_1_1_1"  id="_tr_493_1_1_1_6"  ondblclick="_action_194(this,9,-1, 'topo/run_0_miriel006.formation.cluster_72161_72191.html');"  style="cursor:pointer;"><td id="_tr_493_1_1_1_6-1"  data-_i="9" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72191</td><td id="_tr_493_1_1_1_6-2"  data-_i="9" data-_j="2"  class=" _centered" >0.04</td><td id="_tr_493_1_1_1_6-3"  data-_i="9" data-_j="3"  class=" _centered" >28.57</td><td id="_tr_493_1_1_1_6-4"  data-_i="9" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_6-5"  data-_i="9" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_6-6"  data-_i="9" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_6-7"  data-_i="9" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_6-8"  data-_i="9" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_6-9"  data-_i="9" data-_j="9"  class=" _centered" >14.29</td><td id="_tr_493_1_1_1_6-10"  data-_i="9" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_6-11"  data-_i="9" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_6-12"  data-_i="9" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_6-13"  data-_i="9" data-_j="13"  class=" _centered" >57.14</td></tr>
+<tr class="_tr_493_1_1_1"  id="_tr_493_1_1_1_7"  ondblclick="_action_194(this,10,-1, 'topo/run_0_miriel006.formation.cluster_72161_72192.html');"  style="cursor:pointer;"><td id="_tr_493_1_1_1_7-1"  data-_i="10" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72192</td><td id="_tr_493_1_1_1_7-2"  data-_i="10" data-_j="2"  class=" _centered" >0.04</td><td id="_tr_493_1_1_1_7-3"  data-_i="10" data-_j="3"  class=" _centered" >57.14</td><td id="_tr_493_1_1_1_7-4"  data-_i="10" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_7-5"  data-_i="10" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_7-6"  data-_i="10" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_7-7"  data-_i="10" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_7-8"  data-_i="10" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_7-9"  data-_i="10" data-_j="9"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_7-10"  data-_i="10" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_7-11"  data-_i="10" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_7-12"  data-_i="10" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_7-13"  data-_i="10" data-_j="13"  class=" _centered" >42.86</td></tr>
+<tr class="_tr_493_1_1_1"  id="_tr_493_1_1_1_8"  ondblclick="_action_194(this,11,-1, 'topo/run_0_miriel006.formation.cluster_72161_72193.html');"  style="cursor:pointer;"><td id="_tr_493_1_1_1_8-1"  data-_i="11" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72193</td><td id="_tr_493_1_1_1_8-2"  data-_i="11" data-_j="2"  class=" _centered" >0.04</td><td id="_tr_493_1_1_1_8-3"  data-_i="11" data-_j="3"  class=" _centered" >42.86</td><td id="_tr_493_1_1_1_8-4"  data-_i="11" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_8-5"  data-_i="11" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_8-6"  data-_i="11" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_8-7"  data-_i="11" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_8-8"  data-_i="11" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_8-9"  data-_i="11" data-_j="9"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_8-10"  data-_i="11" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_8-11"  data-_i="11" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_8-12"  data-_i="11" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_8-13"  data-_i="11" data-_j="13"  class=" _centered" >57.14</td></tr>
+<tr class="_tr_493_1_1_1"  id="_tr_493_1_1_1_9"  ondblclick="_action_194(this,12,-1, 'topo/run_0_miriel006.formation.cluster_72161_72194.html');"  style="cursor:pointer;"><td id="_tr_493_1_1_1_9-1"  data-_i="12" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72194</td><td id="_tr_493_1_1_1_9-2"  data-_i="12" data-_j="2"  class=" _centered" >0.04</td><td id="_tr_493_1_1_1_9-3"  data-_i="12" data-_j="3"  class=" _centered" >28.57</td><td id="_tr_493_1_1_1_9-4"  data-_i="12" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_9-5"  data-_i="12" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_9-6"  data-_i="12" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_9-7"  data-_i="12" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_9-8"  data-_i="12" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_9-9"  data-_i="12" data-_j="9"  class=" _centered" >28.57</td><td id="_tr_493_1_1_1_9-10"  data-_i="12" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_9-11"  data-_i="12" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_9-12"  data-_i="12" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_9-13"  data-_i="12" data-_j="13"  class=" _centered" >42.86</td></tr>
+<tr class="_tr_493_1_1_1"  id="_tr_493_1_1_1_10"  ondblclick="_action_194(this,13,-1, 'topo/run_0_miriel006.formation.cluster_72161_72195.html');"  style="cursor:pointer;"><td id="_tr_493_1_1_1_10-1"  data-_i="13" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72195</td><td id="_tr_493_1_1_1_10-2"  data-_i="13" data-_j="2"  class=" _centered" >0.04</td><td id="_tr_493_1_1_1_10-3"  data-_i="13" data-_j="3"  class=" _centered" >28.57</td><td id="_tr_493_1_1_1_10-4"  data-_i="13" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_10-5"  data-_i="13" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_10-6"  data-_i="13" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_10-7"  data-_i="13" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_10-8"  data-_i="13" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_10-9"  data-_i="13" data-_j="9"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_10-10"  data-_i="13" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_10-11"  data-_i="13" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_10-12"  data-_i="13" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_10-13"  data-_i="13" data-_j="13"  class=" _centered" >71.43</td></tr>
+<tr class="_tr_493_1_1_1"  id="_tr_493_1_1_1_11"  ondblclick="_action_194(this,14,-1, 'topo/run_0_miriel006.formation.cluster_72161_72196.html');"  style="cursor:pointer;"><td id="_tr_493_1_1_1_11-1"  data-_i="14" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72196</td><td id="_tr_493_1_1_1_11-2"  data-_i="14" data-_j="2"  class=" _centered" >0.04</td><td id="_tr_493_1_1_1_11-3"  data-_i="14" data-_j="3"  class=" _centered" >42.86</td><td id="_tr_493_1_1_1_11-4"  data-_i="14" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_11-5"  data-_i="14" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_11-6"  data-_i="14" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_11-7"  data-_i="14" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_11-8"  data-_i="14" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_11-9"  data-_i="14" data-_j="9"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_11-10"  data-_i="14" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_11-11"  data-_i="14" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_11-12"  data-_i="14" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_11-13"  data-_i="14" data-_j="13"  class=" _centered" >57.14</td></tr>
+<tr class="_tr_493_1_1_1"  id="_tr_493_1_1_1_12"  ondblclick="_action_194(this,15,-1, 'topo/run_0_miriel006.formation.cluster_72161_72197.html');"  style="cursor:pointer;"><td id="_tr_493_1_1_1_12-1"  data-_i="15" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72197</td><td id="_tr_493_1_1_1_12-2"  data-_i="15" data-_j="2"  class=" _centered" >0.04</td><td id="_tr_493_1_1_1_12-3"  data-_i="15" data-_j="3"  class=" _centered" >14.29</td><td id="_tr_493_1_1_1_12-4"  data-_i="15" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_12-5"  data-_i="15" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_12-6"  data-_i="15" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_12-7"  data-_i="15" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_12-8"  data-_i="15" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_12-9"  data-_i="15" data-_j="9"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_12-10"  data-_i="15" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_12-11"  data-_i="15" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_12-12"  data-_i="15" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_1_1_1_12-13"  data-_i="15" data-_j="13"  class=" _centered" >85.71</td></tr>
+<tr class="_outer_row"  id="_tr_493_2" ><td id="_tr_493_2-1"  data-_i="16" data-_j="1"  class=" _left" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BC;</span>results/starpu_1024<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_493_2-2"  data-_i="16" data-_j="2"  class=" _centered" >0.12</td><td id="_tr_493_2-3"  data-_i="16" data-_j="3"  class=" _centered" >20.51</td><td id="_tr_493_2-4"  data-_i="16" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_2-5"  data-_i="16" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_2-6"  data-_i="16" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_2-7"  data-_i="16" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_2-8"  data-_i="16" data-_j="8"  class=" _centered" >15.38</td><td id="_tr_493_2-9"  data-_i="16" data-_j="9"  class=" _centered" >2.56</td><td id="_tr_493_2-10"  data-_i="16" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_2-11"  data-_i="16" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_2-12"  data-_i="16" data-_j="12"  class=" _centered" >7.69</td><td id="_tr_493_2-13"  data-_i="16" data-_j="13"  class=" _centered" >53.85</td></tr>
+<tr class="_tr_493_2"  id="_tr_493_2_1" ><td id="_tr_493_2_1-1"  data-_i="17" data-_j="1"  class=" _left" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:15px;cursor:pointer;" >&#x25BC;</span>Node miriel006.formation.cluster<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_493_2_1-2"  data-_i="17" data-_j="2"  class=" _centered" >0.12</td><td id="_tr_493_2_1-3"  data-_i="17" data-_j="3"  class=" _centered" >20.51</td><td id="_tr_493_2_1-4"  data-_i="17" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_2_1-5"  data-_i="17" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_2_1-6"  data-_i="17" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_2_1-7"  data-_i="17" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_2_1-8"  data-_i="17" data-_j="8"  class=" _centered" >15.38</td><td id="_tr_493_2_1-9"  data-_i="17" data-_j="9"  class=" _centered" >2.56</td><td id="_tr_493_2_1-10"  data-_i="17" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_2_1-11"  data-_i="17" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_2_1-12"  data-_i="17" data-_j="12"  class=" _centered" >7.69</td><td id="_tr_493_2_1-13"  data-_i="17" data-_j="13"  class=" _centered" >53.85</td></tr>
+<tr class="_tr_493_2_1"  id="_tr_493_2_1_1" ><td id="_tr_493_2_1_1-1"  data-_i="18" data-_j="1"  class=" _left" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:30px;cursor:pointer;" >&#x25BC;</span>Process 72286<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_493_2_1_1-2"  data-_i="18" data-_j="2"  class=" _centered" >0.12</td><td id="_tr_493_2_1_1-3"  data-_i="18" data-_j="3"  class=" _centered" >20.51</td><td id="_tr_493_2_1_1-4"  data-_i="18" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1-5"  data-_i="18" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1-6"  data-_i="18" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1-7"  data-_i="18" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1-8"  data-_i="18" data-_j="8"  class=" _centered" >15.38</td><td id="_tr_493_2_1_1-9"  data-_i="18" data-_j="9"  class=" _centered" >2.56</td><td id="_tr_493_2_1_1-10"  data-_i="18" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1-11"  data-_i="18" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1-12"  data-_i="18" data-_j="12"  class=" _centered" >7.69</td><td id="_tr_493_2_1_1-13"  data-_i="18" data-_j="13"  class=" _centered" >53.85</td></tr>
+<tr class="_tr_493_2_1_1"  id="_tr_493_2_1_1_1"  ondblclick="_action_194(this,19,-1, 'topo/run_1_miriel006.formation.cluster_72286_72286.html');"  style="cursor:pointer;"><td id="_tr_493_2_1_1_1-1"  data-_i="19" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72286</td><td id="_tr_493_2_1_1_1-2"  data-_i="19" data-_j="2"  class=" _centered" >0.12</td><td id="_tr_493_2_1_1_1-3"  data-_i="19" data-_j="3"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1_1-4"  data-_i="19" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1_1-5"  data-_i="19" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1_1-6"  data-_i="19" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1_1-7"  data-_i="19" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1_1-8"  data-_i="19" data-_j="8"  class=" _centered" >26.09</td><td id="_tr_493_2_1_1_1-9"  data-_i="19" data-_j="9"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1_1-10"  data-_i="19" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1_1-11"  data-_i="19" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1_1-12"  data-_i="19" data-_j="12"  class=" _centered" >13.04</td><td id="_tr_493_2_1_1_1-13"  data-_i="19" data-_j="13"  class=" _centered" >60.87</td></tr>
+<tr class="_tr_493_2_1_1"  id="_tr_493_2_1_1_2"  ondblclick="_action_194(this,20,-1, 'topo/run_1_miriel006.formation.cluster_72286_72322.html');"  style="cursor:pointer;"><td id="_tr_493_2_1_1_2-1"  data-_i="20" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72322</td><td id="_tr_493_2_1_1_2-2"  data-_i="20" data-_j="2"  class=" _centered" >0.08</td><td id="_tr_493_2_1_1_2-3"  data-_i="20" data-_j="3"  class=" _centered" >50.00</td><td id="_tr_493_2_1_1_2-4"  data-_i="20" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1_2-5"  data-_i="20" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1_2-6"  data-_i="20" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1_2-7"  data-_i="20" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1_2-8"  data-_i="20" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1_2-9"  data-_i="20" data-_j="9"  class=" _centered" >6.25</td><td id="_tr_493_2_1_1_2-10"  data-_i="20" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1_2-11"  data-_i="20" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1_2-12"  data-_i="20" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_2_1_1_2-13"  data-_i="20" data-_j="13"  class=" _centered" >43.75</td></tr>
+<tr class="_outer_row"  id="_tr_493_3" ><td id="_tr_493_3-1"  data-_i="21" data-_j="1"  class=" _left" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BC;</span>results/starpu_4096<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_493_3-2"  data-_i="21" data-_j="2"  class=" _centered" >1.29</td><td id="_tr_493_3-3"  data-_i="21" data-_j="3"  class=" _centered" >63.53</td><td id="_tr_493_3-4"  data-_i="21" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_3-5"  data-_i="21" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_3-6"  data-_i="21" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_3-7"  data-_i="21" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_3-8"  data-_i="21" data-_j="8"  class=" _centered" >0.79</td><td id="_tr_493_3-9"  data-_i="21" data-_j="9"  class=" _centered" >6.91</td><td id="_tr_493_3-10"  data-_i="21" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_3-11"  data-_i="21" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_3-12"  data-_i="21" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_3-13"  data-_i="21" data-_j="13"  class=" _centered" >28.77</td></tr>
+<tr class="_tr_493_3"  id="_tr_493_3_1" ><td id="_tr_493_3_1-1"  data-_i="22" data-_j="1"  class=" _left" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:15px;cursor:pointer;" >&#x25BC;</span>Node miriel006.formation.cluster<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_493_3_1-2"  data-_i="22" data-_j="2"  class=" _centered" >1.29</td><td id="_tr_493_3_1-3"  data-_i="22" data-_j="3"  class=" _centered" >63.53</td><td id="_tr_493_3_1-4"  data-_i="22" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_3_1-5"  data-_i="22" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_3_1-6"  data-_i="22" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_3_1-7"  data-_i="22" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_3_1-8"  data-_i="22" data-_j="8"  class=" _centered" >0.79</td><td id="_tr_493_3_1-9"  data-_i="22" data-_j="9"  class=" _centered" >6.91</td><td id="_tr_493_3_1-10"  data-_i="22" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_3_1-11"  data-_i="22" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_3_1-12"  data-_i="22" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_3_1-13"  data-_i="22" data-_j="13"  class=" _centered" >28.77</td></tr>
+<tr class="_tr_493_3_1"  id="_tr_493_3_1_1" ><td id="_tr_493_3_1_1-1"  data-_i="23" data-_j="1"  class=" _left" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:30px;cursor:pointer;" >&#x25BC;</span>Process 72403<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_493_3_1_1-2"  data-_i="23" data-_j="2"  class=" _centered" >1.29</td><td id="_tr_493_3_1_1-3"  data-_i="23" data-_j="3"  class=" _centered" >63.53</td><td id="_tr_493_3_1_1-4"  data-_i="23" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1-5"  data-_i="23" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1-6"  data-_i="23" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1-7"  data-_i="23" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1-8"  data-_i="23" data-_j="8"  class=" _centered" >0.79</td><td id="_tr_493_3_1_1-9"  data-_i="23" data-_j="9"  class=" _centered" >6.91</td><td id="_tr_493_3_1_1-10"  data-_i="23" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1-11"  data-_i="23" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1-12"  data-_i="23" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1-13"  data-_i="23" data-_j="13"  class=" _centered" >28.77</td></tr>
+<tr class="_tr_493_3_1_1"  id="_tr_493_3_1_1_1"  ondblclick="_action_194(this,24,-1, 'topo/run_2_miriel006.formation.cluster_72403_72403.html');"  style="cursor:pointer;"><td id="_tr_493_3_1_1_1-1"  data-_i="24" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72403</td><td id="_tr_493_3_1_1_1-2"  data-_i="24" data-_j="2"  class=" _centered" >0.44</td><td id="_tr_493_3_1_1_1-3"  data-_i="24" data-_j="3"  class=" _centered" >4.55</td><td id="_tr_493_3_1_1_1-4"  data-_i="24" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_1-5"  data-_i="24" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_1-6"  data-_i="24" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_1-7"  data-_i="24" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_1-8"  data-_i="24" data-_j="8"  class=" _centered" >15.91</td><td id="_tr_493_3_1_1_1-9"  data-_i="24" data-_j="9"  class=" _centered" >3.41</td><td id="_tr_493_3_1_1_1-10"  data-_i="24" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_1-11"  data-_i="24" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_1-12"  data-_i="24" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_1-13"  data-_i="24" data-_j="13"  class=" _centered" >76.14</td></tr>
+<tr class="_tr_493_3_1_1"  id="_tr_493_3_1_1_2"  ondblclick="_action_194(this,25,-1, 'topo/run_2_miriel006.formation.cluster_72403_72428.html');"  style="cursor:pointer;"><td id="_tr_493_3_1_1_2-1"  data-_i="25" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72428</td><td id="_tr_493_3_1_1_2-2"  data-_i="25" data-_j="2"  class=" _centered" >1.29</td><td id="_tr_493_3_1_1_2-3"  data-_i="25" data-_j="3"  class=" _centered" >64.59</td><td id="_tr_493_3_1_1_2-4"  data-_i="25" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_2-5"  data-_i="25" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_2-6"  data-_i="25" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_2-7"  data-_i="25" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_2-8"  data-_i="25" data-_j="8"  class=" _centered" >0.78</td><td id="_tr_493_3_1_1_2-9"  data-_i="25" data-_j="9"  class=" _centered" >5.84</td><td id="_tr_493_3_1_1_2-10"  data-_i="25" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_2-11"  data-_i="25" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_2-12"  data-_i="25" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_2-13"  data-_i="25" data-_j="13"  class=" _centered" >28.79</td></tr>
+<tr class="_tr_493_3_1_1"  id="_tr_493_3_1_1_3"  ondblclick="_action_194(this,26,-1, 'topo/run_2_miriel006.formation.cluster_72403_72428.html?origin=miriel006.formation.cluster_72403_72429');"  style="cursor:pointer;"><td id="_tr_493_3_1_1_3-1"  data-_i="26" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72429</td><td id="_tr_493_3_1_1_3-2"  data-_i="26" data-_j="2"  class=" _centered" >1.28</td><td id="_tr_493_3_1_1_3-3"  data-_i="26" data-_j="3"  class=" _centered" >63.81</td><td id="_tr_493_3_1_1_3-4"  data-_i="26" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_3-5"  data-_i="26" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_3-6"  data-_i="26" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_3-7"  data-_i="26" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_3-8"  data-_i="26" data-_j="8"  class=" _centered" >0.39</td><td id="_tr_493_3_1_1_3-9"  data-_i="26" data-_j="9"  class=" _centered" >8.95</td><td id="_tr_493_3_1_1_3-10"  data-_i="26" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_3-11"  data-_i="26" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_3-12"  data-_i="26" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_3-13"  data-_i="26" data-_j="13"  class=" _centered" >26.85</td></tr>
+<tr class="_tr_493_3_1_1"  id="_tr_493_3_1_1_4"  ondblclick="_action_194(this,27,-1, 'topo/run_2_miriel006.formation.cluster_72403_72430.html');"  style="cursor:pointer;"><td id="_tr_493_3_1_1_4-1"  data-_i="27" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72430</td><td id="_tr_493_3_1_1_4-2"  data-_i="27" data-_j="2"  class=" _centered" >1.28</td><td id="_tr_493_3_1_1_4-3"  data-_i="27" data-_j="3"  class=" _centered" >66.15</td><td id="_tr_493_3_1_1_4-4"  data-_i="27" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_4-5"  data-_i="27" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_4-6"  data-_i="27" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_4-7"  data-_i="27" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_4-8"  data-_i="27" data-_j="8"  class=" _centered" >0.39</td><td id="_tr_493_3_1_1_4-9"  data-_i="27" data-_j="9"  class=" _centered" >7.00</td><td id="_tr_493_3_1_1_4-10"  data-_i="27" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_4-11"  data-_i="27" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_4-12"  data-_i="27" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_4-13"  data-_i="27" data-_j="13"  class=" _centered" >26.46</td></tr>
+<tr class="_tr_493_3_1_1"  id="_tr_493_3_1_1_5"  ondblclick="_action_194(this,28,-1, 'topo/run_2_miriel006.formation.cluster_72403_72428.html?origin=miriel006.formation.cluster_72403_72431');"  style="cursor:pointer;"><td id="_tr_493_3_1_1_5-1"  data-_i="28" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72431</td><td id="_tr_493_3_1_1_5-2"  data-_i="28" data-_j="2"  class=" _centered" >1.28</td><td id="_tr_493_3_1_1_5-3"  data-_i="28" data-_j="3"  class=" _centered" >64.59</td><td id="_tr_493_3_1_1_5-4"  data-_i="28" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_5-5"  data-_i="28" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_5-6"  data-_i="28" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_5-7"  data-_i="28" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_5-8"  data-_i="28" data-_j="8"  class=" _centered" >0.78</td><td id="_tr_493_3_1_1_5-9"  data-_i="28" data-_j="9"  class=" _centered" >7.00</td><td id="_tr_493_3_1_1_5-10"  data-_i="28" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_5-11"  data-_i="28" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_5-12"  data-_i="28" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_5-13"  data-_i="28" data-_j="13"  class=" _centered" >27.63</td></tr>
+<tr class="_tr_493_3_1_1"  id="_tr_493_3_1_1_6"  ondblclick="_action_194(this,29,-1, 'topo/run_2_miriel006.formation.cluster_72403_72428.html?origin=miriel006.formation.cluster_72403_72432');"  style="cursor:pointer;"><td id="_tr_493_3_1_1_6-1"  data-_i="29" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72432</td><td id="_tr_493_3_1_1_6-2"  data-_i="29" data-_j="2"  class=" _centered" >1.28</td><td id="_tr_493_3_1_1_6-3"  data-_i="29" data-_j="3"  class=" _centered" >64.59</td><td id="_tr_493_3_1_1_6-4"  data-_i="29" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_6-5"  data-_i="29" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_6-6"  data-_i="29" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_6-7"  data-_i="29" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_6-8"  data-_i="29" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_6-9"  data-_i="29" data-_j="9"  class=" _centered" >8.17</td><td id="_tr_493_3_1_1_6-10"  data-_i="29" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_6-11"  data-_i="29" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_6-12"  data-_i="29" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_6-13"  data-_i="29" data-_j="13"  class=" _centered" >27.24</td></tr>
+<tr class="_tr_493_3_1_1"  id="_tr_493_3_1_1_7"  ondblclick="_action_194(this,30,-1, 'topo/run_2_miriel006.formation.cluster_72403_72433.html');"  style="cursor:pointer;"><td id="_tr_493_3_1_1_7-1"  data-_i="30" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72433</td><td id="_tr_493_3_1_1_7-2"  data-_i="30" data-_j="2"  class=" _centered" >1.28</td><td id="_tr_493_3_1_1_7-3"  data-_i="30" data-_j="3"  class=" _centered" >65.37</td><td id="_tr_493_3_1_1_7-4"  data-_i="30" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_7-5"  data-_i="30" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_7-6"  data-_i="30" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_7-7"  data-_i="30" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_7-8"  data-_i="30" data-_j="8"  class=" _centered" >0.39</td><td id="_tr_493_3_1_1_7-9"  data-_i="30" data-_j="9"  class=" _centered" >5.45</td><td id="_tr_493_3_1_1_7-10"  data-_i="30" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_7-11"  data-_i="30" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_7-12"  data-_i="30" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_7-13"  data-_i="30" data-_j="13"  class=" _centered" >28.79</td></tr>
+<tr class="_tr_493_3_1_1"  id="_tr_493_3_1_1_8"  ondblclick="_action_194(this,31,-1, 'topo/run_2_miriel006.formation.cluster_72403_72430.html?origin=miriel006.formation.cluster_72403_72434');"  style="cursor:pointer;"><td id="_tr_493_3_1_1_8-1"  data-_i="31" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72434</td><td id="_tr_493_3_1_1_8-2"  data-_i="31" data-_j="2"  class=" _centered" >1.28</td><td id="_tr_493_3_1_1_8-3"  data-_i="31" data-_j="3"  class=" _centered" >66.15</td><td id="_tr_493_3_1_1_8-4"  data-_i="31" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_8-5"  data-_i="31" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_8-6"  data-_i="31" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_8-7"  data-_i="31" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_8-8"  data-_i="31" data-_j="8"  class=" _centered" >0.39</td><td id="_tr_493_3_1_1_8-9"  data-_i="31" data-_j="9"  class=" _centered" >6.61</td><td id="_tr_493_3_1_1_8-10"  data-_i="31" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_8-11"  data-_i="31" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_8-12"  data-_i="31" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_8-13"  data-_i="31" data-_j="13"  class=" _centered" >26.85</td></tr>
+<tr class="_tr_493_3_1_1"  id="_tr_493_3_1_1_9"  ondblclick="_action_194(this,32,-1, 'topo/run_2_miriel006.formation.cluster_72403_72430.html?origin=miriel006.formation.cluster_72403_72435');"  style="cursor:pointer;"><td id="_tr_493_3_1_1_9-1"  data-_i="32" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72435</td><td id="_tr_493_3_1_1_9-2"  data-_i="32" data-_j="2"  class=" _centered" >1.28</td><td id="_tr_493_3_1_1_9-3"  data-_i="32" data-_j="3"  class=" _centered" >66.41</td><td id="_tr_493_3_1_1_9-4"  data-_i="32" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_9-5"  data-_i="32" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_9-6"  data-_i="32" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_9-7"  data-_i="32" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_9-8"  data-_i="32" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_9-9"  data-_i="32" data-_j="9"  class=" _centered" >5.86</td><td id="_tr_493_3_1_1_9-10"  data-_i="32" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_9-11"  data-_i="32" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_9-12"  data-_i="32" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_9-13"  data-_i="32" data-_j="13"  class=" _centered" >27.73</td></tr>
+<tr class="_tr_493_3_1_1"  id="_tr_493_3_1_1_10"  ondblclick="_action_194(this,33,-1, 'topo/run_2_miriel006.formation.cluster_72403_72436.html');"  style="cursor:pointer;"><td id="_tr_493_3_1_1_10-1"  data-_i="33" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72436</td><td id="_tr_493_3_1_1_10-2"  data-_i="33" data-_j="2"  class=" _centered" >1.28</td><td id="_tr_493_3_1_1_10-3"  data-_i="33" data-_j="3"  class=" _centered" >65.76</td><td id="_tr_493_3_1_1_10-4"  data-_i="33" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_10-5"  data-_i="33" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_10-6"  data-_i="33" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_10-7"  data-_i="33" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_10-8"  data-_i="33" data-_j="8"  class=" _centered" >0.39</td><td id="_tr_493_3_1_1_10-9"  data-_i="33" data-_j="9"  class=" _centered" >7.78</td><td id="_tr_493_3_1_1_10-10"  data-_i="33" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_10-11"  data-_i="33" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_10-12"  data-_i="33" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_10-13"  data-_i="33" data-_j="13"  class=" _centered" >26.07</td></tr>
+<tr class="_tr_493_3_1_1"  id="_tr_493_3_1_1_11"  ondblclick="_action_194(this,34,-1, 'topo/run_2_miriel006.formation.cluster_72403_72428.html?origin=miriel006.formation.cluster_72403_72437');"  style="cursor:pointer;"><td id="_tr_493_3_1_1_11-1"  data-_i="34" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72437</td><td id="_tr_493_3_1_1_11-2"  data-_i="34" data-_j="2"  class=" _centered" >1.28</td><td id="_tr_493_3_1_1_11-3"  data-_i="34" data-_j="3"  class=" _centered" >66.15</td><td id="_tr_493_3_1_1_11-4"  data-_i="34" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_11-5"  data-_i="34" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_11-6"  data-_i="34" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_11-7"  data-_i="34" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_11-8"  data-_i="34" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_11-9"  data-_i="34" data-_j="9"  class=" _centered" >6.61</td><td id="_tr_493_3_1_1_11-10"  data-_i="34" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_11-11"  data-_i="34" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_11-12"  data-_i="34" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_11-13"  data-_i="34" data-_j="13"  class=" _centered" >27.24</td></tr>
+<tr class="_tr_493_3_1_1"  id="_tr_493_3_1_1_12"  ondblclick="_action_194(this,35,-1, 'topo/run_2_miriel006.formation.cluster_72403_72428.html?origin=miriel006.formation.cluster_72403_72438');"  style="cursor:pointer;"><td id="_tr_493_3_1_1_12-1"  data-_i="35" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72438</td><td id="_tr_493_3_1_1_12-2"  data-_i="35" data-_j="2"  class=" _centered" >1.28</td><td id="_tr_493_3_1_1_12-3"  data-_i="35" data-_j="3"  class=" _centered" >62.50</td><td id="_tr_493_3_1_1_12-4"  data-_i="35" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_12-5"  data-_i="35" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_12-6"  data-_i="35" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_12-7"  data-_i="35" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_12-8"  data-_i="35" data-_j="8"  class=" _centered" >0.39</td><td id="_tr_493_3_1_1_12-9"  data-_i="35" data-_j="9"  class=" _centered" >7.42</td><td id="_tr_493_3_1_1_12-10"  data-_i="35" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_12-11"  data-_i="35" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_12-12"  data-_i="35" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_12-13"  data-_i="35" data-_j="13"  class=" _centered" >29.69</td></tr>
+<tr class="_tr_493_3_1_1"  id="_tr_493_3_1_1_13"  ondblclick="_action_194(this,36,-1, 'topo/run_2_miriel006.formation.cluster_72403_72433.html?origin=miriel006.formation.cluster_72403_72439');"  style="cursor:pointer;"><td id="_tr_493_3_1_1_13-1"  data-_i="36" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Thread 72439</td><td id="_tr_493_3_1_1_13-2"  data-_i="36" data-_j="2"  class=" _centered" >1.28</td><td id="_tr_493_3_1_1_13-3"  data-_i="36" data-_j="3"  class=" _centered" >66.54</td><td id="_tr_493_3_1_1_13-4"  data-_i="36" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_13-5"  data-_i="36" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_13-6"  data-_i="36" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_13-7"  data-_i="36" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_13-8"  data-_i="36" data-_j="8"  class=" _centered" >0.39</td><td id="_tr_493_3_1_1_13-9"  data-_i="36" data-_j="9"  class=" _centered" >7.39</td><td id="_tr_493_3_1_1_13-10"  data-_i="36" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_13-11"  data-_i="36" data-_j="11"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_13-12"  data-_i="36" data-_j="12"  class=" _centered" >0.00</td><td id="_tr_493_3_1_1_13-13"  data-_i="36" data-_j="13"  class=" _centered" >25.68</td></tr>
+</table></div>
+</div>
+<script>
+function _action_194 (obj, i, j, p){open(""+p+"");}
+</script>
+</div><script>
+addLoadEvent(function(){
+  __disable_CSV_generator_buttons (["save_button_493"]);
+});
+</script>
+</div>
+<div id="panel_fct_tps" class="td_app_selected">
+<div><h3 class="selected_panel_h3">Detailed Function Times</h3>
+<span style="text-align:center; width:100%; display:inline-block;"><select id="select_fct_tps_run" style="cursor:pointer;" size="1" onchange="__load_fct_tps (select_fct_tps);" autocomplete="off">
+<option value="1">results/starpu_512</option>
+<option value="2">results/starpu_1024</option>
+<option value="3">results/starpu_4096</option>
+</select></span>
+<div id="__div_chart_1" style="display: none;">
+<div style="margin: 10px; overflow-x:auto; overflow-y:hidden;"><div id="MAQAO_chart_2905" style="height:500px" ></div><div style="text-align:center;"><span class="zoom_legend_block"><div class="zoom_legend_color" style="background:#333399;"></div>stencil_cpu</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="9"><div class="zoom_legend_color" style="background:#cc00cc;"></div>starpu_sched_find_al...</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="10"><div class="zoom_legend_color" style="background:#ffcc00;"></div>_starpu_driver_updat...</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="11"><div class="zoom_legend_color" style="background:#339966;"></div>_starpu_data_request...</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="12"><div class="zoom_legend_color" style="background:#80ccff;"></div>unknown_kernel_regio...</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="13"><div class="zoom_legend_color" style="background:#80ffcc;"></div>__GI___pthread_mutex...</span>
+<span class="zoom_legend_block"><div class="zoom_legend_color" style="background:#7979d2;"></div>inflateBackEnd</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="14"><div class="zoom_legend_color" style="background:#ff4dff;"></div>__GI___pthread_mutex...</span>
+<span class="zoom_legend_block"><div class="zoom_legend_color" style="background:#ffe066;"></div>gzgets</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="15"><div class="zoom_legend_color" style="background:#66cc99;"></div>starpu_data_set_wt_m...</span>
+<span class="zoom_legend_block"><div class="zoom_legend_color" style="background:#ccebff;"></div>Other Functions</span>
+</div></div>
+<script class="code">
+</script>
+</div>
+<div id="__div_chart_2" style="display: none;">
+<div style="margin: 10px; overflow-x:auto; overflow-y:hidden;"><div id="MAQAO_chart_2906" style="height:500px" ></div><div style="text-align:center;"><span class="zoom_legend_block"><div class="zoom_legend_color" style="background:#333399;"></div>stencil_cpu</span>
+<span class="zoom_legend_block"><div class="zoom_legend_color" style="background:#cc00cc;"></div>inflateBackEnd</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="16"><div class="zoom_legend_color" style="background:#ffcc00;"></div>unknown_kernel_regio...</span>
+<span class="zoom_legend_block"><div class="zoom_legend_color" style="background:#339966;"></div>__random</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="17"><div class="zoom_legend_color" style="background:#80ccff;"></div>starpu_sched_find_al...</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="18"><div class="zoom_legend_color" style="background:#80ffcc;"></div>_starpu_data_request...</span>
+<span class="zoom_legend_block"><div class="zoom_legend_color" style="background:#7979d2;"></div>__calloc</span>
+<span class="zoom_legend_block"><div class="zoom_legend_color" style="background:#ff4dff;"></div>starpu_task_finished</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="19"><div class="zoom_legend_color" style="background:#ffe066;"></div>__GI___pthread_mutex...</span>
+<span class="zoom_legend_block"><div class="zoom_legend_color" style="background:#66cc99;"></div>__GI___libc_malloc</span>
+<span class="zoom_legend_block"><div class="zoom_legend_color" style="background:#ccebff;"></div>Other Functions</span>
+</div></div>
+<script class="code">
+</script>
+</div>
+<div id="__div_chart_3" style="display: none;">
+<div style="margin: 10px; overflow-x:auto; overflow-y:hidden;"><div id="MAQAO_chart_2907" style="height:500px" ></div><div style="text-align:center;"><span class="zoom_legend_block"><div class="zoom_legend_color" style="background:#333399;"></div>stencil_cpu</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="20"><div class="zoom_legend_color" style="background:#cc00cc;"></div>_starpu_driver_updat...</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="21"><div class="zoom_legend_color" style="background:#ffcc00;"></div>_starpu_data_request...</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="22"><div class="zoom_legend_color" style="background:#339966;"></div>starpu_sched_find_al...</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="23"><div class="zoom_legend_color" style="background:#80ccff;"></div>__GI___pthread_mutex...</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="24"><div class="zoom_legend_color" style="background:#80ffcc;"></div>__GI___pthread_mutex...</span>
+<span class="zoom_legend_block"><div class="zoom_legend_color" style="background:#7979d2;"></div>__random</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="25"><div class="zoom_legend_color" style="background:#ff4dff;"></div>__GI___pthread_getsp...</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="26"><div class="zoom_legend_color" style="background:#ffe066;"></div>unknown_kernel_regio...</span>
+<span class="zoom_legend_block tooltip-maqao" title="" tooltip_id="27"><div class="zoom_legend_color" style="background:#66cc99;"></div>starpu_sched_compone...</span>
+<span class="zoom_legend_block"><div class="zoom_legend_color" style="background:#ccebff;"></div>Other Functions</span>
+</div></div>
+<script class="code">
+</script>
+</div>
+</div>
+</div>
+<div id="panel_scala_cov_cat" class="td_app_selected">
+<div><h3 class="selected_panel_h3">Scalability - Coverage per Category</h3>
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_2908"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_2908 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_2908");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "results/starpu_512", _1: 21.98, _2: 8.79, _3: 7.69, _4: 1.1, _5: 2.2, _6: 58.24, },
+      {label: "results/starpu_1024", _1: 20.51, _2: 15.38, _3: 2.56, _4: 0, _5: 7.69, _6: 53.85, },
+      {label: "results/starpu_4096", _1: 63.53, _2: 0.79, _3: 6.91, _4: 0, _5: 0, _6: 28.77, },
+    ];
+    const tooltips_label = ["results/starpu_512<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", "results/starpu_1024<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 1024 --mesh-height 1024 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", "results/starpu_4096<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", ];
+    const legend_labels = ["Binary", "System", "Pthread", "String", "Memory", "Others", ];
+    const tooltip = document.getElementById("__chartJS_tooltip");
+    new Chart(
+      document.getElementById("MAQAO_chart_2908"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Runs"}, stacked: true,},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"}, stacked: true,min: 0,max: 100,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#4bb2c5", backgroundColor: "#4bb2c5", },
+            {type: "bar", order: 2, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#839557", backgroundColor: "#839557", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#958c12", backgroundColor: "#958c12", },
+            {type: "bar", order: 2, label: legend_labels[3], data: data.map(row => row._4),borderColor: "#4b5de4", backgroundColor: "#4b5de4", },
+            {type: "bar", order: 2, label: legend_labels[4], data: data.map(row => row._5),borderColor: "#d8b83f", backgroundColor: "#d8b83f", },
+            {type: "bar", order: 2, label: legend_labels[5], data: data.map(row => row._6),borderColor: "#ff5800", backgroundColor: "#ff5800", },
+          ],
+        },
+        plugins: [{
+  id: "customHover",
+  afterEvent: (chart, event, opts) => {
+    const evt = event.event;
+    if (evt.type !== "mousemove") {
+      return;
+    }
+    const [found, label] = findLabel(getLabelHitboxes(chart.scales), evt);
+    if (found
+    &&  label.axis == "x") {
+      if (tooltips_label[label.index] == null) {
+        return ;
+      }
+      if (__chartJS_overing == false) {
+        __show_chartjs_tooltip (tooltips_label, label.index, tooltip, evt)
+        __chartJS_overing_labels = true
+      }
+    }
+    else {
+      if (__chartJS_overing == true && __chartJS_overing_labels == true) {
+        __hide_chartjs_tooltip (tooltip);
+        __chartJS_overing_labels = false
+      }
+    }
+  }
+        },],
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_2908 ();
+})();
+      </script><div id="scala_cov_cat_table">
+<div class="_accordion_box collapsed" ><h3 id="_accordion_header_1" class="_header collapsed" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25B6;</span>Detailed Coverage per Category</h3><div id="_accordion_content_1" class="_content collapsed"><div class="_div_table" id="_fixed_494" ><table class="_fixed_table" id="_fixed_table_494"><tr><th class="_freezed_row  _left _freezed_col"><span></span>Run</th><th class="_freezed_row "><span></span>Number of threads</th><th class="_freezed_row "><span></span>Binary (%)</th><th class="_freezed_row "><span></span>System (%)</th><th class="_freezed_row "><span></span>Pthread (%)</th><th class="_freezed_row "><span></span>String (%)</th><th class="_freezed_row "><span></span>Memory (%)</th><th class="_freezed_row "><span></span>Others (%)</th></tr><tr id="_tr_494_1" ><td id="_td_494_1_1"  data-_i="1" data-_j="1"  title="" tooltip_id="28" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_512</td><td id="_td_494_1_2"  data-_i="1" data-_j="2"  class=" _centered" >12</td><td id="_td_494_1_3"  data-_i="1" data-_j="3"  class=" _centered"  style="background:#B75541;" >21.98</td><td id="_td_494_1_4"  data-_i="1" data-_j="4"  class=" _centered"  style="background:#D29588;" >8.79</td><td id="_td_494_1_5"  data-_i="1" data-_j="5"  class=" _centered"  style="background:#D29588;" >7.69</td><td id="_td_494_1_6"  data-_i="1" data-_j="6"  class=" _centered"  style="background:#947FA5;" >1.1</td><td id="_td_494_1_7"  data-_i="1" data-_j="7"  class=" _centered"  style="background:#947FA5;" >2.2</td><td id="_td_494_1_8"  data-_i="1" data-_j="8"  class=" _centered"  style="background:#A52B12;" >58.24</td></tr>
+<tr id="_tr_494_2" ><td id="_td_494_2_1"  data-_i="2" data-_j="1"  title="" tooltip_id="29" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_1024</td><td id="_td_494_2_2"  data-_i="2" data-_j="2"  class=" _centered" >2</td><td id="_td_494_2_3"  data-_i="2" data-_j="3"  class=" _centered"  style="background:#B75541;" >20.51</td><td id="_td_494_2_4"  data-_i="2" data-_j="4"  class=" _centered"  style="background:#C06A59;" >15.38</td><td id="_td_494_2_5"  data-_i="2" data-_j="5"  class=" _centered"  style="background:#947FA5;" >2.56</td><td id="_td_494_2_6"  data-_i="2" data-_j="6"  class=" _centered"  style="background:#7B90C8;" >0</td><td id="_td_494_2_7"  data-_i="2" data-_j="7"  class=" _centered"  style="background:#D29588;" >7.69</td><td id="_td_494_2_8"  data-_i="2" data-_j="8"  class=" _centered"  style="background:#A52B12;" >53.85</td></tr>
+<tr id="_tr_494_3" ><td id="_td_494_3_1"  data-_i="3" data-_j="1"  title="" tooltip_id="30" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_4096</td><td id="_td_494_3_2"  data-_i="3" data-_j="2"  class=" _centered" >13</td><td id="_td_494_3_3"  data-_i="3" data-_j="3"  class=" _centered"  style="background:#A52B12;" >63.53</td><td id="_td_494_3_4"  data-_i="3" data-_j="4"  class=" _centered"  style="background:#7B90C8;" >0.79</td><td id="_td_494_3_5"  data-_i="3" data-_j="5"  class=" _centered"  style="background:#D29588;" >6.91</td><td id="_td_494_3_6"  data-_i="3" data-_j="6"  class=" _centered"  style="background:#7B90C8;" >0</td><td id="_td_494_3_7"  data-_i="3" data-_j="7"  class=" _centered"  style="background:#7B90C8;" >0</td><td id="_td_494_3_8"  data-_i="3" data-_j="8"  class=" _centered"  style="background:#B75541;" >28.77</td></tr>
+</table></div></div></div></div>
+</div>
+</div>
+<div id="panel_scala_tps_cat" class="td_app_selected">
+<div><h3 class="selected_panel_h3">Scalability - Time per Category</h3>
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_2909"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_2909 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_2909");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "results/starpu_512", _1: 0.02, _2: 0.01, _3: 0.01, _4: 0, _5: 0, _6: 0.06, },
+      {label: "results/starpu_1024", _1: 0.02, _2: 0.02, _3: 0, _4: 0, _5: 0.01, _6: 0.06, },
+      {label: "results/starpu_4096", _1: 0.82, _2: 0.01, _3: 0.09, _4: 0, _5: 0, _6: 0.37, },
+    ];
+    const tooltips_label = ["results/starpu_512<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", "results/starpu_1024<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 1024 --mesh-height 1024 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", "results/starpu_4096<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", ];
+    const legend_labels = ["Binary", "System", "Pthread", "String", "Memory", "Others", ];
+    const tooltip = document.getElementById("__chartJS_tooltip");
+    new Chart(
+      document.getElementById("MAQAO_chart_2909"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Runs"}, stacked: true,},
+            y: {type: y_type, title: {display: true, text: "Time (s) (lower is better)"}, stacked: true,min: 0,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#4bb2c5", backgroundColor: "#4bb2c5", },
+            {type: "bar", order: 2, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#839557", backgroundColor: "#839557", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#958c12", backgroundColor: "#958c12", },
+            {type: "bar", order: 2, label: legend_labels[3], data: data.map(row => row._4),borderColor: "#4b5de4", backgroundColor: "#4b5de4", },
+            {type: "bar", order: 2, label: legend_labels[4], data: data.map(row => row._5),borderColor: "#d8b83f", backgroundColor: "#d8b83f", },
+            {type: "bar", order: 2, label: legend_labels[5], data: data.map(row => row._6),borderColor: "#ff5800", backgroundColor: "#ff5800", },
+          ],
+        },
+        plugins: [{
+  id: "customHover",
+  afterEvent: (chart, event, opts) => {
+    const evt = event.event;
+    if (evt.type !== "mousemove") {
+      return;
+    }
+    const [found, label] = findLabel(getLabelHitboxes(chart.scales), evt);
+    if (found
+    &&  label.axis == "x") {
+      if (tooltips_label[label.index] == null) {
+        return ;
+      }
+      if (__chartJS_overing == false) {
+        __show_chartjs_tooltip (tooltips_label, label.index, tooltip, evt)
+        __chartJS_overing_labels = true
+      }
+    }
+    else {
+      if (__chartJS_overing == true && __chartJS_overing_labels == true) {
+        __hide_chartjs_tooltip (tooltip);
+        __chartJS_overing_labels = false
+      }
+    }
+  }
+        },],
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_2909 ();
+})();
+      </script><div id="scala_tps_cat_table">
+<div class="_accordion_box collapsed" ><h3 id="_accordion_header_2" class="_header collapsed" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25B6;</span>Detailed Time per Category</h3><div id="_accordion_content_2" class="_content collapsed"><div class="_div_table" id="_fixed_495" ><table class="_fixed_table" id="_fixed_table_495"><tr><th class="_freezed_row  _left _freezed_col"><span></span>Run</th><th class="_freezed_row "><span></span>Number of threads</th><th class="_freezed_row "><span></span>Total Time (s)</th><th class="_freezed_row "><span></span>Binary (s)</th><th class="_freezed_row "><span></span>System (s)</th><th class="_freezed_row "><span></span>Pthread (s)</th><th class="_freezed_row "><span></span>Others (s)</th></tr><tr id="_tr_495_1" ><td id="_td_495_1_1"  data-_i="1" data-_j="1"  title="" tooltip_id="31" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_512</td><td id="_td_495_1_2"  data-_i="1" data-_j="2"  class=" _centered" >12</td><td id="_td_495_1_3"  data-_i="1" data-_j="3"  class=" _centered" >0.1</td><td id="_td_495_1_4"  data-_i="1" data-_j="4"  class=" _centered" >0.02</td><td id="_td_495_1_5"  data-_i="1" data-_j="5"  class=" _centered" >0.01</td><td id="_td_495_1_6"  data-_i="1" data-_j="6"  class=" _centered" >0.01</td><td id="_td_495_1_7"  data-_i="1" data-_j="7"  class=" _centered" >0.06</td></tr>
+<tr id="_tr_495_2" ><td id="_td_495_2_1"  data-_i="2" data-_j="1"  title="" tooltip_id="32" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_1024</td><td id="_td_495_2_2"  data-_i="2" data-_j="2"  class=" _centered" >2</td><td id="_td_495_2_3"  data-_i="2" data-_j="3"  class=" _centered" >0.12</td><td id="_td_495_2_4"  data-_i="2" data-_j="4"  class=" _centered" >0.02</td><td id="_td_495_2_5"  data-_i="2" data-_j="5"  class=" _centered" >0.02</td><td id="_td_495_2_6"  data-_i="2" data-_j="6"  class=" _centered" >0</td><td id="_td_495_2_7"  data-_i="2" data-_j="7"  class=" _centered" >0.06</td></tr>
+<tr id="_tr_495_3" ><td id="_td_495_3_1"  data-_i="3" data-_j="1"  title="" tooltip_id="33" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_4096</td><td id="_td_495_3_2"  data-_i="3" data-_j="2"  class=" _centered" >13</td><td id="_td_495_3_3"  data-_i="3" data-_j="3"  class=" _centered" >1.29</td><td id="_td_495_3_4"  data-_i="3" data-_j="4"  class=" _centered" >0.82</td><td id="_td_495_3_5"  data-_i="3" data-_j="5"  class=" _centered" >0.01</td><td id="_td_495_3_6"  data-_i="3" data-_j="6"  class=" _centered" >0.09</td><td id="_td_495_3_7"  data-_i="3" data-_j="7"  class=" _centered" >0.37</td></tr>
+</table></div></div></div></div>
+</div>
+</div>
+<div id="panel_scala_eff" class="td_app_selected">
+<div><h3 class="selected_panel_h3">Scalability - Efficiency</h3>
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_2910"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_2910 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_2910");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "results/starpu_512", _1: 1, },
+      {label: "results/starpu_1024", _1: 4.41, },
+      {label: "results/starpu_4096", _1: 0.08, },
+    ];
+    const tooltips_label = ["results/starpu_512<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", "results/starpu_1024<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 1024 --mesh-height 1024 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", "results/starpu_4096<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", ];
+    const legend_labels = ["Efficiency", ];
+    const tooltip = document.getElementById("__chartJS_tooltip");
+    new Chart(
+      document.getElementById("MAQAO_chart_2910"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Run"},},
+            y: {type: y_type, title: {display: true, text: "Efficiency (higher is better)"},min: 0,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#4bb2c5", backgroundColor: "#4bb2c5", },
+          ],
+        },
+        plugins: [{
+  id: "customHover",
+  afterEvent: (chart, event, opts) => {
+    const evt = event.event;
+    if (evt.type !== "mousemove") {
+      return;
+    }
+    const [found, label] = findLabel(getLabelHitboxes(chart.scales), evt);
+    if (found
+    &&  label.axis == "x") {
+      if (tooltips_label[label.index] == null) {
+        return ;
+      }
+      if (__chartJS_overing == false) {
+        __show_chartjs_tooltip (tooltips_label, label.index, tooltip, evt)
+        __chartJS_overing_labels = true
+      }
+    }
+    else {
+      if (__chartJS_overing == true && __chartJS_overing_labels == true) {
+        __hide_chartjs_tooltip (tooltip);
+        __chartJS_overing_labels = false
+      }
+    }
+  }
+        },],
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_2910 ();
+})();
+      </script><div id="scala_eff_table">
+<div class="_accordion_box collapsed" ><h3 id="_accordion_header_3" class="_header collapsed" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25B6;</span>Detailed Efficiency</h3><div id="_accordion_content_3" class="_content collapsed"><div class="_div_table" id="_fixed_496" ><table class="_fixed_table" id="_fixed_table_496"><tr><th class="_freezed_row  _left _freezed_col"><span></span>Run</th><th class="_freezed_row "><span></span>Number of observed threads</th><th class="_freezed_row "><span></span>Efficiency (ideal is 1)</th></tr><tr id="_tr_496_1" ><td id="_td_496_1_1"  data-_i="1" data-_j="1"  title="" tooltip_id="34" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_512</td><td id="_td_496_1_2"  data-_i="1" data-_j="2"  class=" _centered" >12</td><td id="_td_496_1_3"  data-_i="1" data-_j="3"  class=" _centered"  style="background:#579619;" >1</td></tr>
+<tr id="_tr_496_2" ><td id="_td_496_2_1"  data-_i="2" data-_j="1"  title="" tooltip_id="35" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_1024</td><td id="_td_496_2_2"  data-_i="2" data-_j="2"  class=" _centered" >2</td><td id="_td_496_2_3"  data-_i="2" data-_j="3"  class=" _centered"  style="background:#458B00;" >4.41</td></tr>
+<tr id="_tr_496_3" ><td id="_td_496_3_1"  data-_i="3" data-_j="1"  title="" tooltip_id="36" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_4096</td><td id="_td_496_3_2"  data-_i="3" data-_j="2"  class=" _centered" >13</td><td id="_td_496_3_3"  data-_i="3" data-_j="3"  class=" _centered"  style="background:#A52B12;" >0.08</td></tr>
+</table></div></div></div></div>
+</div>
+</div>
+<div id="panel_fct_prof" class="td_app_selected">
+<div><h3 class="selected_panel_h3">Function Based Profile<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="37"></span></h3>
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_2911"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_2911 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_2911");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "> 8%", _1: 59.34, _2: 71.79, _3: 74.38, _4: 59.34, _5: 71.79, _6: 74.38, },
+      {label: "4% to 8%", _1: 10.99, _2: 5.13, _3: 11.04, _4: 70.33, _5: 76.92, _6: 85.43, },
+      {label: "2% to 4%", _1: 8.79, _2: 23.08, _3: 5.52, _4: 79.12, _5: 100, _6: 90.95, },
+      {label: "1% to 2%", _1: 20.88, _2: 0, _3: 1.64, _4: 100, _5: 100, _6: 92.59, },
+      {label: "0.5% to 1%", _1: 0, _2: 0, _3: 2.56, _4: 100, _5: 100, _6: 95.14, },
+      {label: "0.25% to 0.5%", _1: 0, _2: 0, _3: 2.74, _4: 100, _5: 100, _6: 97.89, },
+      {label: "0.125% to 0.25%", _1: 0, _2: 0, _3: 0.85, _4: 100, _5: 100, _6: 98.74, },
+      {label: "< 0.125%", _1: 0, _2: 0, _3: 1.26, _4: 100, _5: 100, _6: 100, },
+    ];
+    const legend_labels = ["run_0", "run_1", "run_2", "cumul. cov. run_0", "cumul. cov. run_1", "cumul. cov. run_2", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_2911"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Coverage Ranges"},},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"},min: 0,max: 100,},
+            y2: {title: {display: true, text: "Cumulated Coverage (%)"}, position: "right", min: 0, max: 100, },
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#333399", backgroundColor: "#333399", },
+            {type: "bar", order: 2, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#cc00cc", backgroundColor: "#cc00cc", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#ffcc00", backgroundColor: "#ffcc00", },
+            {type: "line", order: 1, yAxisID: "y2", label: legend_labels[3], data: data.map(row => row._4),borderColor: "#7979d2", backgroundColor: "#7979d2", },
+            {type: "line", order: 1, yAxisID: "y2", label: legend_labels[4], data: data.map(row => row._5),borderColor: "#ff4dff", backgroundColor: "#ff4dff", },
+            {type: "line", order: 1, yAxisID: "y2", label: legend_labels[5], data: data.map(row => row._6),borderColor: "#ffe066", backgroundColor: "#ffe066", },
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_2911 ();
+})();
+      </script></div>
+</div>
+<div id="panel_scala_para_eff" class="td_app_selected">
+<div><h3 class="selected_panel_h3">Scalability - Coverage per Parallel Efficiency at Function Level</h3>
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_2912"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_2912 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_2912");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "results/starpu_512", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, _7: 0, _8: 0, _9: 0, _10: 0, _11: 100, },
+      {label: "results/starpu_1024", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 10.26, _7: 0, _8: 0, _9: 0, _10: 79.49, _11: 10.26, },
+      {label: "results/starpu_4096", _1: 85.58, _2: 3.75, _3: 0, _4: 4.04, _5: 0, _6: 0.98, _7: 0, _8: 0, _9: 0.28, _10: 0.19, _11: 5.17, },
+    ];
+    const tooltips_label = ["results/starpu_512<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", "results/starpu_1024<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 1024 --mesh-height 1024 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", "results/starpu_4096<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", ];
+    const legend_labels = ["0% to 10% efficiency", "10% to 20% efficiency", "20% to 30% efficiency", "30% to 40% efficiency", "40% to 50% efficiency", "50% to 60% efficiency", "60% to 70% efficiency", "70% to 80% efficiency", "80% to 90% efficiency", "90% to 100% efficiency", "New or unmeasured functions", ];
+    const tooltip = document.getElementById("__chartJS_tooltip");
+    new Chart(
+      document.getElementById("MAQAO_chart_2912"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Runs"}, stacked: true,},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"}, stacked: true,min: 0,max: 100,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#A52B12", backgroundColor: "#A52B12", },
+            {type: "bar", order: 2, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#AE4029", backgroundColor: "#AE4029", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#B75541", backgroundColor: "#B75541", },
+            {type: "bar", order: 2, label: legend_labels[3], data: data.map(row => row._4),borderColor: "#C06A59", backgroundColor: "#C06A59", },
+            {type: "bar", order: 2, label: legend_labels[4], data: data.map(row => row._5),borderColor: "#BF9223", backgroundColor: "#BF9223", },
+            {type: "bar", order: 2, label: legend_labels[5], data: data.map(row => row._6),borderColor: "#C69E3B", backgroundColor: "#C69E3B", },
+            {type: "bar", order: 2, label: legend_labels[6], data: data.map(row => row._7),borderColor: "#8FB966", backgroundColor: "#8FB966", },
+            {type: "bar", order: 2, label: legend_labels[7], data: data.map(row => row._8),borderColor: "#7CAD4C", backgroundColor: "#7CAD4C", },
+            {type: "bar", order: 2, label: legend_labels[8], data: data.map(row => row._9),borderColor: "#6AA232", backgroundColor: "#6AA232", },
+            {type: "bar", order: 2, label: legend_labels[9], data: data.map(row => row._10),borderColor: "#579619", backgroundColor: "#579619", },
+            {type: "bar", order: 2, label: legend_labels[10], data: data.map(row => row._11),borderColor: "#B3B3B3", backgroundColor: "#B3B3B3", },
+          ],
+        },
+        plugins: [{
+  id: "customHover",
+  afterEvent: (chart, event, opts) => {
+    const evt = event.event;
+    if (evt.type !== "mousemove") {
+      return;
+    }
+    const [found, label] = findLabel(getLabelHitboxes(chart.scales), evt);
+    if (found
+    &&  label.axis == "x") {
+      if (tooltips_label[label.index] == null) {
+        return ;
+      }
+      if (__chartJS_overing == false) {
+        __show_chartjs_tooltip (tooltips_label, label.index, tooltip, evt)
+        __chartJS_overing_labels = true
+      }
+    }
+    else {
+      if (__chartJS_overing == true && __chartJS_overing_labels == true) {
+        __hide_chartjs_tooltip (tooltip);
+        __chartJS_overing_labels = false
+      }
+    }
+  }
+        },],
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_2912 ();
+})();
+      </script><div id="scala_para_eff_table">
+<div class="_accordion_box collapsed" ><h3 id="_accordion_header_4" class="_header collapsed" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25B6;</span>Detailed Coverage per Parallel Efficiency</h3><div id="_accordion_content_4" class="_content collapsed"><div class="_div_table" id="_fixed_497" ><div class="_accordion_box" ><h3 id="_accordion_header_5" class="_header" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25BC;</span>Columns Filter<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="38" ></span></h3><div id="_accordion_content_5" class="_content"><div style="max-height:165px;"><form>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table497_opt13" onclick="click_table_menu('_table497_opt13', '_table497_opt_all', 'list_opts_table497')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" >Coverage (%) new or unmeasured functions</span>
+<span style='white-space:nowrap;'><input class="input_check_table_menu" type="button" id="_table497_opt_all" onclick="set_all_table_menu(this, 'list_opts_table497')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" value="Select all"></span>
+</form></div>
+</div></div><table class="_fixed_table" id="_fixed_table_497"><tr><th class="_freezed_row  _left _freezed_col"><span></span>Run</th><th class="_freezed_row "><span></span>Number of observed threads</th><th class="_freezed_row "><span></span>Coverage (%)<br/>0% to 10%  eff. </th><th class="_freezed_row "><span></span>Coverage (%)<br/>10% to 20% eff.</th><th class="_freezed_row "><span></span>Coverage (%)<br/>20% to 30% eff.</th><th class="_freezed_row "><span></span>Coverage (%)<br/>30% to 40% eff.</th><th class="_freezed_row "><span></span>Coverage (%)<br/>40% to 50% eff.</th><th class="_freezed_row "><span></span>Coverage (%)<br/>50% to 60% eff.</th><th class="_freezed_row "><span></span>Coverage (%)<br/>60% to 70% eff.</th><th class="_freezed_row "><span></span>Coverage (%)<br/>70% to 80% eff.</th><th class="_freezed_row "><span></span>Coverage (%)<br/>80% to 90% eff.</th><th class="_freezed_row "><span></span>Coverage (%)<br/>90% to 100% eff.</th><th class="_freezed_row  _table497_opt13 _tcol_hidden"><span></span>Coverage (%) new or unmeasured functions</th></tr><tr id="_tr_497_1" ><td id="_td_497_1_1"  data-_i="1" data-_j="1"  title="" tooltip_id="39" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_512</td><td id="_td_497_1_2"  data-_i="1" data-_j="2"  class=" _centered" >12</td><td id="_td_497_1_3"  data-_i="1" data-_j="3"  class=" _centered"  style="background:#D29588;" >0</td><td id="_td_497_1_4"  data-_i="1" data-_j="4"  class=" _centered"  style="background:#D29588;" >0</td><td id="_td_497_1_5"  data-_i="1" data-_j="5"  class=" _centered"  style="background:#D29588;" >0</td><td id="_td_497_1_6"  data-_i="1" data-_j="6"  class=" _centered"  style="background:#D29588;" >0</td><td id="_td_497_1_7"  data-_i="1" data-_j="7"  class=" _centered"  style="background:#DBC285;" >0</td><td id="_td_497_1_8"  data-_i="1" data-_j="8"  class=" _centered"  style="background:#DBC285;" >0</td><td id="_td_497_1_9"  data-_i="1" data-_j="9"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_497_1_10"  data-_i="1" data-_j="10"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_497_1_11"  data-_i="1" data-_j="11"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_497_1_12"  data-_i="1" data-_j="12"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_497_1_13"  data-_i="1" data-_j="13"  class=" _centered _table497_opt13 _tcol_hidden"  style="background:#3E7D00;" >100</td></tr>
+<tr id="_tr_497_2" ><td id="_td_497_2_1"  data-_i="2" data-_j="1"  title="" tooltip_id="40" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_1024</td><td id="_td_497_2_2"  data-_i="2" data-_j="2"  class=" _centered" >2</td><td id="_td_497_2_3"  data-_i="2" data-_j="3"  class=" _centered"  style="background:#D29588;" >0</td><td id="_td_497_2_4"  data-_i="2" data-_j="4"  class=" _centered"  style="background:#D29588;" >0</td><td id="_td_497_2_5"  data-_i="2" data-_j="5"  class=" _centered"  style="background:#D29588;" >0</td><td id="_td_497_2_6"  data-_i="2" data-_j="6"  class=" _centered"  style="background:#D29588;" >0</td><td id="_td_497_2_7"  data-_i="2" data-_j="7"  class=" _centered"  style="background:#DBC285;" >0</td><td id="_td_497_2_8"  data-_i="2" data-_j="8"  class=" _centered"  style="background:#D4B66C;" >10.26</td><td id="_td_497_2_9"  data-_i="2" data-_j="9"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_497_2_10"  data-_i="2" data-_j="10"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_497_2_11"  data-_i="2" data-_j="11"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_497_2_12"  data-_i="2" data-_j="12"  class=" _centered"  style="background:#458B00;" >79.49</td><td id="_td_497_2_13"  data-_i="2" data-_j="13"  class=" _centered _table497_opt13 _tcol_hidden"  style="background:#8FB966;" >10.26</td></tr>
+<tr id="_tr_497_3" ><td id="_td_497_3_1"  data-_i="3" data-_j="1"  title="" tooltip_id="41" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_4096</td><td id="_td_497_3_2"  data-_i="3" data-_j="2"  class=" _centered" >13</td><td id="_td_497_3_3"  data-_i="3" data-_j="3"  class=" _centered"  style="background:#942610;" >85.58</td><td id="_td_497_3_4"  data-_i="3" data-_j="4"  class=" _centered"  style="background:#D29588;" >3.75</td><td id="_td_497_3_5"  data-_i="3" data-_j="5"  class=" _centered"  style="background:#D29588;" >0</td><td id="_td_497_3_6"  data-_i="3" data-_j="6"  class=" _centered"  style="background:#D29588;" >4.04</td><td id="_td_497_3_7"  data-_i="3" data-_j="7"  class=" _centered"  style="background:#DBC285;" >0</td><td id="_td_497_3_8"  data-_i="3" data-_j="8"  class=" _centered"  style="background:#DBC285;" >0.98</td><td id="_td_497_3_9"  data-_i="3" data-_j="9"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_497_3_10"  data-_i="3" data-_j="10"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_497_3_11"  data-_i="3" data-_j="11"  class=" _centered"  style="background:#A2C57F;" >0.28</td><td id="_td_497_3_12"  data-_i="3" data-_j="12"  class=" _centered"  style="background:#A2C57F;" >0.19</td><td id="_td_497_3_13"  data-_i="3" data-_j="13"  class=" _centered _table497_opt13 _tcol_hidden"  style="background:#A2C57F;" >5.17</td></tr>
+</table></div><script>
+var list_opts_table497 = ['_table497_opt13',];
+function __reset_checkboxes_table497 () {
+  var displayed_columns = [{id:"_table497_opt1", value:true}, {id:"_table497_opt2", value:true}, {id:"_table497_opt3", value:true}, {id:"_table497_opt4", value:true}, {id:"_table497_opt5", value:true}, {id:"_table497_opt6", value:true}, {id:"_table497_opt7", value:true}, {id:"_table497_opt8", value:true}, {id:"_table497_opt9", value:true}, {id:"_table497_opt10", value:true}, {id:"_table497_opt11", value:true}, {id:"_table497_opt12", value:true}, {id:"_table497_opt13", value:false}];
+  // Update initial state using localStorage
+  for (var i = 0; i < displayed_columns.length; i++) {
+    var dcol = displayed_columns[i];
+    var val = localStorage.getItem (dcol.id);
+    if (val) {
+      dcol.value = (val === "true");
+    }
+    var obj = document.getElementById(dcol.id);
+    if (obj) {
+      if (dcol.value == true) {
+        obj.checked = true;
+      }
+      else {
+        obj.checked = false;
+      }
+    }
+  }
+  // Update table
+  var table = document.getElementById("_fixed_table_497");
+  for (let i in table.rows) {
+    let row = table.rows[i]
+    for (let j in row.cells) {
+      let col = row.cells[j]
+      if (col.classList) {
+        if (displayed_columns[j].value == true) {
+          col.classList.remove("_tcol_hidden");
+        }
+        else {
+          col.classList.add("_tcol_hidden");
+        }
+      }
+    }
+  }
+  {
+    var value = localStorage.getItem("_table497_opt_all");
+    if (value) {
+      var obj = document.getElementById ("_table497_opt_all");
+      if (obj) {
+        obj.value = value;
+      }
+    }
+  }
+  _check_all_checkbox_ ("_table497_opt_all", "list_opts_table497");
+};
+addLoadEvent(function(){
+  __reset_checkboxes_table497 ();
+});
+</script>
+</div></div></div>
+</div>
+</div>
+<div id="panel_scala_para_spd" class="td_app_selected">
+<div><h3 class="selected_panel_h3">Scalability - Coverage per Parallel Speedup at Function Level</h3>
+      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_2913"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_2913 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_2913");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "results/starpu_512", _1: 0, _2: 0, _3: 0, _4: 0, _5: 0, _6: 0, _7: 0, _8: 0, _9: 0, _10: 0, _11: 0, _12: 100, },
+      {label: "results/starpu_1024", _1: 10.26, _2: 17.95, _3: 0, _4: 7.69, _5: 12.82, _6: 0, _7: 0, _8: 0, _9: 0, _10: 30.77, _11: 20.51, _12: 0, },
+      {label: "results/starpu_4096", _1: 83.03, _2: 6.31, _3: 0, _4: 4.04, _5: 0, _6: 0.16, _7: 0.82, _8: 0, _9: 0, _10: 5.46, _11: 0.19, _12: 0, },
+    ];
+    const tooltips_label = ["results/starpu_512<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", "results/starpu_1024<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 1024 --mesh-height 1024 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", "results/starpu_4096<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", ];
+    const legend_labels = ["0% to 10% speedup", "10% to 20% speedup", "20% to 30% speedup", "30% to 40% speedup", "40% to 50% speedup", "50% to 60% speedup", "60% to 70% speedup", "70% to 80% speedup", "80% to 90% speedup", "90% to 100% speedup", "&gt; 100% speedup", "New or unmeasured functions", ];
+    const tooltip = document.getElementById("__chartJS_tooltip");
+    new Chart(
+      document.getElementById("MAQAO_chart_2913"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Runs"}, stacked: true,},
+            y: {type: y_type, title: {display: true, text: "Coverage (%)"}, stacked: true,min: 0,max: 100,},
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#A52B12", backgroundColor: "#A52B12", },
+            {type: "bar", order: 2, label: legend_labels[1], data: data.map(row => row._2),borderColor: "#AE4029", backgroundColor: "#AE4029", },
+            {type: "bar", order: 2, label: legend_labels[2], data: data.map(row => row._3),borderColor: "#B75541", backgroundColor: "#B75541", },
+            {type: "bar", order: 2, label: legend_labels[3], data: data.map(row => row._4),borderColor: "#C06A59", backgroundColor: "#C06A59", },
+            {type: "bar", order: 2, label: legend_labels[4], data: data.map(row => row._5),borderColor: "#BF9223", backgroundColor: "#BF9223", },
+            {type: "bar", order: 2, label: legend_labels[5], data: data.map(row => row._6),borderColor: "#C69E3B", backgroundColor: "#C69E3B", },
+            {type: "bar", order: 2, label: legend_labels[6], data: data.map(row => row._7),borderColor: "#8FB966", backgroundColor: "#8FB966", },
+            {type: "bar", order: 2, label: legend_labels[7], data: data.map(row => row._8),borderColor: "#7CAD4C", backgroundColor: "#7CAD4C", },
+            {type: "bar", order: 2, label: legend_labels[8], data: data.map(row => row._9),borderColor: "#6AA232", backgroundColor: "#6AA232", },
+            {type: "bar", order: 2, label: legend_labels[9], data: data.map(row => row._10),borderColor: "#579619", backgroundColor: "#579619", },
+            {type: "bar", order: 2, label: legend_labels[10], data: data.map(row => row._11),borderColor: "#458B00", backgroundColor: "#458B00", },
+            {type: "bar", order: 2, label: legend_labels[11], data: data.map(row => row._12),borderColor: "#B3B3B3", backgroundColor: "#B3B3B3", },
+          ],
+        },
+        plugins: [{
+  id: "customHover",
+  afterEvent: (chart, event, opts) => {
+    const evt = event.event;
+    if (evt.type !== "mousemove") {
+      return;
+    }
+    const [found, label] = findLabel(getLabelHitboxes(chart.scales), evt);
+    if (found
+    &&  label.axis == "x") {
+      if (tooltips_label[label.index] == null) {
+        return ;
+      }
+      if (__chartJS_overing == false) {
+        __show_chartjs_tooltip (tooltips_label, label.index, tooltip, evt)
+        __chartJS_overing_labels = true
+      }
+    }
+    else {
+      if (__chartJS_overing == true && __chartJS_overing_labels == true) {
+        __hide_chartjs_tooltip (tooltip);
+        __chartJS_overing_labels = false
+      }
+    }
+  }
+        },],
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_2913 ();
+})();
+      </script><div id="scala_para_spd_table">
+<div class="_accordion_box collapsed" ><h3 id="_accordion_header_6" class="_header collapsed" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25B6;</span>Detailed Coverage per Parallel Speedup</h3><div id="_accordion_content_6" class="_content collapsed"><div class="_div_table" id="_fixed_498" ><div class="_accordion_box" ><h3 id="_accordion_header_7" class="_header" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25BC;</span>Columns Filter<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="42" ></span></h3><div id="_accordion_content_7" class="_content"><div style="max-height:165px;"><form>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table498_opt14" onclick="click_table_menu('_table498_opt14', '_table498_opt_all', 'list_opts_table498')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" >Coverage (%) new or unmeasured functions</span>
+<span style='white-space:nowrap;'><input class="input_check_table_menu" type="button" id="_table498_opt_all" onclick="set_all_table_menu(this, 'list_opts_table498')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" value="Select all"></span>
+</form></div>
+</div></div><table class="_fixed_table" id="_fixed_table_498"><tr><th class="_freezed_row  _left _freezed_col"><span></span>Run</th><th class="_freezed_row "><span></span>Number of observed threads</th><th class="_freezed_row "><span></span>Coverage (%)<br/>0% to 10%  speedup </th><th class="_freezed_row "><span></span>Coverage (%)<br/>10% to 20% speedup</th><th class="_freezed_row "><span></span>Coverage (%)<br/>20% to 30% speedup</th><th class="_freezed_row "><span></span>Coverage (%)<br/>30% to 40% speedup</th><th class="_freezed_row "><span></span>Coverage (%)<br/>40% to 50% speedup</th><th class="_freezed_row "><span></span>Coverage (%)<br/>50% to 60% speedup</th><th class="_freezed_row "><span></span>Coverage (%)<br/>60% to 70% speedup</th><th class="_freezed_row "><span></span>Coverage (%)<br/>70% to 80% speedup</th><th class="_freezed_row "><span></span>Coverage (%)<br/>80% to 90% speedup</th><th class="_freezed_row "><span></span>Coverage (%)<br/>90% to 100% speedup</th><th class="_freezed_row "><span></span>Coverage (%)<br/> &gt; 100% speedup</th><th class="_freezed_row  _table498_opt14 _tcol_hidden"><span></span>Coverage (%) new or unmeasured functions</th></tr><tr id="_tr_498_1" ><td id="_td_498_1_1"  data-_i="1" data-_j="1"  title="" tooltip_id="43" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_512</td><td id="_td_498_1_2"  data-_i="1" data-_j="2"  class=" _centered" >12</td><td id="_td_498_1_3"  data-_i="1" data-_j="3"  class=" _centered"  style="background:#D29588;" >0</td><td id="_td_498_1_4"  data-_i="1" data-_j="4"  class=" _centered"  style="background:#D29588;" >0</td><td id="_td_498_1_5"  data-_i="1" data-_j="5"  class=" _centered"  style="background:#D29588;" >0</td><td id="_td_498_1_6"  data-_i="1" data-_j="6"  class=" _centered"  style="background:#D29588;" >0</td><td id="_td_498_1_7"  data-_i="1" data-_j="7"  class=" _centered"  style="background:#DBC285;" >0</td><td id="_td_498_1_8"  data-_i="1" data-_j="8"  class=" _centered"  style="background:#DBC285;" >0</td><td id="_td_498_1_9"  data-_i="1" data-_j="9"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_498_1_10"  data-_i="1" data-_j="10"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_498_1_11"  data-_i="1" data-_j="11"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_498_1_12"  data-_i="1" data-_j="12"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_498_1_13"  data-_i="1" data-_j="13"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_498_1_14"  data-_i="1" data-_j="14"  class=" _centered _table498_opt14 _tcol_hidden" >100</td></tr>
+<tr id="_tr_498_2" ><td id="_td_498_2_1"  data-_i="2" data-_j="1"  title="" tooltip_id="44" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_1024</td><td id="_td_498_2_2"  data-_i="2" data-_j="2"  class=" _centered" >2</td><td id="_td_498_2_3"  data-_i="2" data-_j="3"  class=" _centered"  style="background:#C97F70;" >10.26</td><td id="_td_498_2_4"  data-_i="2" data-_j="4"  class=" _centered"  style="background:#C97F70;" >17.95</td><td id="_td_498_2_5"  data-_i="2" data-_j="5"  class=" _centered"  style="background:#D29588;" >0</td><td id="_td_498_2_6"  data-_i="2" data-_j="6"  class=" _centered"  style="background:#D29588;" >7.69</td><td id="_td_498_2_7"  data-_i="2" data-_j="7"  class=" _centered"  style="background:#D4B66C;" >12.82</td><td id="_td_498_2_8"  data-_i="2" data-_j="8"  class=" _centered"  style="background:#DBC285;" >0</td><td id="_td_498_2_9"  data-_i="2" data-_j="9"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_498_2_10"  data-_i="2" data-_j="10"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_498_2_11"  data-_i="2" data-_j="11"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_498_2_12"  data-_i="2" data-_j="12"  class=" _centered"  style="background:#7CAD4C;" >30.77</td><td id="_td_498_2_13"  data-_i="2" data-_j="13"  class=" _centered"  style="background:#8FB966;" >20.51</td><td id="_td_498_2_14"  data-_i="2" data-_j="14"  class=" _centered _table498_opt14 _tcol_hidden" >0</td></tr>
+<tr id="_tr_498_3" ><td id="_td_498_3_1"  data-_i="3" data-_j="1"  title="" tooltip_id="45" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_4096</td><td id="_td_498_3_2"  data-_i="3" data-_j="2"  class=" _centered" >13</td><td id="_td_498_3_3"  data-_i="3" data-_j="3"  class=" _centered"  style="background:#A52B12;" >83.03</td><td id="_td_498_3_4"  data-_i="3" data-_j="4"  class=" _centered"  style="background:#D29588;" >6.31</td><td id="_td_498_3_5"  data-_i="3" data-_j="5"  class=" _centered"  style="background:#D29588;" >0</td><td id="_td_498_3_6"  data-_i="3" data-_j="6"  class=" _centered"  style="background:#D29588;" >4.04</td><td id="_td_498_3_7"  data-_i="3" data-_j="7"  class=" _centered"  style="background:#DBC285;" >0</td><td id="_td_498_3_8"  data-_i="3" data-_j="8"  class=" _centered"  style="background:#DBC285;" >0.16</td><td id="_td_498_3_9"  data-_i="3" data-_j="9"  class=" _centered"  style="background:#A2C57F;" >0.82</td><td id="_td_498_3_10"  data-_i="3" data-_j="10"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_498_3_11"  data-_i="3" data-_j="11"  class=" _centered"  style="background:#A2C57F;" >0</td><td id="_td_498_3_12"  data-_i="3" data-_j="12"  class=" _centered"  style="background:#A2C57F;" >5.46</td><td id="_td_498_3_13"  data-_i="3" data-_j="13"  class=" _centered"  style="background:#A2C57F;" >0.19</td><td id="_td_498_3_14"  data-_i="3" data-_j="14"  class=" _centered _table498_opt14 _tcol_hidden" >0</td></tr>
+</table></div><script>
+var list_opts_table498 = ['_table498_opt14',];
+function __reset_checkboxes_table498 () {
+  var displayed_columns = [{id:"_table498_opt1", value:true}, {id:"_table498_opt2", value:true}, {id:"_table498_opt3", value:true}, {id:"_table498_opt4", value:true}, {id:"_table498_opt5", value:true}, {id:"_table498_opt6", value:true}, {id:"_table498_opt7", value:true}, {id:"_table498_opt8", value:true}, {id:"_table498_opt9", value:true}, {id:"_table498_opt10", value:true}, {id:"_table498_opt11", value:true}, {id:"_table498_opt12", value:true}, {id:"_table498_opt13", value:true}, {id:"_table498_opt14", value:false}];
+  // Update initial state using localStorage
+  for (var i = 0; i < displayed_columns.length; i++) {
+    var dcol = displayed_columns[i];
+    var val = localStorage.getItem (dcol.id);
+    if (val) {
+      dcol.value = (val === "true");
+    }
+    var obj = document.getElementById(dcol.id);
+    if (obj) {
+      if (dcol.value == true) {
+        obj.checked = true;
+      }
+      else {
+        obj.checked = false;
+      }
+    }
+  }
+  // Update table
+  var table = document.getElementById("_fixed_table_498");
+  for (let i in table.rows) {
+    let row = table.rows[i]
+    for (let j in row.cells) {
+      let col = row.cells[j]
+      if (col.classList) {
+        if (displayed_columns[j].value == true) {
+          col.classList.remove("_tcol_hidden");
+        }
+        else {
+          col.classList.add("_tcol_hidden");
+        }
+      }
+    }
+  }
+  {
+    var value = localStorage.getItem("_table498_opt_all");
+    if (value) {
+      var obj = document.getElementById ("_table498_opt_all");
+      if (obj) {
+        obj.value = value;
+      }
+    }
+  }
+  _check_all_checkbox_ ("_table498_opt_all", "list_opts_table498");
+};
+addLoadEvent(function(){
+  __reset_checkboxes_table498 ();
+});
+</script>
+</div></div></div>
+</div>
+</div>
+<div id="panel_libraries" class="td_app_selected">
+<div><h3 class="selected_panel_h3">Libraries</h3>
+<div><ul><li><span class="_green_cell">green cell</span>: the library has been found during the run profiling</li>
+<li><span class="_red_cell">red cell</span>: the library does not appear in the run profiling</li></ul></div>
+<div style="overflow: auto;"><table id="panel_libraries_table" style="border-collapse: collapse;"><tr><th rowspan="2" style="border-bottom: solid;" class="_freezed_row_0">Library</th><th colspan="2" style="border-left: solid;" class="_freezed_row_0">results/starpu_512</th><th colspan="2" style="border-left: solid;" class="_freezed_row_0">results/starpu_1024</th><th colspan="2" style="border-left: solid;" class="_freezed_row_0">results/starpu_4096</th></tr><tr><th style="border-left: solid; border-bottom: solid;" class="_freezed_row_1">Coverage (%)</th><th style="border-bottom: solid;" class="_freezed_row_1">Is Analyzed</th><th style="border-left: solid; border-bottom: solid;" class="_freezed_row_1">Coverage (%)</th><th style="border-bottom: solid;" class="_freezed_row_1">Is Analyzed</th><th style="border-left: solid; border-bottom: solid;" class="_freezed_row_1">Coverage (%)</th><th style="border-bottom: solid;" class="_freezed_row_1">Is Analyzed</th></tr><tr><td>/gnu/store/2jzflb96n50lknzn7znfq9ri4qlbifjc-zlib-1.3.1/lib/libz.so.1.3.1</td><td class="_green_cell" style="border-left: solid; text-align: center;">5.49%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">20.51%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td></tr>
+<tr><td>/gnu/store/762yl6ygjlziap8cybyq0pfqxdcwwqfk-libxml2-2.14.6/lib/libxml2.so.16.0.6</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td></tr>
+<tr><td>/gnu/store/7cframv63pj681y3b7vzxkaixknfljhz-rocm-smi-lib-7.1.1/lib/librocm_smi64.so.1.0</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td></tr>
+<tr><td>/gnu/store/7iwcvd0gjrfq6bj7zvf3r59baw6vib5a-gcc-14.3.0-lib/lib/libgomp.so.1.0.0</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td></tr>
+<tr><td>/gnu/store/7iwcvd0gjrfq6bj7zvf3r59baw6vib5a-gcc-14.3.0-lib/lib/libstdc++.so.6.0.33</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td></tr>
+<tr><td>/gnu/store/abcc7nrrj8si1v3sszrisb7ywn8lpish-hwloc-2.13.0-lib/lib/libhwloc.so.15.10.2</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td></tr>
+<tr><td>/gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/ld-linux-x86-64.so.2</td><td class="_green_cell" style="border-left: solid; text-align: center;">1.10%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td></tr>
+<tr><td>/gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/libc.so.6</td><td class="_green_cell" style="border-left: solid; text-align: center;">13.19%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">23.08%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">8.90%</td><td style="text-align: center;">false</td></tr>
+<tr><td>/gnu/store/m31vlvwm79m89fk3xk0z4h7snk61y510-glibc-2.41/lib/libm.so.6</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td></tr>
+<tr><td>/gnu/store/rgjzmamiw6lz4j05wv00mm0ggyh0aj8n-libpciaccess-0.18.1/lib/libpciaccess.so.0.11.1</td><td class="_green_cell" style="border-left: solid; text-align: center;">1.10%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td></tr>
+<tr><td>/gnu/store/sg78p4zxvz7a65d8pys69pr6zv68q4pn-starpu-1.4.12/lib/libstarpu-1.4.so.10.0.0</td><td class="_green_cell" style="border-left: solid; text-align: center;">50.55%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">23.08%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">26.75%</td><td style="text-align: center;">false</td></tr>
+<tr><td>/gnu/store/w8s47154gl4vn5kfkpl7km2yhnhzw4ka-opencl-icd-loader-2025.07.22/lib/libOpenCL.so.1.0.0</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td></tr>
+<tr><td>/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/libgcc_s.so.1</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.00%</td><td style="text-align: center;">false</td></tr>
+<tr><td>kernel</td><td class="_green_cell" style="border-left: solid; text-align: center;">6.59%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">12.82%</td><td style="text-align: center;">false</td><td class="_green_cell" style="border-left: solid; text-align: center;">0.82%</td><td style="text-align: center;">false</td></tr>
+</table></div></div>
+</div>
+</div>
+</div>
+</div>
+<script>
+function __reset_current_selector (sel) {
+  var objs = document.getElementsByClassName("td_app_selector");
+  for (var i = 0; i < objs.length; ++i) {
+    objs[i].classList.remove ("current");
+  }
+  sel.classList.add ("current");
+}
+function __reset_current_selected () {
+  var objs = document.getElementsByClassName("td_app_selected");
+  for (var i = 0; i < objs.length; ++i) {
+    objs[i].style.display = "none";
+  }
+}
+function __load_det_app_cat (sel) {
+  __reset_current_selector (sel);
+  __reset_current_selected ();
+  panel_det_app_cat.style.display = "";
+  var winwidth = window.outerWidth;
+  var rpos = getPos (document.getElementById ("selected_table")).x;
+  const new_width = winwidth - rpos - 19;
+  document.getElementById ("det_cat_table").style.width = (new_width)+"px";
+  document.getElementById ("MAQAO_chart_2904").style.width = (new_width)+"px";
+}
+function __load_flamegraph (sel) {
+  __reset_current_selector (sel);
+  __reset_current_selected ();
+  panel_flamegraph.style.display = "";
+  if (flamegraph) {
+    const winwidth = window.outerWidth;
+    const rpos = getPos (document.getElementById ("selected_table")).x;
+    const width = winwidth - rpos - 20;
+    flamegraph.div.style.width = width+"px";
+    flameGraph_module.draw (flamegraph);
+  }
+}
+function __load_fct_tps (sel) {
+  __reset_current_selector (sel);
+  __reset_current_selected ();
+  panel_fct_tps.style.display = "";
+  var selected_value = document.getElementById("select_fct_tps_run").value;
+  var winwidth = window.outerWidth;
+  var rpos = getPos (document.getElementById ("selected_table")).x;
+  var _width = winwidth - rpos - 20;
+  document.getElementById('__div_chart_1').style.display = 'none';
+  if (selected_value == 1) {
+    document.getElementById('__div_chart_1').style.display = '';
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_2905").innerHTML = "";
+  let ordinals = ['1','2','3','4','5','6','7','8','9','10','11','12'];
+  let color_labels = {"#333399": "stencil_cpu","#cc00cc": "starpu_sched_find_al...","#ffcc00": "_starpu_driver_updat...","#339966": "_starpu_data_request...","#80ccff": "unknown_kernel_regio...","#80ffcc": "__GI___pthread_mutex...","#7979d2": "inflateBackEnd","#ff4dff": "__GI___pthread_mutex...","#ffe066": "gzgets","#66cc99": "starpu_data_set_wt_m...","#ccebff": "Other Functions",};
+  let data = [{value:0,offset:0, i:0,color:"#333399"},{value:0,offset:0, i:1,color:"#333399"},{value:0,offset:0, i:2,color:"#333399"},{value:0,offset:0, i:3,color:"#333399"},{value:0,offset:0, i:4,color:"#333399"},{value:0.01,offset:0, i:5,color:"#333399"},{value:0.02,offset:0, i:6,color:"#333399"},{value:0.01,offset:0, i:7,color:"#333399"},{value:0.01,offset:0, i:8,color:"#333399"},{value:0.01,offset:0, i:9,color:"#333399"},{value:0.01,offset:0, i:10,color:"#333399"},{value:0,offset:0, i:11,color:"#333399"},{value:0,offset:0, i:0,color:"#cc00cc"},{value:0,offset:0, i:1,color:"#cc00cc"},{value:0,offset:0, i:2,color:"#cc00cc"},{value:0,offset:0, i:3,color:"#cc00cc"},{value:0.01,offset:0, i:4,color:"#cc00cc"},{value:0.01,offset:0.01, i:5,color:"#cc00cc"},{value:0,offset:0.02, i:6,color:"#cc00cc"},{value:0,offset:0.01, i:7,color:"#cc00cc"},{value:0.01,offset:0.01, i:8,color:"#cc00cc"},{value:0.01,offset:0.01, i:9,color:"#cc00cc"},{value:0.01,offset:0.01, i:10,color:"#cc00cc"},{value:0.01,offset:0, i:11,color:"#cc00cc"},{value:0,offset:0, i:0,color:"#ffcc00"},{value:0,offset:0, i:1,color:"#ffcc00"},{value:0,offset:0, i:2,color:"#ffcc00"},{value:0.01,offset:0, i:3,color:"#ffcc00"},{value:0,offset:0.01, i:4,color:"#ffcc00"},{value:0,offset:0.02, i:5,color:"#ffcc00"},{value:0,offset:0.02, i:6,color:"#ffcc00"},{value:0,offset:0.01, i:7,color:"#ffcc00"},{value:0,offset:0.02, i:8,color:"#ffcc00"},{value:0,offset:0.02, i:9,color:"#ffcc00"},{value:0,offset:0.02, i:10,color:"#ffcc00"},{value:0,offset:0.01, i:11,color:"#ffcc00"},{value:0,offset:0, i:0,color:"#339966"},{value:0,offset:0, i:1,color:"#339966"},{value:0,offset:0, i:2,color:"#339966"},{value:0.01,offset:0.01, i:3,color:"#339966"},{value:0,offset:0.01, i:4,color:"#339966"},{value:0,offset:0.02, i:5,color:"#339966"},{value:0,offset:0.02, i:6,color:"#339966"},{value:0.01,offset:0.01, i:7,color:"#339966"},{value:0,offset:0.02, i:8,color:"#339966"},{value:0,offset:0.02, i:9,color:"#339966"},{value:0,offset:0.02, i:10,color:"#339966"},{value:0,offset:0.01, i:11,color:"#339966"},{value:0.03,offset:0, i:0,color:"#80ccff"},{value:0,offset:0, i:1,color:"#80ccff"},{value:0,offset:0, i:2,color:"#80ccff"},{value:0,offset:0.02, i:3,color:"#80ccff"},{value:0,offset:0.01, i:4,color:"#80ccff"},{value:0,offset:0.02, i:5,color:"#80ccff"},{value:0,offset:0.02, i:6,color:"#80ccff"},{value:0,offset:0.02, i:7,color:"#80ccff"},{value:0,offset:0.02, i:8,color:"#80ccff"},{value:0,offset:0.02, i:9,color:"#80ccff"},{value:0,offset:0.02, i:10,color:"#80ccff"},{value:0,offset:0.01, i:11,color:"#80ccff"},{value:0,offset:0.03, i:0,color:"#80ffcc"},{value:0,offset:0, i:1,color:"#80ffcc"},{value:0,offset:0, i:2,color:"#80ffcc"},{value:0,offset:0.02, i:3,color:"#80ffcc"},{value:0,offset:0.01, i:4,color:"#80ffcc"},{value:0,offset:0.02, i:5,color:"#80ffcc"},{value:0,offset:0.02, i:6,color:"#80ffcc"},{value:0,offset:0.02, i:7,color:"#80ffcc"},{value:0.01,offset:0.02, i:8,color:"#80ffcc"},{value:0,offset:0.02, i:9,color:"#80ffcc"},{value:0,offset:0.02, i:10,color:"#80ffcc"},{value:0,offset:0.01, i:11,color:"#80ffcc"},{value:0.01,offset:0.03, i:0,color:"#7979d2"},{value:0,offset:0, i:1,color:"#7979d2"},{value:0,offset:0, i:2,color:"#7979d2"},{value:0,offset:0.02, i:3,color:"#7979d2"},{value:0,offset:0.01, i:4,color:"#7979d2"},{value:0,offset:0.02, i:5,color:"#7979d2"},{value:0,offset:0.02, i:6,color:"#7979d2"},{value:0,offset:0.02, i:7,color:"#7979d2"},{value:0,offset:0.03, i:8,color:"#7979d2"},{value:0,offset:0.02, i:9,color:"#7979d2"},{value:0,offset:0.02, i:10,color:"#7979d2"},{value:0,offset:0.01, i:11,color:"#7979d2"},{value:0,offset:0.04, i:0,color:"#ff4dff"},{value:0,offset:0, i:1,color:"#ff4dff"},{value:0,offset:0, i:2,color:"#ff4dff"},{value:0,offset:0.02, i:3,color:"#ff4dff"},{value:0,offset:0.01, i:4,color:"#ff4dff"},{value:0,offset:0.02, i:5,color:"#ff4dff"},{value:0,offset:0.02, i:6,color:"#ff4dff"},{value:0,offset:0.02, i:7,color:"#ff4dff"},{value:0,offset:0.03, i:8,color:"#ff4dff"},{value:0,offset:0.02, i:9,color:"#ff4dff"},{value:0,offset:0.02, i:10,color:"#ff4dff"},{value:0,offset:0.01, i:11,color:"#ff4dff"},{value:0.01,offset:0.04, i:0,color:"#ffe066"},{value:0,offset:0, i:1,color:"#ffe066"},{value:0,offset:0, i:2,color:"#ffe066"},{value:0,offset:0.02, i:3,color:"#ffe066"},{value:0,offset:0.01, i:4,color:"#ffe066"},{value:0,offset:0.02, i:5,color:"#ffe066"},{value:0,offset:0.02, i:6,color:"#ffe066"},{value:0,offset:0.02, i:7,color:"#ffe066"},{value:0,offset:0.03, i:8,color:"#ffe066"},{value:0,offset:0.02, i:9,color:"#ffe066"},{value:0,offset:0.02, i:10,color:"#ffe066"},{value:0,offset:0.01, i:11,color:"#ffe066"},{value:0,offset:0.05, i:0,color:"#66cc99"},{value:0,offset:0, i:1,color:"#66cc99"},{value:0,offset:0, i:2,color:"#66cc99"},{value:0,offset:0.02, i:3,color:"#66cc99"},{value:0,offset:0.01, i:4,color:"#66cc99"},{value:0,offset:0.02, i:5,color:"#66cc99"},{value:0,offset:0.02, i:6,color:"#66cc99"},{value:0,offset:0.02, i:7,color:"#66cc99"},{value:0,offset:0.03, i:8,color:"#66cc99"},{value:0,offset:0.02, i:9,color:"#66cc99"},{value:0,offset:0.02, i:10,color:"#66cc99"},{value:0,offset:0.01, i:11,color:"#66cc99"},{value:0.04,offset:0.05, i:0,color:"#ccebff"},{value:0,offset:0, i:1,color:"#ccebff"},{value:0.01,offset:0, i:2,color:"#ccebff"},{value:0,offset:0.02, i:3,color:"#ccebff"},{value:0,offset:0.01, i:4,color:"#ccebff"},{value:0,offset:0.02, i:5,color:"#ccebff"},{value:0,offset:0.02, i:6,color:"#ccebff"},{value:0,offset:0.02, i:7,color:"#ccebff"},{value:0,offset:0.03, i:8,color:"#ccebff"},{value:0.01,offset:0.02, i:9,color:"#ccebff"},{value:0,offset:0.02, i:10,color:"#ccebff"},{value:0,offset:0.01, i:11,color:"#ccebff"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_2905')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Time (s)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_2905')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_2905_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2)+' - '+color_labels[d.color]);
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+  }
+  document.getElementById('__div_chart_2').style.display = 'none';
+  if (selected_value == 2) {
+    document.getElementById('__div_chart_2').style.display = '';
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_2906").innerHTML = "";
+  let ordinals = ['1','2'];
+  let color_labels = {"#333399": "stencil_cpu","#cc00cc": "inflateBackEnd","#ffcc00": "unknown_kernel_regio...","#339966": "__random","#80ccff": "starpu_sched_find_al...","#80ffcc": "_starpu_data_request...","#7979d2": "__calloc","#ff4dff": "starpu_task_finished","#ffe066": "__GI___pthread_mutex...","#66cc99": "__GI___libc_malloc","#ccebff": "Other Functions",};
+  let data = [{value:0,offset:0, i:0,color:"#333399"},{value:0.04,offset:0, i:1,color:"#333399"},{value:0.04,offset:0, i:0,color:"#cc00cc"},{value:0,offset:0.04, i:1,color:"#cc00cc"},{value:0.03,offset:0.04, i:0,color:"#ffcc00"},{value:0,offset:0.04, i:1,color:"#ffcc00"},{value:0.02,offset:0.07, i:0,color:"#339966"},{value:0,offset:0.04, i:1,color:"#339966"},{value:0,offset:0.09, i:0,color:"#80ccff"},{value:0.02,offset:0.04, i:1,color:"#80ccff"},{value:0,offset:0.09, i:0,color:"#80ffcc"},{value:0.01,offset:0.06, i:1,color:"#80ffcc"},{value:0,offset:0.09, i:0,color:"#7979d2"},{value:0,offset:0.07, i:1,color:"#7979d2"},{value:0,offset:0.09, i:0,color:"#ff4dff"},{value:0,offset:0.07, i:1,color:"#ff4dff"},{value:0,offset:0.09, i:0,color:"#ffe066"},{value:0,offset:0.07, i:1,color:"#ffe066"},{value:0,offset:0.09, i:0,color:"#66cc99"},{value:0,offset:0.07, i:1,color:"#66cc99"},{value:0.02,offset:0.09, i:0,color:"#ccebff"},{value:0,offset:0.07, i:1,color:"#ccebff"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_2906')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Time (s)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_2906')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_2906_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2)+' - '+color_labels[d.color]);
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+  }
+  document.getElementById('__div_chart_3').style.display = 'none';
+  if (selected_value == 3) {
+    document.getElementById('__div_chart_3').style.display = '';
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_2907").innerHTML = "";
+  let ordinals = ['1','2','3','4','5','6','7','8','9','10','11','12','13'];
+  let color_labels = {"#333399": "stencil_cpu","#cc00cc": "_starpu_driver_updat...","#ffcc00": "_starpu_data_request...","#339966": "starpu_sched_find_al...","#80ccff": "__GI___pthread_mutex...","#80ffcc": "__GI___pthread_mutex...","#7979d2": "__random","#ff4dff": "__GI___pthread_getsp...","#ffe066": "unknown_kernel_regio...","#66cc99": "starpu_sched_compone...","#ccebff": "Other Functions",};
+  let data = [{value:0,offset:0, i:0,color:"#333399"},{value:0.83,offset:0, i:1,color:"#333399"},{value:0.82,offset:0, i:2,color:"#333399"},{value:0.85,offset:0, i:3,color:"#333399"},{value:0.83,offset:0, i:4,color:"#333399"},{value:0.83,offset:0, i:5,color:"#333399"},{value:0.84,offset:0, i:6,color:"#333399"},{value:0.85,offset:0, i:7,color:"#333399"},{value:0.85,offset:0, i:8,color:"#333399"},{value:0.85,offset:0, i:9,color:"#333399"},{value:0.85,offset:0, i:10,color:"#333399"},{value:0.8,offset:0, i:11,color:"#333399"},{value:0.86,offset:0, i:12,color:"#333399"},{value:0,offset:0, i:0,color:"#cc00cc"},{value:0.15,offset:0.83, i:1,color:"#cc00cc"},{value:0.14,offset:0.82, i:2,color:"#cc00cc"},{value:0.17,offset:0.85, i:3,color:"#cc00cc"},{value:0.11,offset:0.83, i:4,color:"#cc00cc"},{value:0.15,offset:0.83, i:5,color:"#cc00cc"},{value:0.2,offset:0.84, i:6,color:"#cc00cc"},{value:0.14,offset:0.85, i:7,color:"#cc00cc"},{value:0.14,offset:0.85, i:8,color:"#cc00cc"},{value:0.17,offset:0.85, i:9,color:"#cc00cc"},{value:0.13,offset:0.85, i:10,color:"#cc00cc"},{value:0.13,offset:0.8, i:11,color:"#cc00cc"},{value:0.12,offset:0.86, i:12,color:"#cc00cc"},{value:0,offset:0, i:0,color:"#ffcc00"},{value:0.1,offset:0.98, i:1,color:"#ffcc00"},{value:0.1,offset:0.96, i:2,color:"#ffcc00"},{value:0.08,offset:1.02, i:3,color:"#ffcc00"},{value:0.09,offset:0.94, i:4,color:"#ffcc00"},{value:0.11,offset:0.98, i:5,color:"#ffcc00"},{value:0.1,offset:1.04, i:6,color:"#ffcc00"},{value:0.1,offset:0.99, i:7,color:"#ffcc00"},{value:0.09,offset:0.99, i:8,color:"#ffcc00"},{value:0.08,offset:1.02, i:9,color:"#ffcc00"},{value:0.1,offset:0.98, i:10,color:"#ffcc00"},{value:0.08,offset:0.93, i:11,color:"#ffcc00"},{value:0.11,offset:0.98, i:12,color:"#ffcc00"},{value:0,offset:0, i:0,color:"#339966"},{value:0.06,offset:1.08, i:1,color:"#339966"},{value:0.06,offset:1.06, i:2,color:"#339966"},{value:0.06,offset:1.1, i:3,color:"#339966"},{value:0.09,offset:1.03, i:4,color:"#339966"},{value:0.05,offset:1.09, i:5,color:"#339966"},{value:0.03,offset:1.14, i:6,color:"#339966"},{value:0.06,offset:1.09, i:7,color:"#339966"},{value:0.06,offset:1.08, i:8,color:"#339966"},{value:0.03,offset:1.1, i:9,color:"#339966"},{value:0.06,offset:1.08, i:10,color:"#339966"},{value:0.08,offset:1.01, i:11,color:"#339966"},{value:0.03,offset:1.09, i:12,color:"#339966"},{value:0,offset:0, i:0,color:"#80ccff"},{value:0.03,offset:1.14, i:1,color:"#80ccff"},{value:0.03,offset:1.12, i:2,color:"#80ccff"},{value:0.05,offset:1.16, i:3,color:"#80ccff"},{value:0.03,offset:1.12, i:4,color:"#80ccff"},{value:0.04,offset:1.14, i:5,color:"#80ccff"},{value:0.04,offset:1.17, i:6,color:"#80ccff"},{value:0.04,offset:1.15, i:7,color:"#80ccff"},{value:0.04,offset:1.14, i:8,color:"#80ccff"},{value:0.07,offset:1.13, i:9,color:"#80ccff"},{value:0.04,offset:1.14, i:10,color:"#80ccff"},{value:0.03,offset:1.09, i:11,color:"#80ccff"},{value:0.06,offset:1.12, i:12,color:"#80ccff"},{value:0,offset:0, i:0,color:"#80ffcc"},{value:0.03,offset:1.17, i:1,color:"#80ffcc"},{value:0.04,offset:1.15, i:2,color:"#80ffcc"},{value:0.03,offset:1.21, i:3,color:"#80ffcc"},{value:0.04,offset:1.15, i:4,color:"#80ffcc"},{value:0.04,offset:1.18, i:5,color:"#80ffcc"},{value:0.02,offset:1.21, i:6,color:"#80ffcc"},{value:0.03,offset:1.19, i:7,color:"#80ffcc"},{value:0.02,offset:1.18, i:8,color:"#80ffcc"},{value:0.03,offset:1.2, i:9,color:"#80ffcc"},{value:0.04,offset:1.18, i:10,color:"#80ffcc"},{value:0.06,offset:1.12, i:11,color:"#80ffcc"},{value:0.03,offset:1.18, i:12,color:"#80ffcc"},{value:0.26,offset:0, i:0,color:"#7979d2"},{value:0,offset:1.2, i:1,color:"#7979d2"},{value:0,offset:1.19, i:2,color:"#7979d2"},{value:0,offset:1.24, i:3,color:"#7979d2"},{value:0,offset:1.19, i:4,color:"#7979d2"},{value:0,offset:1.22, i:5,color:"#7979d2"},{value:0,offset:1.23, i:6,color:"#7979d2"},{value:0,offset:1.22, i:7,color:"#7979d2"},{value:0,offset:1.2, i:8,color:"#7979d2"},{value:0,offset:1.23, i:9,color:"#7979d2"},{value:0,offset:1.22, i:10,color:"#7979d2"},{value:0,offset:1.18, i:11,color:"#7979d2"},{value:0,offset:1.21, i:12,color:"#7979d2"},{value:0,offset:0.26, i:0,color:"#ff4dff"},{value:0.02,offset:1.2, i:1,color:"#ff4dff"},{value:0.04,offset:1.19, i:2,color:"#ff4dff"},{value:0.02,offset:1.24, i:3,color:"#ff4dff"},{value:0.01,offset:1.19, i:4,color:"#ff4dff"},{value:0.03,offset:1.22, i:5,color:"#ff4dff"},{value:0.01,offset:1.23, i:6,color:"#ff4dff"},{value:0.01,offset:1.22, i:7,color:"#ff4dff"},{value:0.01,offset:1.2, i:8,color:"#ff4dff"},{value:0,offset:1.23, i:9,color:"#ff4dff"},{value:0.01,offset:1.22, i:10,color:"#ff4dff"},{value:0,offset:1.18, i:11,color:"#ff4dff"},{value:0.01,offset:1.21, i:12,color:"#ff4dff"},{value:0.08,offset:0.26, i:0,color:"#ffe066"},{value:0.01,offset:1.22, i:1,color:"#ffe066"},{value:0.01,offset:1.23, i:2,color:"#ffe066"},{value:0.01,offset:1.26, i:3,color:"#ffe066"},{value:0.01,offset:1.2, i:4,color:"#ffe066"},{value:0,offset:1.25, i:5,color:"#ffe066"},{value:0.01,offset:1.24, i:6,color:"#ffe066"},{value:0.01,offset:1.23, i:7,color:"#ffe066"},{value:0,offset:1.21, i:8,color:"#ffe066"},{value:0.01,offset:1.23, i:9,color:"#ffe066"},{value:0,offset:1.23, i:10,color:"#ffe066"},{value:0,offset:1.18, i:11,color:"#ffe066"},{value:0.01,offset:1.22, i:12,color:"#ffe066"},{value:0,offset:0.34, i:0,color:"#66cc99"},{value:0,offset:1.23, i:1,color:"#66cc99"},{value:0.02,offset:1.24, i:2,color:"#66cc99"},{value:0.01,offset:1.27, i:3,color:"#66cc99"},{value:0.01,offset:1.21, i:4,color:"#66cc99"},{value:0.01,offset:1.25, i:5,color:"#66cc99"},{value:0.01,offset:1.25, i:6,color:"#66cc99"},{value:0.01,offset:1.24, i:7,color:"#66cc99"},{value:0.01,offset:1.21, i:8,color:"#66cc99"},{value:0.01,offset:1.24, i:9,color:"#66cc99"},{value:0.02,offset:1.23, i:10,color:"#66cc99"},{value:0.03,offset:1.18, i:11,color:"#66cc99"},{value:0.01,offset:1.23, i:12,color:"#66cc99"},{value:0.09,offset:0.34, i:0,color:"#ccebff"},{value:0.06,offset:1.23, i:1,color:"#ccebff"},{value:0.06,offset:1.26, i:2,color:"#ccebff"},{value:0.03,offset:1.28, i:3,color:"#ccebff"},{value:0.08,offset:1.22, i:4,color:"#ccebff"},{value:0.05,offset:1.26, i:5,color:"#ccebff"},{value:0.05,offset:1.26, i:6,color:"#ccebff"},{value:0.05,offset:1.25, i:7,color:"#ccebff"},{value:0.06,offset:1.22, i:8,color:"#ccebff"},{value:0.07,offset:1.25, i:9,color:"#ccebff"},{value:0.06,offset:1.25, i:10,color:"#ccebff"},{value:0.06,offset:1.21, i:11,color:"#ccebff"},{value:0.08,offset:1.24, i:12,color:"#ccebff"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_2907')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Time (s)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_2907')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_2907_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2)+' - '+color_labels[d.color]);
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+  }
+}
+function __load_flops (sel) {
+  __reset_current_selector (sel);
+  __reset_current_selected ();
+  panel_flops.style.display = "";
+  var winwidth = window.outerWidth;
+  var rpos = getPos (document.getElementById ("selected_table")).x;
+  var _width = winwidth - rpos - 20;
+  const new_width = winwidth - rpos - 19;
+  document.getElementById ("flops_table").style.width = new_width+"px";
+}
+function __load_scala_cov_cat (sel) {
+  __reset_current_selector (sel);
+  __reset_current_selected ();
+  panel_scala_cov_cat.style.display = "";
+  var winwidth = window.outerWidth;
+  var rpos = getPos (document.getElementById ("selected_table")).x;
+  var _width = winwidth - rpos - 20;
+  const new_width = winwidth - rpos - 19;
+  document.getElementById ("scala_cov_cat_table").style.width = new_width+"px";
+  document.getElementById ("MAQAO_chart_2908").style.width = new_width+"px";
+}
+function __load_scala_tps_cat (sel) {
+  __reset_current_selector (sel);
+  __reset_current_selected ();
+  panel_scala_tps_cat.style.display = "";
+  var winwidth = window.outerWidth;
+  var rpos = getPos (document.getElementById ("selected_table")).x;
+  var _width = winwidth - rpos - 20;
+  const new_width = winwidth - rpos - 19;
+  document.getElementById ("scala_tps_cat_table").style.width = new_width+"px";
+  document.getElementById ("MAQAO_chart_2909").style.width = new_width+"px";
+}
+function __load_scala_eff (sel) {
+  __reset_current_selector (sel);
+  __reset_current_selected ();
+  panel_scala_eff.style.display = "";
+  var winwidth = window.outerWidth;
+  var rpos = getPos (document.getElementById ("selected_table")).x;
+  var _width = winwidth - rpos - 20;
+  const new_width = winwidth - rpos - 19;
+  document.getElementById ("scala_eff_table").style.width = new_width+"px";
+  document.getElementById ("MAQAO_chart_2910").style.width = new_width+"px";
+}
+function __load_fct_prof (sel) {
+  __reset_current_selector (sel);
+  __reset_current_selected ();
+  panel_fct_prof.style.display = "";
+  var rpos = getPos (document.getElementById ("selected_table")).x;
+  document.getElementById ("MAQAO_chart_2911").style.width = (window.outerWidth - rpos - 19)+"px";
+}
+function __load_scala_para_eff (sel) {
+  __reset_current_selector (sel);
+  __reset_current_selected ();
+  panel_scala_para_eff.style.display = "";
+  var winwidth = window.outerWidth;
+  var rpos = getPos (document.getElementById ("selected_table")).x;
+  var _width = winwidth - rpos - 20;
+  const new_width = winwidth - rpos - 19;
+  document.getElementById ("scala_para_eff_table").style.width = new_width+"px";
+  document.getElementById ("MAQAO_chart_2912").style.width = new_width+"px";
+}
+function __load_scala_para_spd (sel) {
+  __reset_current_selector (sel);
+  __reset_current_selected ();
+  panel_scala_para_spd.style.display = "";
+  var winwidth = window.outerWidth;
+  var rpos = getPos (document.getElementById ("selected_table")).x;
+  var _width = winwidth - rpos - 20;
+  const new_width = winwidth - rpos - 19;
+  document.getElementById ("scala_para_spd_table").style.width = new_width+"px";
+  document.getElementById ("MAQAO_chart_2913").style.width = new_width+"px";
+}
+function __load_prompt_para_eff (sel) {
+  __reset_current_selector (sel);
+  __reset_current_selected ();
+  panel_prompt_para_eff.style.display = "";
+  var winwidth = window.outerWidth;
+  var rpos = getPos (document.getElementById ("selected_table")).x;
+  var _width = winwidth - rpos - 20;
+  document.getElementById ("prompt_para_eff_table").style.width = (winwidth - rpos - 19)+"px";
+}
+function __load_prompt_para_spd (sel) {
+  __reset_current_selector (sel);
+  __reset_current_selected ();
+  panel_prompt_para_spd.style.display = "";
+  var winwidth = window.outerWidth;
+  var rpos = getPos (document.getElementById ("selected_table")).x;
+  var _width = winwidth - rpos - 20;
+  document.getElementById ("prompt_para_spd_table").style.width = (winwidth - rpos - 19)+"px";
+}
+function __load_pop (sel) {
+  __reset_current_selector (sel);
+  __reset_current_selected ();
+  panel_pop.style.display = "";
+}
+function __load_libraries (sel) {
+  __reset_current_selector (sel);
+  __reset_current_selected ();
+  panel_libraries.style.display = "";
+  var winwidth = window.outerWidth;
+  var rpos = getPos (document.getElementById ("selected_table")).x;
+  panel_libraries_table.parentNode.style.width = (winwidth - rpos - 5)+"px";
+  panel_libraries_table.parentNode.style.maxHeight = (window.innerHeight - getPos (panel_libraries_table).y - 20)+"px";
+  panel_libraries_table.parentNode.style.height = (window.innerHeight - getPos (panel_libraries_table).y - 20)+"px";
+}
+function _onresize () {
+  __maqao_legacy_onresize ();
+  var d = document.getElementById ("main_div");
+  d.style.maxHeight = (window.innerHeight - getPos (d).y - 20)+"px";
+  d.style.height = (window.innerHeight - getPos (d).y - 20)+"px";
+  var objs = document.getElementsByClassName("current");
+  if (objs.length > 0 ) {
+    var sec = objs[0].id.substring (7);
+    eval ("if (typeof __load_"+sec+" === \"function\") {__load_"+sec+" ("+objs[0].id+")}");
+  }
+}
+window.onresize = _onresize;
+addLoadEvent(function(){
+  _onresize ();
+  __reset_current_selector (select_det_app_cat);
+  __load_det_app_cat (select_det_app_cat);
+});
+</script>
+<style>
+.td_app_selector {
+  padding-top: 0px;
+  padding-bottom: 5px;
+  padding-left: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  min-width: 385px;;
+}
+.td_app_selector:hover {
+  border-left: 4px solid var(--fixed_box_borders);
+  padding-left: 4px;
+}
+.td_app_selector.current {
+  background: var(--fixed_box_borders);
+}
+.td_app_selected {
+  overflow-y: auto;
+}
+.selected_panel_h3 {
+  text-align: left;
+  background-color: var(--fixed_box_header_background);
+  color: var(--fixed_box_header_font);
+  margin: 0px;
+  padding: 5px 0px 5px 10px;
+}
+#panel_libraries_table {
+  margin-right: 5px;
+}
+#panel_libraries_table ._freezed_row_0 {
+  top: 0;
+  position: sticky;
+  z-index: 2;
+  background: var(--table_header_background);
+}
+#panel_libraries_table ._freezed_row_1 {
+  top: 21px;
+  position: sticky;
+  z-index: 2;
+  background: var(--table_header_background);
+}
+._green_cell {background-color: #8cd98c;}
+._red_cell {background-color: #ff4d4d;}
+</style>
+
+  <div id="MaqaoModal" class="maqao_modal">
+    <div class="maqao_modal-content">
+      <div class="maqao_modal-header">
+        <p id="maqao_modal-title"></p>
+        <span class="maqao_close">&times;</span>
+      </div>
+      <div id="maqao_modal-body" class="maqao_modal-body">
+      </div>
+    </div>
+  </div>
+</div><script>
+var tooltips_texts = ['Details how the time<br/>is spent between several categories: <i>System</i> (system calls), <i>Binary</i> (user code),<br/><i>MPI</i> (MPI runtime functions), <i>OMP</i> (OpenMP runtime functions),<i>Math</i><br/>(Math libraries), <i>Pthread</i> (Pthread runtime), <i>I/O</i> (I/O functions), <i>String</i><br/>(string manipulation functions), <i>Memory</i> (Memory management functions), user<br/>categories described in custom_categories table and finally <i>Others</i><br/>(everything not included in previous categories).<br/>Values are at the application level and are not affacted by <i>object_coverage_threshold</i> value.',
+'Details function execution times per thread',
+'Same analysis than <b>Application Categorization</b> for all runs described in the<br/>scalability analysis.<br>Run configurations are available as tooltip over chart X axis labels.',
+'Same analysis than <b>Application Categorization</b> for all runs described in the<br/>scalability analysis, but displayed in time (seconds) and not coverage (percentage).<br><br/>Run configurations are available as tooltip over chart X axis labels.',
+'Efficiency for each run described in the scalability analysis.<br><br/>Run configurations are available as tooltip over chart X axis labels. Higher is better.',
+'Profiling of the application at the function level.',
+'Strong Scalability: Efficiency = (time(Ref) / time (Run)) / Ideal_Speedup',
+'Speedup = time(Ref) / time (Run)',
+'Dynamically loaded shared libraries.',
+'starpu_sched_find_all_worker_combinations',
+'_starpu_driver_update_job_feedback',
+'_starpu_data_request_complete_wait',
+'unknown_kernel_region',
+'__GI___pthread_mutex_lock',
+'__GI___pthread_mutex_unlock_usercnt',
+'starpu_data_set_wt_mask',
+'unknown_kernel_region',
+'starpu_sched_find_all_worker_combinations',
+'_starpu_data_request_complete_wait',
+'__GI___pthread_mutex_lock',
+'_starpu_driver_update_job_feedback',
+'_starpu_data_request_complete_wait',
+'starpu_sched_find_all_worker_combinations',
+'__GI___pthread_mutex_lock',
+'__GI___pthread_mutex_unlock_usercnt',
+'__GI___pthread_getspecific',
+'unknown_kernel_region',
+'starpu_sched_component_initialize_simple_scheduler',
+'results/starpu_512<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'results/starpu_1024<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 1024 --mesh-height 1024 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'results/starpu_4096<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'results/starpu_512<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'results/starpu_1024<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 1024 --mesh-height 1024 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'results/starpu_4096<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'results/starpu_512<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'results/starpu_1024<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 1024 --mesh-height 1024 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'results/starpu_4096<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'Repartition of functions by coverage.<br>For each range of coverage in the X-axis, each bar corresponds to a run and is the sum of coverage for all functions within this range. Each line is the cumulated functions coverage of all previous ranges for a given run.',
+'A set of filters to display / hide some columns',
+'results/starpu_512<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'results/starpu_1024<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 1024 --mesh-height 1024 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'results/starpu_4096<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'A set of filters to display / hide some columns',
+'results/starpu_512<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'results/starpu_1024<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 1024 --mesh-height 1024 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'results/starpu_4096<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>'];
+var modal = document.getElementById('MaqaoModal');
+var span = document.getElementsByClassName("maqao_close")[0];
+span.onclick = function() {
+    modal.style.display = "none";
+}
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+const getCellValue = (tr, idx) => tr.children[idx].innerText || tr.children[idx].textContent;
+const comparer = (idx, asc) => (a, b) => ((v1, v2) => 
+    v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v2 - v1 : v1.toString().localeCompare(v2)
+    )(getCellValue(asc ? a : b, idx) === '' ? -1: (getCellValue(asc ? a : b, idx).replace(/\s/g,'')), 
+      getCellValue(asc ? b : a, idx) === '' ? -1: (getCellValue(asc ? b : a, idx).replace(/\s/g,'')));
+addLoadEvent(function(){
+  document.querySelectorAll('._fixed_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    Array.from(table.querySelectorAll('tr:nth-child(n+2)'))
+        .sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc))
+        .forEach(tr => table.appendChild(tr) );
+  })));
+});
+function __color_tree_table (__table__) {
+  if (!__table__
+  ||  ! __table__.classList.contains ("alternate_row_colors")) {
+    return ;
+  }
+  let i_visible = 1;
+  for (let i = 1, row; row = __table__.rows[i]; i++) {
+    if (row.classList.contains ("_outer_row")) {
+      if (!row.classList.contains ("_tree_hidden")) {
+        i_visible ++;
+      }
+    }
+    if (i_visible % 2 == 1) {
+      row.classList.add ("_odd_row");
+    }
+    else {
+      row.classList.remove ("_odd_row");
+    }
+  }
+}
+addLoadEvent(function(){
+  document.querySelectorAll("._tree_table").forEach(tab => __color_tree_table (tab));
+  document.querySelectorAll('._tree_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    let last_id = "";
+    const t_outermost = new Array ();
+    const t_children  = new Map ();
+    for (let i = 1, row; row = table.rows[i]; i++) {
+      if (row.classList.contains ("_outer_row")) {
+        t_outermost.push (row);
+        last_id = row.id;
+        t_children [last_id] = new Array ();
+      }
+      else {
+        t_children [last_id].push (row);
+      }
+    }
+    t_outermost.sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc));
+    for (let i = 0, row; row = t_outermost[i]; i++) {
+      table.appendChild(row)
+      for (let j = 0, child; child = t_children[row.id][j]; j++) {
+        table.appendChild(child)
+      }
+    }
+    __color_tree_table (table);
+  })));
+});
+// Hide unselected tabs
+addLoadEvent(function(){
+  var x = document.getElementsByClassName("_tab_header_li");
+  for (var i = 0; i < x.length; i++) {
+    if (x[i].classList.contains("selected_tab") == false) {
+      var e = document.getElementById (x[i].dataset.tab);
+      e.style.display = "none";
+    }
+  }
+});
+</script>
+</body>
+</html>

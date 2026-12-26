@@ -1,0 +1,15 @@
+node;pid;tid;core_id;sample_count;
+miriel006.formation.cluster;76014;76046;15;1384;
+miriel006.formation.cluster;76014;76014;4;2;
+miriel006.formation.cluster;76014;76014;24;145;
+miriel006.formation.cluster;76014;76048;19;1386;
+miriel006.formation.cluster;76014;76049;21;1385;
+miriel006.formation.cluster;76014;76050;23;1380;
+miriel006.formation.cluster;76014;76047;17;1381;
+miriel006.formation.cluster;76014;76039;1;1384;
+miriel006.formation.cluster;76014;76040;3;1385;
+miriel006.formation.cluster;76014;76041;5;1380;
+miriel006.formation.cluster;76014;76042;7;1385;
+miriel006.formation.cluster;76014;76043;9;1383;
+miriel006.formation.cluster;76014;76044;11;1385;
+miriel006.formation.cluster;76014;76045;13;1385;

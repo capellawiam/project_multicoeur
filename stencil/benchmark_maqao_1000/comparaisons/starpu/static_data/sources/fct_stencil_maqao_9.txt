@@ -1,0 +1,55 @@
+/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c: 79 - 134
+--------------------------------------------------------------------------------
+
+79: {
+80:     int width;
+81: 
+82:     starpu_codelet_unpack_args(cl_arg, &width);
+83: 
+84:     const ELEMENT_TYPE *top =
+85:         (const ELEMENT_TYPE *)STARPU_VECTOR_GET_PTR(buffers[0]);
+86: 
+87:     const ELEMENT_TYPE *center =
+88:         (const ELEMENT_TYPE *)STARPU_VECTOR_GET_PTR(buffers[1]);
+89: 
+90:     const ELEMENT_TYPE *bottom =
+91:         (const ELEMENT_TYPE *)STARPU_VECTOR_GET_PTR(buffers[2]);
+92: 
+93:     ELEMENT_TYPE *dst =
+94:         (ELEMENT_TYPE *)STARPU_VECTOR_GET_PTR(buffers[3]);
+95: 
+96:     int rows = STARPU_VECTOR_GET_NX(buffers[1]) / width;
+97:     int top_rows = STARPU_VECTOR_GET_NX(buffers[0]) / width;
+98: 
+99:     for (int y = 0; y < rows; y++)
+100:     {
+101:         const ELEMENT_TYPE *lines[3];
+102: 
+103:         lines[0] = y == 0
+104:             ? top + (top_rows - 1) * width
+105:             : center + (y - 1) * width;
+106: 
+107:         lines[1] = center + y * width;
+108: 
+109:         lines[2] = y == rows - 1
+110:             ? bottom
+111:             : center + (y + 1) * width;
+112: 
+113:         dst[y * width] = center[y * width];
+114: 
+115:         for (int x = 1; x < width - 1; x++)
+116:         {
+117:             ELEMENT_TYPE value = center[y * width + x];
+[...]
+123:                     value += lines[sy][x + sx - 1]
+124:                         * stencil_coefs[sy * STENCIL_WIDTH + sx];
+125:                 }
+126:             }
+127: 
+128:             dst[y * width + x] = value;
+129:         }
+130: 
+131:         dst[y * width + width - 1] =
+132:             center[y * width + width - 1];
+133:     }
+134: }

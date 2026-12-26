@@ -1,0 +1,14 @@
+/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h: 133 - 855
+--------------------------------------------------------------------------------
+
+133:   return (__m256) ((__v8sf)__A + (__v8sf)__B);
+[...]
+304:   return (__m256) ((__v8sf)__A * (__v8sf)__B);
+[...]
+849:   return *(__m256_u *)__P;
+[...]
+855:   *(__m256_u *)__P = __A;
+/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c: 547 - 547
+--------------------------------------------------------------------------------
+
+547:         for (; x <= width - margin_x - 8; x += 8)

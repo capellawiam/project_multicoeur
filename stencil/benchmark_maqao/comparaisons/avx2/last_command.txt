@@ -1,0 +1,1 @@
+maqao oneview --compare-reports --inputs=results/avx2_512,results/avx2_1024,results/avx2_4096 -xp=comparaisons/avx2 

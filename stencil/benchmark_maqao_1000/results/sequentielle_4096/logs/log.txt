@@ -1,0 +1,10 @@
+********************************************************************************
+MAQAO 2026.2.0 - 0c2f12d948125e4098d222f51fbec50774db74ff::20261130-155628 || 2026/11/30
+maqao oneview -R1 -xp=results/sequentielle_4096 -- /home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao --version 1 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 1000 --nb-repeat 1 
+CPY:  [true] /home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao --> /home/cisd-arezqi/project_multicoeur/stencil/benchmark_maqao_1000/results/sequentielle_4096/binaries/stencil_maqao
+CMD:   /home/cisd-arezqi/TD-perf/maqao-install/maqao.x86_64-aarch64.2026.2.0/bin/maqao lprof _caller=oneview  --xp="/home/cisd-arezqi/project_multicoeur/stencil/benchmark_maqao_1000/results/sequentielle_4096/tools/lprof_run_0" --mpi-command="" --collect-CPU-time-intervals --collect-topology tpp=1  -ldi=off  -- /home/cisd-arezqi/project_multicoeur/stencil/benchmark_maqao_1000/results/sequentielle_4096/binaries/stencil_maqao  --version 1 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 1000 --nb-repeat 1
+Run run_0: At cluster level, discarded 3 functions cumulating 0.0% of application profiled time
+
+Run run_0: At cluster level, discarded 2 loops cumulating 0.0% of application profiled time
+
+CMD:  /home/cisd-arezqi/TD-perf/maqao-install/maqao.x86_64-aarch64.2026.2.0/bin/maqao otter  -input=/home/cisd-arezqi/project_multicoeur/stencil/benchmark_maqao_1000/results/sequentielle_4096/OTTER/input_manifest.csv -output=/home/cisd-arezqi/project_multicoeur/stencil/benchmark_maqao_1000/results/sequentielle_4096/OTTER/output_manifest.csv --reduce-threads-files=on

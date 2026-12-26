@@ -1,0 +1,47 @@
+Architecture :                            x86_64
+Mode(s) opératoire(s) des processeurs :   32-bit, 64-bit
+Tailles des adresses:                     46 bits physical, 48 bits virtual
+Boutisme :                                Little Endian
+Processeur(s) :                           24
+Liste de processeur(s) en ligne :         0-23
+Identifiant constructeur :                GenuineIntel
+Nom de modèle :                           Intel(R) Xeon(R) CPU E5-2680 v3 @ 2.50GHz
+Famille de processeur :                   6
+Modèle :                                  63
+Thread(s) par cœur :                      1
+Cœur(s) par socket :                      12
+Socket(s) :                               2
+Révision :                                2
+CPU(s) scaling MHz:                       97%
+Vitesse maximale du processeur en MHz :   2500,0000
+Vitesse minimale du processeur en MHz :   1200,0000
+BogoMIPS :                                5000.34
+Drapeaux :                                fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm cpuid_fault epb pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm xsaveopt cqm_llc cqm_occup_llc dtherm arat pln pts vnmi md_clear flush_l1d
+Virtualisation :                          VT-x
+Cache L1d :                               768 KiB (24 instances)
+Cache L1i :                               768 KiB (24 instances)
+Cache L2 :                                6 MiB (24 instances)
+Cache L3 :                                60 MiB (4 instances)
+Nœud(s) NUMA :                            4
+Nœud NUMA 0 de processeur(s) :            0,2,4,6,8,10
+Nœud NUMA 1 de processeur(s) :            1,3,5,7,9,11
+Nœud NUMA 2 de processeur(s) :            12,14,16,18,20,22
+Nœud NUMA 3 de processeur(s) :            13,15,17,19,21,23
+Vulnérabilité Gather data sampling :      Not affected
+Vulnérabilité Indirect target selection : Not affected
+Vulnérabilité Itlb multihit :             KVM: Mitigation: Split huge pages
+Vulnérabilité L1tf :                      Mitigation; PTE Inversion; VMX conditional cache flushes, SMT disabled
+Vulnérabilité Mds :                       Mitigation; Clear CPU buffers; SMT disabled
+Vulnérabilité Meltdown :                  Mitigation; PTI
+Vulnérabilité Mmio stale data :           Mitigation; Clear CPU buffers; SMT disabled
+Vulnérabilité Old microcode :             Not affected
+Vulnérabilité Reg file data sampling :    Not affected
+Vulnérabilité Retbleed :                  Not affected
+Vulnérabilité Spec rstack overflow :      Not affected
+Vulnérabilité Spec store bypass :         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnérabilité Spectre v1 :                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnérabilité Spectre v2 :                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnérabilité Srbds :                     Not affected
+Vulnérabilité Tsa :                       Not affected
+Vulnérabilité Tsx async abort :           Not affected
+Vulnérabilité Vmscape :                   Mitigation; IBPB before exit to userspace

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html translate="no" lang="en-US"><head><title>OV - stencil_maqao - Profiling node miriel006.formation.cluster - process 75762 - thread 75762</title>
+<meta charset="utf-8" />
+<meta name="google" content="notranslate" />
+<link rel="stylesheet" type="text/css" media="screen" href="../css/ui.jqgrid.css" />
+<link rel="stylesheet" type="text/css" href="../css/themes/redmond_custom/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="../css/themes/redmond_custom/jquery.jqplot.min.css" />
+<link rel="stylesheet" type="text/css" href="../css/MAQAO_theme.css" />
+<link rel="stylesheet" type="text/css" href="../css/maqao_modal.css" />
+<link rel="stylesheet" type="text/css" href="../css/global.css" />
+<link rel="stylesheet" type="text/css" href="../css/maqao_menu.css" />
+<script src="../js/jquery-1.9.0.min.js" ></script>
+<script src="../js/jquery-ui-1.10.3.custom.min.js" ></script>
+<script src="../js/grid.locale-en.js" ></script>
+<script src="../js/jquery.jqGrid.min.js" ></script>
+<script src="../js/d3.min.js" ></script>
+<script class="include" src="../js/chart.min.js"></script>
+<script class="include" src="../js/maqao_utils.js"></script>
+<script src="../js/flamegraph.js" ></script>
+<script class="include" src="../js/maqao_menu.js"></script>
+<script>
+addLoadEvent(function(){
+  var theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    loadCSS("../css/"+theme+".css");
+  }
+  else {
+    localStorage.setItem("__MAQAO_OV_theme__", "MAQAO_theme");
+    loadCSS("../css/MAQAO_theme.css");
+  }
+});
+</script>
+</head><body>
+<div id="__chartJS_tooltip" class="tt_chartJS"></div>
+<div id="page_title"><img alt="MAQAO" id="maqao_logo" src="../images/MAQAO_small_logo.png"/><ul id="maqao_menu"><li ><a  href="../index.html">Global</a><ul><li ><a  href="../config.html">Configurations</a></li><li ><a  href="../env.html">Environment Variables</a></li><li ><a  href="../outputs.html">Outputs</a></li><li ><a  href="../log.html">Logs</a></li><li ><a  href="../tools_status.html">Tools Status</a></li></ul></li><li ><a  href="../summary.html">Summary</a></li><li ><a  href="../application.html">Application</a></li><li ><a  href="../fcts_and_loops.html">Functions</a></li><li ><a  href="../loops_index.html">Loops</a></li><li ><a  href="../topology.html">Topology</a></li></ul>
+<span><img alt="options" id="menu_options_icon" src="../images/gear_20.png"  onclick="__open_options ()"/></span>
+</div>
+<script>
+function __change_theme () {
+  var new_theme = document.getElementById("select_theme").value;
+  localStorage.setItem("__MAQAO_OV_theme__", new_theme);
+    loadCSS("../css/"+new_theme+".css");
+}
+function __open_options () {
+  var elem = document.getElementById ("options_configuration");
+  if (elem.dataset.open == "false") {
+    elem.dataset.open = "true";
+    elem.style.display = "block";
+  }
+  else {
+    elem.dataset.open = "false";
+    elem.style.display = "none";
+  }
+}
+</script>
+<div id="anchor_file_start"></div>
+<div id="maqao_content">
+<div>
+  <div id="spacer_page_title" ></div>
+  <div id="options_configuration" data-open="false" style="display:none;">
+    <h3 id="options_configuration_header">Report Configuration</h3>
+    <span style="margin-left:10px;"><label for="select_theme">Theme: </label>    <select name="theme" id="select_theme" onchange="__change_theme ()">  <option value="MAQAO_theme">MAQAO_theme</option>  <option value="darkgrey">darkgrey</option>  <option value="cyan">cyan</option></select></span>    <span style="margin-left:10px;"><label for="select_chart_theme">Chart Theme: </label>    <select name="theme" id="select_chart_theme" onchange="__change_chart_theme ()">  <option value="Default_Chart_Theme">Default_Chart_Theme</option>  <option value="grey">grey</option></select></span></div>
+</div>
+<script>
+  let theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    document.getElementById("select_theme").value = theme;
+  }
+  theme = localStorage.getItem("__MAQAO_OV_chart_theme__");
+  if (theme) {
+    document.getElementById("select_chart_theme").value = theme;
+  }
+document.getElementById("spacer_page_title").style.height = (document.getElementById("page_title").clientHeight + 25)+"px";
+var obj = document.getElementById("page_title");
+if (obj) {
+  var elems = document.getElementsByClassName ("_first_menu_level")
+  if (obj.clientHeight < 90) {
+    for (var i = 0; i < elems.length; i++) {
+      elems.item(i).style.borderBottomLeftRadius = "";
+      elems.item(i).style.borderBottomRightRadius = "";
+    }
+  }
+  else {
+    for (var i = 0; i < elems.length; i++) {
+      elems.item(i).style.borderBottomLeftRadius = "10px";
+      elems.item(i).style.borderBottomRightRadius = "10px";
+    }
+  }
+}
+</script>
+<div class="_fixed_box"  id="warning_other_thread_box" style="display: none;" ><h3 class="_header">Warning</h3>
+<div class="_content"><div id="warning_other_thread" style="margin-top:15px; margin-bottom:15px;"></div></div></div><div class="_accordion_box collapsed" ><h3 id="_accordion_header_1" class="_header collapsed" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25B6;</span>Environment Variables<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="0" ></span></h3><div id="_accordion_content_1" class="_content collapsed"><pre style="margin: 0px">SHELL=/bin/bash</pre>
+<pre style="margin: 0px">STARPU_NCUDA=0</pre>
+<pre style="margin: 0px">HISTCONTROL=ignoredups</pre>
+<pre style="margin: 0px">no_proxy=127.0.0.1, localhost, .formation.cluster</pre>
+<pre style="margin: 0px">HOSTNAME=miriel006.formation.cluster</pre>
+<pre style="margin: 0px">HISTSIZE=1000</pre>
+<pre style="margin: 0px">ftps_proxy=http://proxy.formation.cluster:3128</pre>
+<pre style="margin: 0px">MAQAO_HOME=/home/cisd-arezqi/TD-perf/maqao-install/maqao.x86_64-aarch64.2026.2.0</pre>
+<pre style="margin: 0px">PWD=/home/cisd-arezqi/project_multicoeur/stencil/benchmark_maqao_1000</pre>
+<pre style="margin: 0px">LOGNAME=cisd-arezqi</pre>
+<pre style="margin: 0px">MODULESHOME=/usr/share/Modules</pre>
+<pre style="margin: 0px">STARPU_NCPU=12</pre>
+<pre style="margin: 0px">_=/usr/bin/env</pre>
+<pre style="margin: 0px">ftp_proxy=http://proxy.formation.cluster:3128</pre>
+<pre style="margin: 0px">GUIX_DAEMON_SOCKET=guix://guix.formation.cluster</pre>
+<pre style="margin: 0px">MOTD_SHOWN=pam</pre>
+<pre style="margin: 0px">HOME=/home/cisd-arezqi</pre>
+<pre style="margin: 0px">LANG=en_US.UTF-8</pre>
+<pre style="margin: 0px">LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=01;37;41:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=01;36:*.au=01;36:*.flac=01;36:*.m4a=01;36:*.mid=01;36:*.midi=01;36:*.mka=01;36:*.mp3=01;36:*.mpc=01;36:*.ogg=01;36:*.ra=01;36:*.wav=01;36:*.oga=01;36:*.opus=01;36:*.spx=01;36:*.xspf=01;36:</pre>
+<pre style="margin: 0px">https_proxy=http://proxy.formation.cluster:3128</pre>
+<pre style="margin: 0px">SSH_CONNECTION=10.152.4.42 33302 10.152.4.6 22</pre>
+<pre style="margin: 0px">GUIX_LD_WRAPPER_ALLOW_IMPURITIES=yes</pre>
+<pre style="margin: 0px">TERM=xterm-256color</pre>
+<pre style="margin: 0px">LESSOPEN=||/usr/bin/lesspipe.sh %s</pre>
+<pre style="margin: 0px">USER=cisd-arezqi</pre>
+<pre style="margin: 0px">MODULES_RUN_QUARANTINE=LD_LIBRARY_PATH LD_PRELOAD</pre>
+<pre style="margin: 0px">LOADEDMODULES=</pre>
+<pre style="margin: 0px">SHLVL=3</pre>
+<pre style="margin: 0px">GUIX_LOCPATH=/home/cisd-arezqi/.guix-profile/lib/locale:/var/guix/profiles/per-user/root/guix-profile/lib/locale</pre>
+<pre style="margin: 0px">http_proxy=http://proxy.formation.cluster:3128</pre>
+<pre style="margin: 0px">SLURM_JOB_ID=1940370</pre>
+<pre style="margin: 0px">SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt</pre>
+<pre style="margin: 0px">STARPU_NOPENCL=0</pre>
+<pre style="margin: 0px">SSH_CLIENT=10.152.4.42 33302 22</pre>
+<pre style="margin: 0px">__MODULES_LMINIT=module use --append /cm/shared/dev/modules/abaca/x86_64/latest:module use --append /cm/shared/dev/modules/abaca-dev/x86_64/latest</pre>
+<pre style="margin: 0px">DEBUGINFOD_IMA_CERT_PATH=/etc/keys/ima:</pre>
+<pre style="margin: 0px">which_declare=declare -f</pre>
+<pre style="margin: 0px">LC_ALL=fr_FR.utf8</pre>
+<pre style="margin: 0px">XDG_DATA_DIRS=/home/cisd-arezqi/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share</pre>
+<pre style="margin: 0px">PATH=/home/cisd-arezqi/TD-perf/maqao-install/maqao.x86_64-aarch64.2026.2.0/bin:/home/cisd-arezqi/.local/bin:/home/cisd-arezqi/bin:/usr/share/Modules/bin:/home/cisd-arezqi/.config/guix/current/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/dell/srvadmin/sbin:/opt/dell/srvadmin/bin</pre>
+<pre style="margin: 0px">MODULEPATH=/etc/scl/modulefiles:/cm/shared/dev/modules/abaca/x86_64/latest:/cm/shared/dev/modules/abaca-dev/x86_64/latest</pre>
+<pre style="margin: 0px">MAIL=/var/spool/mail/cisd-arezqi</pre>
+<pre style="margin: 0px">SSH_TTY=/dev/pts/0</pre>
+<pre style="margin: 0px">OLDPWD=/home/cisd-arezqi/project_multicoeur/stencil/benchmark_maqao_1000</pre>
+<pre style="margin: 0px">MODULES_CMD=/usr/share/Modules/libexec/modulecmd.tcl</pre>
+<pre style="margin: 0px">BASH_FUNC_ml%%=() {  module ml "$@"</pre>
+<pre style="margin: 0px">}</pre>
+<pre style="margin: 0px">BASH_FUNC_which%%=() {  ( alias;</pre>
+<pre style="margin: 0px"> eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot $@</pre>
+<pre style="margin: 0px">}</pre>
+<pre style="margin: 0px">BASH_FUNC_module%%=() {  local _mlredir=1;</pre>
+<pre style="margin: 0px"> if [ -n "${MODULES_REDIRECT_OUTPUT+x}" ]; then</pre>
+<pre style="background-color:#e5ccb3;margin: 0px"> if [ "$MODULES_REDIRECT_OUTPUT" = '0' ]; then</pre>
+<pre style="background-color:#e5ccb3;margin: 0px"> _mlredir=0;</pre>
+<pre style="margin: 0px"> else</pre>
+<pre style="background-color:#e5ccb3;margin: 0px"> if [ "$MODULES_REDIRECT_OUTPUT" = '1' ]; then</pre>
+<pre style="background-color:#e5ccb3;margin: 0px"> _mlredir=1;</pre>
+<pre style="margin: 0px"> fi;</pre>
+<pre style="margin: 0px"> fi;</pre>
+<pre style="margin: 0px"> fi;</pre>
+<pre style="margin: 0px"> case " $@ " in </pre>
+<pre style="margin: 0px"> *' --no-redirect '*)</pre>
+<pre style="background-color:#e5ccb3;margin: 0px"> _mlredir=0</pre>
+<pre style="margin: 0px"> ;;</pre>
+<pre style="margin: 0px"> *' --redirect '*)</pre>
+<pre style="background-color:#e5ccb3;margin: 0px"> _mlredir=1</pre>
+<pre style="margin: 0px"> ;;</pre>
+<pre style="margin: 0px"> esac;</pre>
+<pre style="margin: 0px"> if [ $_mlredir -eq 0 ]; then</pre>
+<pre style="margin: 0px"> _module_raw "$@";</pre>
+<pre style="margin: 0px"> else</pre>
+<pre style="margin: 0px"> _module_raw "$@" 2>&1;</pre>
+<pre style="margin: 0px"> fi</pre>
+<pre style="margin: 0px">}</pre>
+<pre style="margin: 0px">BASH_FUNC_scl%%=() {  if [ "$1" = "load" -o "$1" = "unload" ]; then</pre>
+<pre style="margin: 0px"> eval "module $@";</pre>
+<pre style="margin: 0px"> else</pre>
+<pre style="margin: 0px"> /usr/bin/scl "$@";</pre>
+<pre style="margin: 0px"> fi</pre>
+<pre style="margin: 0px">}</pre>
+<pre style="margin: 0px">BASH_FUNC__module_raw%%=() {  eval "$(/usr/bin/tclsh '/usr/share/Modules/libexec/modulecmd.tcl' bash "$@")";</pre>
+<pre style="margin: 0px"> _mlstatus=$?;</pre>
+<pre style="margin: 0px"> return $_mlstatus</pre>
+<pre style="margin: 0px">}</pre>
+</div></div><div class="_accordion_box collapsed" ><h3 id="_accordion_header_2" class="_header collapsed" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25B6;</span>Path Number Loops Profile for node miriel006.formation.cluster - process 75762 - thread 75762</h3><div id="_accordion_content_2" class="_content collapsed">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_3616"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_3616 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_3616");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "1", _1: 0, _2: 0, _3: 0, },
+      {label: "2", _1: 0, _2: 0, _3: 0, },
+      {label: "3 to 4", _1: 0, _2: 0, _3: 0, },
+      {label: "5 to 8", _1: 0, _2: 0, _3: 0, },
+      {label: "9 to 16", _1: 0, _2: 0, _3: 0, },
+      {label: "17 to 32", _1: 0, _2: 0, _3: 0, },
+      {label: "33 to 64", _1: 1, _2: 1.7857142686844, _3: 1.7857142686844, },
+      {label: "> 64", _1: 0, _2: 0, _3: 1.7857142686844, },
+      {label: "unknown", _1: 0, _2: 0, _3: 1.7857142686844, },
+    ];
+    const legend_labels = ["Number of Loops", "Coverage over Range", "Cumulated Coverage", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_3616"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Coverage Range"},},
+            y: {type: y_type, title: {display: true, text: "Number of Loops"},},
+            y2: {title: {display: true, text: "Coverage (%)"}, position: "right", },
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),},
+            {type: "bar", order: 2, yAxisID: "y2", label: legend_labels[1], data: data.map(row => row._2),},
+            {type: "line", order: 1, yAxisID: "y2", label: legend_labels[2], data: data.map(row => row._3),},
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_3616 ();
+})();
+      </script></div></div><div class="_fixed_box" ><h3 class="_header">Profiling node miriel006.formation.cluster - process 75762 - thread 75762<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="1" ></span></h3>
+<div class="_content"><div class="_div_table" ><div style="overflow:auto;">
+<input class='downloadCSVButton' id='save_button_594' type='button' value='Download table as CSV' onclick='downloadFileAsCSV(_tree_table_594)' />
+<table id="_tree_table_594" class="_tree_table"><tr><th class="_freezed_row  _left " style="width:60%;"><span></span>Name</th><th class="_freezed_row " style="width:20%;"><span></span>Module</th><th class="_freezed_row " style="width:10%;"><span></span>Coverage (%)</th><th class="_freezed_row " style="width:10%;"><span></span>Time (s)</th></tr>
+<tr class="_outer_row"  id="_tr_594_1"  ondblclick="_action_3(this,1,-1, 'unknown_kernel_region - kernel');"  style="cursor:pointer;"><td id="_tr_594_1-1"  data-_i="1" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>unknown_kernel_region</td><td id="_tr_594_1-2"  data-_i="1" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_594_1-3"  data-_i="1" data-_j="3"  class=" _centered"  style="font-style: italic;" >21.43</td><td id="_tr_594_1-4"  data-_i="1" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.06</td></tr>
+<tr class="_outer_row"  id="_tr_594_2"  ondblclick="_action_4(this,2,-1, '../functions/libstarpu-1.4.so.10.0.0_1151.html');"  style="cursor:pointer;"><td id="_tr_594_2-1"  data-_i="2" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>starpu_task_get_task_scheduled_succs</td><td id="_tr_594_2-2"  data-_i="2" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libstarpu-1.4.so.10.0.0</td><td id="_tr_594_2-3"  data-_i="2" data-_j="3"  class=" _centered"  style="font-style: italic;" >7.14</td><td id="_tr_594_2-4"  data-_i="2" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.02</td></tr>
+<tr class="_outer_row"  id="_tr_594_3"  ondblclick="_action_4(this,3,-1, '../functions/libc.so.6_533.html');"  style="cursor:pointer;"><td id="_tr_594_3-1"  data-_i="3" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__random</td><td id="_tr_594_3-2"  data-_i="3" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libc.so.6</td><td id="_tr_594_3-3"  data-_i="3" data-_j="3"  class=" _centered"  style="font-style: italic;" >7.14</td><td id="_tr_594_3-4"  data-_i="3" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.02</td></tr>
+<tr class="_outer_row"  id="_tr_594_4"  ondblclick="_action_4(this,4,-1, '../functions/libc.so.6_3784.html');"  style="cursor:pointer;"><td id="_tr_594_4-1"  data-_i="4" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__memcpy_avx_unaligned_erms</td><td id="_tr_594_4-2"  data-_i="4" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libc.so.6</td><td id="_tr_594_4-3"  data-_i="4" data-_j="3"  class=" _centered"  style="font-style: italic;" >5.36</td><td id="_tr_594_4-4"  data-_i="4" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class="_outer_row"  id="_tr_594_5"  ondblclick="_action_4(this,5,-1, '../functions/libstarpu-1.4.so.10.0.0_1440.html');"  style="cursor:pointer;"><td id="_tr_594_5-1"  data-_i="5" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>starpu_filter_nparts_compute_chunk_size_and_offset</td><td id="_tr_594_5-2"  data-_i="5" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libstarpu-1.4.so.10.0.0</td><td id="_tr_594_5-3"  data-_i="5" data-_j="3"  class=" _centered"  style="font-style: italic;" >5.36</td><td id="_tr_594_5-4"  data-_i="5" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class="_outer_row"  id="_tr_594_6"  ondblclick="_action_4(this,6,-1, '../functions/libc.so.6_1307.html');"  style="cursor:pointer;"><td id="_tr_594_6-1"  data-_i="6" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__GI___pthread_mutex_unlock_usercnt</td><td id="_tr_594_6-2"  data-_i="6" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libc.so.6</td><td id="_tr_594_6-3"  data-_i="6" data-_j="3"  class=" _centered"  style="font-style: italic;" >5.36</td><td id="_tr_594_6-4"  data-_i="6" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class="_outer_row"  id="_tr_594_7"  ondblclick="_action_4(this,7,-1, '../functions/libc.so.6_1300.html');"  style="cursor:pointer;"><td id="_tr_594_7-1"  data-_i="7" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__GI___pthread_mutex_lock</td><td id="_tr_594_7-2"  data-_i="7" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libc.so.6</td><td id="_tr_594_7-3"  data-_i="7" data-_j="3"  class=" _centered"  style="font-style: italic;" >5.36</td><td id="_tr_594_7-4"  data-_i="7" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class="_outer_row"  id="_tr_594_8"  ondblclick="_action_4(this,8,-1, '../functions/libz.so.1.3.1_79.html');"  style="cursor:pointer;"><td id="_tr_594_8-1"  data-_i="8" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>inflateBackEnd</td><td id="_tr_594_8-2"  data-_i="8" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libz.so.1.3.1</td><td id="_tr_594_8-3"  data-_i="8" data-_j="3"  class=" _centered"  style="font-style: italic;" >5.36</td><td id="_tr_594_8-4"  data-_i="8" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class="_outer_row"  id="_tr_594_9"  ondblclick="_action_4(this,9,-1, '../functions/libc.so.6_1519.html');"  style="cursor:pointer;"><td id="_tr_594_9-1"  data-_i="9" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__GI___libc_malloc</td><td id="_tr_594_9-2"  data-_i="9" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libc.so.6</td><td id="_tr_594_9-3"  data-_i="9" data-_j="3"  class=" _centered"  style="font-style: italic;" >3.57</td><td id="_tr_594_9-4"  data-_i="9" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class="_outer_row"  id="_tr_594_10"  ondblclick="_action_4(this,10,-1, '../functions/libstarpu-1.4.so.10.0.0_1134.html');"  style="cursor:pointer;"><td id="_tr_594_10-1"  data-_i="10" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>_starpu_implicit_data_deps_write_hook</td><td id="_tr_594_10-2"  data-_i="10" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libstarpu-1.4.so.10.0.0</td><td id="_tr_594_10-3"  data-_i="10" data-_j="3"  class=" _centered"  style="font-style: italic;" >3.57</td><td id="_tr_594_10-4"  data-_i="10" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class="_outer_row"  id="_tr_594_11"  ondblclick="_action_4(this,11,-1, '../functions/libstarpu-1.4.so.10.0.0_985.html');"  style="cursor:pointer;"><td id="_tr_594_11-1"  data-_i="11" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>_starpu_task_submit</td><td id="_tr_594_11-2"  data-_i="11" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libstarpu-1.4.so.10.0.0</td><td id="_tr_594_11-3"  data-_i="11" data-_j="3"  class=" _centered"  style="font-style: italic;" >3.57</td><td id="_tr_594_11-4"  data-_i="11" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class="_outer_row"  id="_tr_594_12"  ondblclick="_action_4(this,12,-1, '../functions/libc.so.6_3802.html');"  style="cursor:pointer;"><td id="_tr_594_12-1"  data-_i="12" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__strlen_avx2</td><td id="_tr_594_12-2"  data-_i="12" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libc.so.6</td><td id="_tr_594_12-3"  data-_i="12" data-_j="3"  class=" _centered"  style="font-style: italic;" >1.79</td><td id="_tr_594_12-4"  data-_i="12" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.00</td></tr>
+<tr class="_outer_row"  id="_tr_594_13"  ondblclick="_action_4(this,13,-1, '../functions/libc.so.6_3798.html');"  style="cursor:pointer;"><td id="_tr_594_13-1"  data-_i="13" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__strchr_avx2</td><td id="_tr_594_13-2"  data-_i="13" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libc.so.6</td><td id="_tr_594_13-3"  data-_i="13" data-_j="3"  class=" _centered"  style="font-style: italic;" >1.79</td><td id="_tr_594_13-4"  data-_i="13" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.00</td></tr>
+<tr class="_outer_row"  id="_tr_594_14"  ondblclick="_action_4(this,14,-1, '../functions/libstarpu-1.4.so.10.0.0_1981.html');"  style="cursor:pointer;"><td id="_tr_594_14-1"  data-_i="14" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>starpu_st_prio_deque_push_back_task</td><td id="_tr_594_14-2"  data-_i="14" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libstarpu-1.4.so.10.0.0</td><td id="_tr_594_14-3"  data-_i="14" data-_j="3"  class=" _centered"  style="font-style: italic;" >1.79</td><td id="_tr_594_14-4"  data-_i="14" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.00</td></tr>
+<tr class="_outer_row"  id="_tr_594_15"  ondblclick="_action_4(this,15,-1, '../functions/libc.so.6_1521.html');"  style="cursor:pointer;"><td id="_tr_594_15-1"  data-_i="15" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__GI___libc_free</td><td id="_tr_594_15-2"  data-_i="15" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libc.so.6</td><td id="_tr_594_15-3"  data-_i="15" data-_j="3"  class=" _centered"  style="font-style: italic;" >1.79</td><td id="_tr_594_15-4"  data-_i="15" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.00</td></tr>
+<tr class="_outer_row"  id="_tr_594_16"  ondblclick="_action_4(this,16,-1, '../functions/libstarpu-1.4.so.10.0.0_1327.html');"  style="cursor:pointer;"><td id="_tr_594_16-1"  data-_i="16" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>starpu_sched_find_all_worker_combinations</td><td id="_tr_594_16-2"  data-_i="16" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libstarpu-1.4.so.10.0.0</td><td id="_tr_594_16-3"  data-_i="16" data-_j="3"  class=" _centered"  style="font-style: italic;" >1.79</td><td id="_tr_594_16-4"  data-_i="16" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.00</td></tr>
+<tr class="_outer_row"  id="_tr_594_17"  ondblclick="_action_4(this,17,-1, '../functions/libc.so.6_1289.html');"  style="cursor:pointer;"><td id="_tr_594_17-1"  data-_i="17" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__pthread_mutex_cond_lock</td><td id="_tr_594_17-2"  data-_i="17" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libc.so.6</td><td id="_tr_594_17-3"  data-_i="17" data-_j="3"  class=" _centered"  style="font-style: italic;" >1.79</td><td id="_tr_594_17-4"  data-_i="17" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.00</td></tr>
+<tr class="_outer_row"  id="_tr_594_18"  ondblclick="_action_4(this,18,-1, '../functions/libstarpu-1.4.so.10.0.0_1235.html');"  style="cursor:pointer;"><td id="_tr_594_18-1"  data-_i="18" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>_starpu_push_task_to_waiting_list</td><td id="_tr_594_18-2"  data-_i="18" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libstarpu-1.4.so.10.0.0</td><td id="_tr_594_18-3"  data-_i="18" data-_j="3"  class=" _centered"  style="font-style: italic;" >1.79</td><td id="_tr_594_18-4"  data-_i="18" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.00</td></tr>
+<tr class="_outer_row"  id="_tr_594_19"  ondblclick="_action_4(this,19,-1, '../functions/libc.so.6_1186.html');"  style="cursor:pointer;"><td id="_tr_594_19-1"  data-_i="19" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__GI___lll_lock_wake</td><td id="_tr_594_19-2"  data-_i="19" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libc.so.6</td><td id="_tr_594_19-3"  data-_i="19" data-_j="3"  class=" _centered"  style="font-style: italic;" >1.79</td><td id="_tr_594_19-4"  data-_i="19" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.00</td></tr>
+<tr class="_outer_row"  id="_tr_594_20"  ondblclick="_action_4(this,20,-1, '../functions/libc.so.6_1156.html');"  style="cursor:pointer;"><td id="_tr_594_20-1"  data-_i="20" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__internal_syscall_cancel</td><td id="_tr_594_20-2"  data-_i="20" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libc.so.6</td><td id="_tr_594_20-3"  data-_i="20" data-_j="3"  class=" _centered"  style="font-style: italic;" >1.79</td><td id="_tr_594_20-4"  data-_i="20" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.00</td></tr>
+<tr class="_outer_row"  id="_tr_594_21"  ondblclick="_action_4(this,21,-1, '../functions/libstarpu-1.4.so.10.0.0_1045.html');"  style="cursor:pointer;"><td id="_tr_594_21-1"  data-_i="21" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>starpu_worker_can_execute_task_first_impl</td><td id="_tr_594_21-2"  data-_i="21" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libstarpu-1.4.so.10.0.0</td><td id="_tr_594_21-3"  data-_i="21" data-_j="3"  class=" _centered"  style="font-style: italic;" >1.79</td><td id="_tr_594_21-4"  data-_i="21" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.00</td></tr>
+<tr class="_outer_row"  id="_tr_594_22"  ondblclick="_action_4(this,22,-1, '../functions/libstarpu-1.4.so.10.0.0_964.html');"  style="cursor:pointer;"><td id="_tr_594_22-1"  data-_i="22" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>starpu_task_finished</td><td id="_tr_594_22-2"  data-_i="22" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libstarpu-1.4.so.10.0.0</td><td id="_tr_594_22-3"  data-_i="22" data-_j="3"  class=" _centered"  style="font-style: italic;" >1.79</td><td id="_tr_594_22-4"  data-_i="22" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.00</td></tr>
+<tr class="_outer_row"  id="_tr_594_23"  ondblclick="_action_4(this,23,-1, '../functions/libc.so.6_711.html');"  style="cursor:pointer;"><td id="_tr_594_23-1"  data-_i="23" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>_itoa_word</td><td id="_tr_594_23-2"  data-_i="23" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libc.so.6</td><td id="_tr_594_23-3"  data-_i="23" data-_j="3"  class=" _centered"  style="font-style: italic;" >1.79</td><td id="_tr_594_23-4"  data-_i="23" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.00</td></tr>
+<tr class="_outer_row"  id="_tr_594_24"  ondblclick="_action_4(this,24,-1, '../functions/libstarpu-1.4.so.10.0.0_465.html');"  style="cursor:pointer;"><td id="_tr_594_24-1"  data-_i="24" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>starpu_is_initialized@plt</td><td id="_tr_594_24-2"  data-_i="24" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libstarpu-1.4.so.10.0.0</td><td id="_tr_594_24-3"  data-_i="24" data-_j="3"  class=" _centered"  style="font-style: italic;" >1.79</td><td id="_tr_594_24-4"  data-_i="24" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.00</td></tr>
+<tr class="_outer_row"  id="_tr_594_25"  ondblclick="_action_4(this,25,-1, '../functions/libpciaccess.so.0.11.1_103.html');"  style="cursor:pointer;"><td id="_tr_594_25-1"  data-_i="25" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>pci_device_get_agp_info</td><td id="_tr_594_25-2"  data-_i="25" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libpciaccess.so.0.11.1</td><td id="_tr_594_25-3"  data-_i="25" data-_j="3"  class=" _centered"  style="font-style: italic;" >1.79</td><td id="_tr_594_25-4"  data-_i="25" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.00</td></tr>
+<tr class="_outer_row"  id="_tr_594_26"  ondblclick="_action_4(this,26,-1, '../functions/stencil_maqao_10.html');"  style="cursor:pointer;"><td id="_tr_594_26-1"  data-_i="26" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>run_starpu</td><td id="_tr_594_26-2"  data-_i="26" data-_j="2"  class=" _centered"  style="word-break:break-all;" >stencil_maqao</td><td id="_tr_594_26-3"  data-_i="26" data-_j="3"  class=" _centered"  style="font-style: italic;" >1.79</td><td id="_tr_594_26-4"  data-_i="26" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.00</td></tr>
+</table></div>
+</div>
+<script>
+function _action_4 (obj, i, j, p){open(""+p+"", "_self");}
+function _action_3 (obj, i, j, p){open("../functions/empty_function.html?fct="+p+"", "_self");}
+</script>
+<script>
+function _onresize () {
+  __maqao_legacy_onresize ();
+  var d = document.getElementById ("_tree_table_594").parentNode;
+  d.style.maxHeight = (window.innerHeight - getPos (d).y - 20)+"px";
+}
+window.onresize = _onresize;
+addLoadEvent(function(){
+  const queryString = window.location.search;
+  const params = new URLSearchParams(queryString);
+  let origin_thread = params.get("origin");
+  if (origin_thread
+  &&  origin_thread !== "miriel006.formation.cluster_75762_75762") {
+    let e = document.getElementById ("warning_other_thread");
+    if (e) {
+       let elems = origin_thread.split ("_");
+       let tid   = elems[elems.length - 1];
+       let pid   = elems[elems.length - 2];
+       let node  = "";
+       for (let i = 0; i < elems.length - 2; i++) {
+          node += elems[i];
+       }
+       e.innerHTML = "<p>Warning ! Current profile is not the requested thread {node = "+node+"; PID = "+pid+"; TID = "+tid+"} but corresponds to one with a similar structure.</p>"+                     "<p>In order to reduce disk usage, similar threads profiles have not been generated. To generate one profile for each thread, refresh the report adding the option --reduce-threads-files=off</p>";       e = document.getElementById ("warning_other_thread_box");
+       e.style.display = "";    }
+  }
+  __disable_CSV_generator_buttons (["save_button_594"]);
+  _onresize ();
+});
+</script>
+
+  <div id="MaqaoModal" class="maqao_modal">
+    <div class="maqao_modal-content">
+      <div class="maqao_modal-header">
+        <p id="maqao_modal-title"></p>
+        <span class="maqao_close">&times;</span>
+      </div>
+      <div id="maqao_modal-body" class="maqao_modal-body">
+      </div>
+    </div>
+  </div>
+</div><script>
+var tooltips_texts = ['Environment variables defined for for the thread.<br/>A value is colored in <span style="background:#e5ccb3; width:20px;">orange</span> when it changes<br/>across threads in a single run.',
+'Coverage and Time are inclusive metrics.'];
+var modal = document.getElementById('MaqaoModal');
+var span = document.getElementsByClassName("maqao_close")[0];
+span.onclick = function() {
+    modal.style.display = "none";
+}
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+const getCellValue = (tr, idx) => tr.children[idx].innerText || tr.children[idx].textContent;
+const comparer = (idx, asc) => (a, b) => ((v1, v2) => 
+    v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v2 - v1 : v1.toString().localeCompare(v2)
+    )(getCellValue(asc ? a : b, idx) === '' ? -1: (getCellValue(asc ? a : b, idx).replace(/\s/g,'')), 
+      getCellValue(asc ? b : a, idx) === '' ? -1: (getCellValue(asc ? b : a, idx).replace(/\s/g,'')));
+addLoadEvent(function(){
+  document.querySelectorAll('._fixed_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    Array.from(table.querySelectorAll('tr:nth-child(n+2)'))
+        .sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc))
+        .forEach(tr => table.appendChild(tr) );
+  })));
+});
+function __color_tree_table (__table__) {
+  if (!__table__
+  ||  ! __table__.classList.contains ("alternate_row_colors")) {
+    return ;
+  }
+  let i_visible = 1;
+  for (let i = 1, row; row = __table__.rows[i]; i++) {
+    if (row.classList.contains ("_outer_row")) {
+      if (!row.classList.contains ("_tree_hidden")) {
+        i_visible ++;
+      }
+    }
+    if (i_visible % 2 == 1) {
+      row.classList.add ("_odd_row");
+    }
+    else {
+      row.classList.remove ("_odd_row");
+    }
+  }
+}
+addLoadEvent(function(){
+  document.querySelectorAll("._tree_table").forEach(tab => __color_tree_table (tab));
+  document.querySelectorAll('._tree_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    let last_id = "";
+    const t_outermost = new Array ();
+    const t_children  = new Map ();
+    for (let i = 1, row; row = table.rows[i]; i++) {
+      if (row.classList.contains ("_outer_row")) {
+        t_outermost.push (row);
+        last_id = row.id;
+        t_children [last_id] = new Array ();
+      }
+      else {
+        t_children [last_id].push (row);
+      }
+    }
+    t_outermost.sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc));
+    for (let i = 0, row; row = t_outermost[i]; i++) {
+      table.appendChild(row)
+      for (let j = 0, child; child = t_children[row.id][j]; j++) {
+        table.appendChild(child)
+      }
+    }
+    __color_tree_table (table);
+  })));
+});
+// Hide unselected tabs
+addLoadEvent(function(){
+  var x = document.getElementsByClassName("_tab_header_li");
+  for (var i = 0; i < x.length; i++) {
+    if (x[i].classList.contains("selected_tab") == false) {
+      var e = document.getElementById (x[i].dataset.tab);
+      e.style.display = "none";
+    }
+  }
+});
+</script>
+</body>
+</html>

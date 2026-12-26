@@ -1,0 +1,13 @@
+/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c: 115 - 128
+--------------------------------------------------------------------------------
+
+115:         for (int x = 1; x < width - 1; x++)
+116:         {
+117:             ELEMENT_TYPE value = center[y * width + x];
+[...]
+123:                     value += lines[sy][x + sx - 1]
+124:                         * stencil_coefs[sy * STENCIL_WIDTH + sx];
+125:                 }
+126:             }
+127: 
+128:             dst[y * width + x] = value;

@@ -1,0 +1,175 @@
+address;source_location;insn;indent
+0x403250;:0;MOV	0x10(%RSP),%EAX;
+0x403254;:0;MOV	0x18(%RSP),%R13;
+0x403259;:0;MOV	$0x1,%EBX;
+0x40325e;:0;MOV	%RAX,%R9;
+0x403261;:0;NEG	%R13;
+0x403264;:0;MOV	%RAX,0x20(%RSP);
+0x403269;:0;NEG	%R9;
+0x40326c;:0;AND	$0x190,%R13D;
+0x403273;:0;AND	$0x190,%R9D;
+0x40327a;:0;LEA	0x80(%RSP,%R13,1),%R13;
+0x403282;:0;LEA	0x80(%RSP,%R9,1),%R15;
+0x40328a;:0;JMP	4032e0 <run_starpu+0x2f0>;
+0x403290;:0;SUB	$0x8,%RSP;  (27) 
+0x403294;:0;MOV	(%R13,%RBX,8),%R8;  (27) 
+0x403299;:0;MOV	-0x8(%R13,%RBX,8),%RDX;  (27) 
+0x40329e;:0;XOR	%EAX,%EAX;  (27) 
+0x4032a0;:0;PUSH	$0;  (27) 
+0x4032a2;:0;MOV	$0x1,%R9D;  (27) 
+0x4032a8;:0;MOV	$0x1,%ECX;  (27) 
+0x4032ad;:0;MOV	$0x1,%ESI;  (27) 
+0x4032b2;:0;PUSH	$0x4;  (27) 
+0x4032b4;:0;MOV	$0x406120,%EDI;  (27) 
+0x4032b9;:0;PUSH	%R14;  (27) 
+0x4032bb;:0;PUSH	$0x20000;  (27) 
+0x4032c0;:0;PUSHQ	(%R15,%RBX,8);  (27) 
+0x4032c4;:0;PUSH	$0x2;  (27) 
+0x4032c6;:0;PUSHQ	0x8(%R13,%RBX,8);  (27) 
+0x4032cb;:0;ADD	$0x1,%RBX;  (27) 
+0x4032cf;:0;CALL	401190 <starpu_task_insert@plt>;  (27) 
+0x4032d4;:0;ADD	$0x40,%RSP;  (27) 
+0x4032d8;:0;TEST	%EAX,%EAX;  (27) 
+0x4032da;:0;JNE	40360f <run_starpu+0x61f>;  (27) 
+0x4032e0;:0;CMP	%EBX,%EBP;  (27) 
+0x4032e2;:0;JGE	403290 <run_starpu+0x2a0>;  (27) 
+0x4032e4;:0;CALL	4011a0 <starpu_task_wait_for_all@plt>;
+0x4032e9;:0;MOV	0x14(%R12),%EAX;
+0x4032ee;:0;TEST	%EAX,%EAX;
+0x4032f0;:0;JNE	403330 <run_starpu+0x340>;
+0x4032f2;:0;MOV	0x18(%R12),%R13D;
+0x4032f7;:0;TEST	%R13D,%R13D;
+0x4032fa;:0;JNE	40342f <run_starpu+0x43f>;
+0x403300;:0;ADDL	$0x1,0x8(%RSP);
+0x403305;:0;MOV	0x8(%RSP),%EAX;
+0x403309;:0;CMP	%EAX,0xc(%R12);
+0x40330e;:0;JLE	4033c5 <run_starpu+0x3d5>;
+0x403314;:0;MOV	0x18(%RSP),%EAX;
+0x403318;:0;MOV	0x10(%RSP),%ECX;
+0x40331c;:0;MOV	%EAX,0x10(%RSP);
+0x403320;:0;MOV	%ECX,0x18(%RSP);
+0x403324;:0;JMP	403250 <run_starpu+0x260>;
+0x403330;:0;MOV	0x28(%RSP),%ECX;
+0x403334;:0;XOR	%EBX,%EBX;
+0x403336;:0;TEST	%ECX,%ECX;
+0x403338;:0;JS	403526 <run_starpu+0x536>;
+0x40333e;:0;XCHG	%AX,%AX;
+0x403340;:0;MOV	(%R15,%RBX,8),%RDI;  (32) 
+0x403344;:0;MOV	$0x1,%ESI;  (32) 
+0x403349;:0;CALL	401080 <starpu_data_acquire@plt>;  (32) 
+0x40334e;:0;TEST	%EAX,%EAX;  (32) 
+0x403350;:0;JNE	40363c <run_starpu+0x64c>;  (32) 
+0x403356;:0;ADD	$0x1,%RBX;  (32) 
+0x40335a;:0;LEA	-0x1(%RBX),%EAX;  (32) 
+0x40335d;:0;CMP	%EAX,%EBP;  (32) 
+0x40335f;:0;JGE	403340 <run_starpu+0x350>;  (32) 
+0x403361;:0;MOV	0x14(%R12),%EBX;
+0x403366;:0;TEST	%EBX,%EBX;
+0x403368;:0;JNE	403526 <run_starpu+0x536>;
+0x40336e;:0;MOV	0x18(%R12),%EAX;
+0x403373;:0;TEST	%EAX,%EAX;
+0x403375;:0;JNE	40343d <run_starpu+0x44d>;
+0x40337b;:0;MOV	0x20(%RSP),%RDX;
+0x403380;:0;MOV	0x28(%RSP),%EAX;
+0x403384;:0;NEG	%RDX;
+0x403387;:0;AND	$0x32,%EDX;
+0x40338a;:0;ADD	%RDX,%RAX;
+0x40338d;:0;LEA	0x88(%RSP,%RAX,8),%RBX;
+0x403395;:0;NOPW	%CS:(%RAX,%RAX,1);
+0x4033a0;:0;MOV	(%R15),%RDI;  (28) 
+0x4033a3;:0;ADD	$0x8,%R15;  (28) 
+0x4033a7;:0;CALL	401140 <starpu_data_release@plt>;  (28) 
+0x4033ac;:0;CMP	%R15,%RBX;  (28) 
+0x4033af;:0;JNE	4033a0 <run_starpu+0x3b0>;  (28) 
+0x4033b1;:0;ADDL	$0x1,0x8(%RSP);
+0x4033b6;:0;MOV	0x8(%RSP),%EAX;
+0x4033ba;:0;CMP	%EAX,0xc(%R12);
+0x4033bf;:0;JG	403314 <run_starpu+0x324>;
+0x40342f;:0;MOV	0x28(%RSP),%EDX;
+0x403433;:0;XOR	%EBX,%EBX;
+0x403435;:0;TEST	%EDX,%EDX;
+0x403437;:0;JNS	403340 <run_starpu+0x350>;
+0x40343d;:0;MOV	0x8(%RSP),%ESI;
+0x403441;:0;MOV	$0x40411b,%EDI;
+0x403446;:0;XOR	%EAX,%EAX;
+0x403448;:0;XOR	%EBX,%EBX;
+0x40344a;:0;CALL	401030 <printf@plt>;
+0x40344f;:0;MOV	0x20(%RSP),%RAX;
+0x403454;:0;MOV	$0x404134,%EDI;
+0x403459;:0;MOV	0x50(%RSP,%RAX,8),%R13;
+0x40345e;:0;CALL	4011c0 <puts@plt>;
+0x403463;:0;MOV	0x4(%R12),%R10D;
+0x403468;:0;TEST	%R10D,%R10D;
+0x40346b;:0;JLE	4034fc <run_starpu+0x50c>;
+0x403471;:0;MOV	%EBP,0x2c(%RSP);
+0x403475;:0;NOPW	%CS:(%RAX,%RAX,1);
+0x403480;:0;MOV	%EBX,%ESI;  (30) 
+0x403482;:0;MOV	$0x40413a,%EDI;  (30) 
+0x403487;:0;XOR	%EAX,%EAX;  (30) 
+0x403489;:0;XOR	%EBP,%EBP;  (30) 
+0x40348b;:0;CALL	401030 <printf@plt>;  (30) 
+0x403490;:0;MOV	(%R12),%EAX;  (30) 
+0x403494;:0;TEST	%EAX,%EAX;  (30) 
+0x403496;:0;JG	4034a5 <run_starpu+0x4b5>;  (30) 
+0x403498;:0;JMP	4034d1 <run_starpu+0x4e1>;  (30) 
+0x4034a0;:0;CMP	$0x14,%EBP;    (31) 
+0x4034a3;:0;JE	403518 <run_starpu+0x528>;    (31) 
+0x4034a5;:0;IMUL	%EBX,%EAX;    (31) 
+0x4034a8;:0;VXORPD	%XMM2,%XMM2,%XMM2;    (31) 
+0x4034ac;:0;MOV	$0x404142,%EDI;    (31) 
+0x4034b1;:0;ADD	%EBP,%EAX;    (31) 
+0x4034b3;:0;ADD	$0x1,%EBP;    (31) 
+0x4034b6;:0;MOV	%EAX,%EAX;    (31) 
+0x4034b8;:0;VCVTSS2SD	(%R13,%RAX,4),%XMM2,%XMM0;    (31) 
+0x4034bf;:0;MOV	$0x1,%EAX;    (31) 
+0x4034c4;:0;CALL	401030 <printf@plt>;    (31) 
+0x4034c9;:0;MOV	(%R12),%EAX;    (31) 
+0x4034cd;:0;CMP	%EBP,%EAX;    (31) 
+0x4034cf;:0;JG	4034a0 <run_starpu+0x4b0>;    (31) 
+0x4034d1;:0;MOV	$0x40414b,%EDI;  (30) 
+0x4034d6;:0;ADD	$0x1,%EBX;  (30) 
+0x4034d9;:0;CALL	4011c0 <puts@plt>;  (30) 
+0x4034de;:0;CMP	0x4(%R12),%EBX;  (30) 
+0x4034e3;:0;JGE	403599 <run_starpu+0x5a9>;  (30) 
+0x4034e9;:0;CMP	$0x64,%EBX;  (30) 
+0x4034ec;:0;JNE	403480 <run_starpu+0x490>;  (30) 
+0x4034ee;:0;MOV	$0x404136,%EDI;
+0x4034f3;:0;MOV	0x2c(%RSP),%EBP;
+0x4034f7;:0;CALL	4011c0 <puts@plt>;
+0x4034fc;:0;MOV	$0x5d,%EDI;
+0x403501;:0;CALL	401150 <putchar@plt>;
+0x403506;:0;MOV	$0x404055,%EDI;
+0x40350b;:0;CALL	4011c0 <puts@plt>;
+0x403510;:0;JMP	403586 <run_starpu+0x596>;
+0x403518;:0;MOV	$0x404136,%EDI;  (30) 
+0x40351d;:0;XOR	%EAX,%EAX;  (30) 
+0x40351f;:0;CALL	401030 <printf@plt>;  (30) 
+0x403524;:0;JMP	4034d1 <run_starpu+0x4e1>;  (30) 
+0x403526;:0;MOV	0x8(%RSP),%ECX;
+0x40352a;:0;MOV	$0x404101,%EDX;
+0x40352f;:0;MOV	$0x20,%ESI;
+0x403534;:0;XOR	%EAX,%EAX;
+0x403536;:0;LEA	0x60(%RSP),%RDI;
+0x40353b;:0;CALL	4011d0 <snprintf@plt>;
+0x403540;:0;MOV	$0x404113,%ESI;
+0x403545;:0;LEA	0x60(%RSP),%RDI;
+0x40354a;:0;CALL	4010f0 <fopen@plt>;
+0x40354f;:0;MOV	%RAX,%RBX;
+0x403552;:0;TEST	%RAX,%RAX;
+0x403555;:0;JE	401214 <run_starpu.cold>;
+0x40355b;:0;MOV	0x20(%RSP),%RAX;
+0x403560;:0;MOV	%R12,%RDX;
+0x403563;:0;MOV	%RBX,%RDI;
+0x403566;:0;MOV	0x50(%RSP,%RAX,8),%RSI;
+0x40356b;:0;CALL	402c20 <write_mesh_to_file>;
+0x403570;:0;MOV	%RBX,%RDI;
+0x403573;:0;CALL	4010e0 <fclose@plt>;
+0x403578;:0;MOV	0x18(%R12),%R11D;
+0x40357d;:0;TEST	%R11D,%R11D;
+0x403580;:0;JNE	40343d <run_starpu+0x44d>;
+0x403586;:0;MOV	0x28(%RSP),%R9D;
+0x40358b;:0;TEST	%R9D,%R9D;
+0x40358e;:0;JNS	40337b <run_starpu+0x38b>;
+0x403594;:0;JMP	403300 <run_starpu+0x310>;
+0x403599;:0;MOV	0x2c(%RSP),%EBP;
+0x40359d;:0;JMP	4034fc <run_starpu+0x50c>;

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html translate="no" lang="en-US"><head><title>ONEVIEW</title>
+<meta charset="utf-8" />
+<meta name="google" content="notranslate" />
+<link rel="stylesheet" type="text/css" media="screen" href="../css/ui.jqgrid.css" />
+<link rel="stylesheet" type="text/css" href="../css/themes/redmond_custom/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="../css/themes/redmond_custom/jquery.jqplot.min.css" />
+<link rel="stylesheet" type="text/css" href="../css/MAQAO_theme.css" />
+<link rel="stylesheet" type="text/css" href="../css/maqao_modal.css" />
+<link rel="stylesheet" type="text/css" href="../css/global_noheader.css" />
+<script src="../js/jquery-1.9.0.min.js" ></script>
+<script src="../js/jquery-ui-1.10.3.custom.min.js" ></script>
+<script src="../js/grid.locale-en.js" ></script>
+<script src="../js/jquery.jqGrid.min.js" ></script>
+<script src="../js/d3.min.js" ></script>
+<script class="include" src="../js/chart.min.js"></script>
+<script class="include" src="../js/maqao_utils.js"></script>
+<script src="../js/flamegraph.js" ></script>
+<script>
+addLoadEvent(function(){
+  var theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    loadCSS("../css/"+theme+".css");
+  }
+  else {
+    localStorage.setItem("__MAQAO_OV_theme__", "MAQAO_theme");
+    loadCSS("../css/MAQAO_theme.css");
+  }
+});
+</script>
+</head><body>
+<div id="__chartJS_tooltip" class="tt_chartJS"></div>
+<div id="anchor_file_start"></div>
+<div id="maqao_content">
+<div class="_fixed_box" ><h3 class="_header">Detailed Categorization - results/avx2_512</h3>
+<div class="_content"><div class="_div_table" ><div style="overflow:auto;">
+<table id="_tree_table_0" class="_tree_table _no_auto_sorting"><tr><th class="_freezed_row  _left "><span></span>ID</th><th class="_freezed_row "><span></span>Time(s)</th><th class="_freezed_row "><span></span>Binary(%)</th><th class="_freezed_row "><span></span>MPI(%)</th><th class="_freezed_row "><span></span>OMP(%)</th><th class="_freezed_row "><span></span>Math(%)</th><th class="_freezed_row "><span></span>System(%)</th><th class="_freezed_row "><span></span>Pthread(%)</th><th class="_freezed_row "><span></span>IO(%)</th><th class="_freezed_row "><span></span>String(%)</th><th class="_freezed_row "><span></span>Memory(%)</th><th class="_freezed_row "><span></span>Others(%)</th></tr>
+<tr class="_outer_row"  id="_tr_0_1" ><td id="_tr_0_1-1"  data-_i="1" data-_j="1"  class=" _left" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BC;</span>run<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_0_1-2"  data-_i="1" data-_j="2"  class=" _centered" >0.28</td><td id="_tr_0_1-3"  data-_i="1" data-_j="3"  class=" _centered" >64.91</td><td id="_tr_0_1-4"  data-_i="1" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_0_1-5"  data-_i="1" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_0_1-6"  data-_i="1" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_0_1-7"  data-_i="1" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_0_1-8"  data-_i="1" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_0_1-9"  data-_i="1" data-_j="9"  class=" _centered" >0.00</td><td id="_tr_0_1-10"  data-_i="1" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_0_1-11"  data-_i="1" data-_j="11"  class=" _centered" >31.58</td><td id="_tr_0_1-12"  data-_i="1" data-_j="12"  class=" _centered" >3.51</td></tr>
+<tr class="_tr_0_1"  id="_tr_0_1_1" ><td id="_tr_0_1_1-1"  data-_i="2" data-_j="1"  class=" _left" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:15px;cursor:pointer;" >&#x25BC;</span>Node miriel006.formation.cluster<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_0_1_1-2"  data-_i="2" data-_j="2"  class=" _centered" >0.28</td><td id="_tr_0_1_1-3"  data-_i="2" data-_j="3"  class=" _centered" >64.91</td><td id="_tr_0_1_1-4"  data-_i="2" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_0_1_1-5"  data-_i="2" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_0_1_1-6"  data-_i="2" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_0_1_1-7"  data-_i="2" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_0_1_1-8"  data-_i="2" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_0_1_1-9"  data-_i="2" data-_j="9"  class=" _centered" >0.00</td><td id="_tr_0_1_1-10"  data-_i="2" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_0_1_1-11"  data-_i="2" data-_j="11"  class=" _centered" >31.58</td><td id="_tr_0_1_1-12"  data-_i="2" data-_j="12"  class=" _centered" >3.51</td></tr>
+<tr class="_tr_0_1_1"  id="_tr_0_1_1_1" ><td id="_tr_0_1_1_1-1"  data-_i="3" data-_j="1"  class=" _left" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:30px;cursor:pointer;" >&#x25BC;</span>Process 75638<span onclick="_click_expand(this)" class="span_expand">&#8211;</span></td><td id="_tr_0_1_1_1-2"  data-_i="3" data-_j="2"  class=" _centered" >0.28</td><td id="_tr_0_1_1_1-3"  data-_i="3" data-_j="3"  class=" _centered" >64.91</td><td id="_tr_0_1_1_1-4"  data-_i="3" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_0_1_1_1-5"  data-_i="3" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_0_1_1_1-6"  data-_i="3" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_0_1_1_1-7"  data-_i="3" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_0_1_1_1-8"  data-_i="3" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_0_1_1_1-9"  data-_i="3" data-_j="9"  class=" _centered" >0.00</td><td id="_tr_0_1_1_1-10"  data-_i="3" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_0_1_1_1-11"  data-_i="3" data-_j="11"  class=" _centered" >31.58</td><td id="_tr_0_1_1_1-12"  data-_i="3" data-_j="12"  class=" _centered" >3.51</td></tr>
+<tr class="_tr_0_1_1_1"  id="_tr_0_1_1_1_1" ><td id="_tr_0_1_1_1_1-1"  data-_i="4" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Process 75638</td><td id="_tr_0_1_1_1_1-2"  data-_i="4" data-_j="2"  class=" _centered" >0.28</td><td id="_tr_0_1_1_1_1-3"  data-_i="4" data-_j="3"  class=" _centered" >64.91</td><td id="_tr_0_1_1_1_1-4"  data-_i="4" data-_j="4"  class=" _centered" >0.00</td><td id="_tr_0_1_1_1_1-5"  data-_i="4" data-_j="5"  class=" _centered" >0.00</td><td id="_tr_0_1_1_1_1-6"  data-_i="4" data-_j="6"  class=" _centered" >0.00</td><td id="_tr_0_1_1_1_1-7"  data-_i="4" data-_j="7"  class=" _centered" >0.00</td><td id="_tr_0_1_1_1_1-8"  data-_i="4" data-_j="8"  class=" _centered" >0.00</td><td id="_tr_0_1_1_1_1-9"  data-_i="4" data-_j="9"  class=" _centered" >0.00</td><td id="_tr_0_1_1_1_1-10"  data-_i="4" data-_j="10"  class=" _centered" >0.00</td><td id="_tr_0_1_1_1_1-11"  data-_i="4" data-_j="11"  class=" _centered" >31.58</td><td id="_tr_0_1_1_1_1-12"  data-_i="4" data-_j="12"  class=" _centered" >3.51</td></tr>
+</table></div>
+</div>
+</div></div>
+  <div id="MaqaoModal" class="maqao_modal">
+    <div class="maqao_modal-content">
+      <div class="maqao_modal-header">
+        <p id="maqao_modal-title"></p>
+        <span class="maqao_close">&times;</span>
+      </div>
+      <div id="maqao_modal-body" class="maqao_modal-body">
+      </div>
+    </div>
+  </div>
+</div><script>
+var tooltips_texts = [];
+var modal = document.getElementById('MaqaoModal');
+var span = document.getElementsByClassName("maqao_close")[0];
+span.onclick = function() {
+    modal.style.display = "none";
+}
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+const getCellValue = (tr, idx) => tr.children[idx].innerText || tr.children[idx].textContent;
+const comparer = (idx, asc) => (a, b) => ((v1, v2) => 
+    v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v2 - v1 : v1.toString().localeCompare(v2)
+    )(getCellValue(asc ? a : b, idx) === '' ? -1: (getCellValue(asc ? a : b, idx).replace(/\s/g,'')), 
+      getCellValue(asc ? b : a, idx) === '' ? -1: (getCellValue(asc ? b : a, idx).replace(/\s/g,'')));
+addLoadEvent(function(){
+  document.querySelectorAll('._fixed_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    Array.from(table.querySelectorAll('tr:nth-child(n+2)'))
+        .sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc))
+        .forEach(tr => table.appendChild(tr) );
+  })));
+});
+function __color_tree_table (__table__) {
+  if (!__table__
+  ||  ! __table__.classList.contains ("alternate_row_colors")) {
+    return ;
+  }
+  let i_visible = 1;
+  for (let i = 1, row; row = __table__.rows[i]; i++) {
+    if (row.classList.contains ("_outer_row")) {
+      if (!row.classList.contains ("_tree_hidden")) {
+        i_visible ++;
+      }
+    }
+    if (i_visible % 2 == 1) {
+      row.classList.add ("_odd_row");
+    }
+    else {
+      row.classList.remove ("_odd_row");
+    }
+  }
+}
+addLoadEvent(function(){
+  document.querySelectorAll("._tree_table").forEach(tab => __color_tree_table (tab));
+  document.querySelectorAll('._tree_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    let last_id = "";
+    const t_outermost = new Array ();
+    const t_children  = new Map ();
+    for (let i = 1, row; row = table.rows[i]; i++) {
+      if (row.classList.contains ("_outer_row")) {
+        t_outermost.push (row);
+        last_id = row.id;
+        t_children [last_id] = new Array ();
+      }
+      else {
+        t_children [last_id].push (row);
+      }
+    }
+    t_outermost.sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc));
+    for (let i = 0, row; row = t_outermost[i]; i++) {
+      table.appendChild(row)
+      for (let j = 0, child; child = t_children[row.id][j]; j++) {
+        table.appendChild(child)
+      }
+    }
+    __color_tree_table (table);
+  })));
+});
+// Hide unselected tabs
+addLoadEvent(function(){
+  var x = document.getElementsByClassName("_tab_header_li");
+  for (var i = 0; i < x.length; i++) {
+    if (x[i].classList.contains("selected_tab") == false) {
+      var e = document.getElementById (x[i].dataset.tab);
+      e.style.display = "none";
+    }
+  }
+});
+</script>
+</body>
+</html>

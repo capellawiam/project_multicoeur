@@ -1,0 +1,27 @@
+\frametitle{V2.1 — AVX2 + Ping-Pong}
+\relax
+\begin{onlyenv}<1>
+\small V2 recopie les résultats après chaque pas. Deux buffers permettent de supprimer ces recopies.
+\begin{center}
+\begin{tikzpicture}[node distance=23mm]
+\node[boite,minimum width=28mm] (a) {Buffer A\\lecture};
+\node[boite,right=of a,minimum width=28mm] (b) {Buffer B\\écriture};
+\draw[fleche] (a.north east) to[bend left=25] node[above,font=\small]{pas $t$} (b.north west);
+\draw[fleche,Teal] (b.south west) to[bend left=25] node[below,font=\small]{pas $t+1$ : rôles inversés} (a.south east);
+\end{tikzpicture}
+\end{center}
+\begin{lstlisting}
+avx2_stencil_func(src, dst, settings);
+float *tmp = src; src = dst; dst = tmp;
+\end{lstlisting}
+\small Bords initialisés dans les deux buffers ; copie finale seulement si nécessaire.
+\end{onlyenv}
+\begin{onlyenv}<2>
+\begin{center}
+\includegraphics[width=\linewidth,height=47mm,keepaspectratio]{../benchmark_avx2_ping_pong/results/gflops.png}
+\end{center}
+\small V2.1 : \textbf{28,2 GFLOP/s} à $1024^2$, \textbf{9,7} à $2048^2$, \textbf{20,7} à $4096^2$.
+\precision{Miriel, 100 pas, 5 répétitions ; moyenne $\pm$ écart-type. Échelle verticale resserrée.}
+\end{onlyenv}
+\resultat{Miriel : $1024^2$, \textbf{90,6 $\rightarrow$ 66,6 ms}.\\À $2048^2$ : \textbf{590 $\rightarrow$ 779 ms} (+32\,\%). Cette anomalie reste inexpliquée.}
+

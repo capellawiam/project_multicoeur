@@ -1,0 +1,22 @@
+address;source_location;insn;indent
+0x402f10;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:124;VMULSS	-0x4(%RCX,%RAX,1),%XMM1,%XMM0;
+0x402f16;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:124;VMULSS	-0x4(%RSI,%RAX,1),%XMM2,%XMM3;
+0x402f1c;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:123;VADDSS	(%RAX),%XMM3,%XMM3;
+0x402f20;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:123;VADDSS	%XMM3,%XMM0,%XMM0;
+0x402f24;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:124;VMULSS	-0x4(%RDX,%RAX,1),%XMM2,%XMM3;
+0x402f2a;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:123;VADDSS	%XMM0,%XMM3,%XMM3;
+0x402f2e;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:124;VMULSS	(%RSI,%RAX,1),%XMM1,%XMM0;
+0x402f33;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:123;VADDSS	%XMM3,%XMM0,%XMM0;
+0x402f37;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:124;VMULSS	(%RDX,%RAX,1),%XMM1,%XMM3;
+0x402f3c;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:123;VSUBSS	(%RCX,%RAX,1),%XMM0,%XMM0;
+0x402f41;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:123;VADDSS	%XMM0,%XMM3,%XMM3;
+0x402f45;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:124;VMULSS	0x4(%RSI,%RAX,1),%XMM2,%XMM0;
+0x402f4b;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:123;VADDSS	%XMM3,%XMM0,%XMM0;
+0x402f4f;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:124;VMULSS	0x4(%RCX,%RAX,1),%XMM1,%XMM3;
+0x402f55;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:123;VADDSS	%XMM0,%XMM3,%XMM3;
+0x402f59;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:124;VMULSS	0x4(%RDX,%RAX,1),%XMM2,%XMM0;
+0x402f5f;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:123;VADDSS	%XMM3,%XMM0,%XMM0;
+0x402f63;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:128;VMOVSS	%XMM0,(%R9,%RAX,1);
+0x402f69;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:115;ADD	$0x4,%RAX;
+0x402f6d;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:115;CMP	%RDI,%RAX;
+0x402f70;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:115;JNE	402f10 <stencil_cpu+0x230>;

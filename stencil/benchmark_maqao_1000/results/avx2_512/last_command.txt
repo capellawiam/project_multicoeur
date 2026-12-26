@@ -1,0 +1,1 @@
+maqao oneview -R1 -xp=results/avx2_512 -- /home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao --version 2 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 1000 --nb-repeat 1 

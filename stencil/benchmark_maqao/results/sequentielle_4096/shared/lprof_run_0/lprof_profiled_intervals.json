@@ -1,0 +1,20 @@
+{
+  "content":
+    {
+      "miriel006.formation.cluster":
+        {
+          "72343":
+            {
+              "72343":
+                [
+                  {
+                    "end_sec": 1798294971,
+                    "start_nsec": 918303949,
+                    "end_nsec": 763191427,
+                    "start_sec": 1798294961
+                  }
+                ]
+            }
+        }
+    }
+}

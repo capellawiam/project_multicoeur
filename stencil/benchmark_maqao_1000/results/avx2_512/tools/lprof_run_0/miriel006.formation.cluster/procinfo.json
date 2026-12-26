@@ -1,0 +1,21 @@
+{
+  "content": {
+    "proc_name"          : "Core_i7X_Xeon_E5_v3_E7_v3",
+    "hostname"           : "miriel006.formation.cluster",
+    "architecture_code"  : "2",
+    "uarchitecture_code" : "27",
+    "architecture"       : "x86_64",
+    "uarchitecture"      : "HASWELL_E",
+    "cpui_model_name"    : "Intel(R) Xeon(R) CPU E5-2680 v3 @ 2.50GHz",
+    "cpui_cache_size"    : "15360 KB",
+    "cpui_cpu_cores"     : "12",
+    "max_frequency"          : "2500000",
+    "cur_frequency"      : "2500166",
+    "driver_frequency"   : "intel_cpufreq",
+    "scaling_governor"   : "performance",
+    "huge_pages"         : "always",
+    "os_version"         : "Linux 5.14.0-687.26.1.el9_8.x86_64 #1 SMP PREEMPT_DYNAMIC Tue Jul 14 16:32:02 EDT 2026",
+    "perf_event_paranoid"      : "-1",
+    "is_lstopo"          : false,
+  }
+}

@@ -1,0 +1,10 @@
+/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c: 491 - 503
+--------------------------------------------------------------------------------
+
+491:                 for (x = margin_x; x < p_settings->mesh_width - margin_x; x++)
+[...]
+499:                                         value +=
+500:                                             p_mesh[(y + stencil_y - margin_y) * p_settings->mesh_width + (x + stencil_x - margin_x)] * stencil_coefs[stencil_y * STENCIL_WIDTH + stencil_x];
+501:                                 }
+502:                         }
+503:                         p_temporary_mesh[y * p_settings->mesh_width + x] = value;

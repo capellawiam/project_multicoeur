@@ -1,0 +1,421 @@
+address;source_location;insn;indent
+0x402030;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:527;MOV	-0x110(%RBP),%RDI;
+0x402037;:0;CALL	401130 <malloc@plt>;
+0x40203c;:0;MOV	%RAX,%R12;
+0x40203f;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:531;TEST	%RAX,%RAX;
+0x402042;:0;JE	402a04 <main+0x17c4>;
+0x402048;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:543;CMPL	$0x1,-0x88(%RBP);
+0x40204f;:0;JLE	4025ff <main+0x13bf>;
+0x402055;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;MOV	-0x11c(%RBP),%EBX;
+0x40205b;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:547;LEA	-0x8(%R15),%R11D;
+0x40205f;:0;MOV	%R15D,%R8D;
+0x402062;:0;XOR	%R9D,%R9D;
+0x402065;:0;MOV	-0x128(%RBP),%RAX;
+0x40206c;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:547;LEA	(%R15,%R15,1),%R10D;
+0x402070;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMOVSS	0x2348(%RIP),%XMM2;
+0x402078;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:543;MOV	$0x1,%R13D;
+0x40207e;:0;SUB	$0x1,%RAX;
+0x402082;:0;MOV	%RAX,-0x90(%RBP);
+0x402089;:0;NOPL	(%RAX);
+0x402090;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:543;ADD	$0x1,%R13D;  (5) 
+0x402094;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:547;CMP	$0x9,%R15D;  (5) 
+0x402098;:0;JLE	402169 <main+0xf29>;  (5) 
+0x40209e;:0;MOV	%R9D,%EAX;  (5) 
+0x4020a1;:0;MOV	%R8D,%EDI;  (5) 
+0x4020a4;:0;SAL	$0x2,%RDI;  (5) 
+0x4020a8;:0;LEA	(%R14,%RAX,4),%RCX;  (5) 
+0x4020ac;:0;MOV	%R10D,%EAX;  (5) 
+0x4020af;:0;LEA	(%R14,%RDI,1),%RSI;  (5) 
+0x4020b3;:0;LEA	(%R14,%RAX,4),%RDX;  (5) 
+0x4020b7;:0;ADD	%R12,%RDI;  (5) 
+0x4020ba;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:555;MOV	$0x1,%EAX;  (5) 
+0x4020bf;:0;NOP;  (5) 
+0x4020c0;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:304;VMOVUPS	-0x4(%RCX,%RAX,4),%YMM6;    (7) 
+0x4020c6;:0;VMULPS	0x22d2(%RIP),%YMM6,%YMM0;    (7) 
+0x4020ce;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:849;VMOVUPS	(%RSI,%RAX,4),%YMM1;    (7) 
+0x4020d3;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:304;VMOVUPS	-0x4(%RSI,%RAX,4),%YMM6;    (7) 
+0x4020d9;:0;VMULPS	0x22df(%RIP),%YMM6,%YMM3;    (7) 
+0x4020e1;:0;VMOVUPS	-0x4(%RDX,%RAX,4),%YMM5;    (7) 
+0x4020e7;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:304;VMOVUPS	(%RCX,%RAX,4),%YMM7;    (7) 
+0x4020ec;:0;VMOVUPS	(%RDX,%RAX,4),%YMM4;    (7) 
+0x4020f1;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:304;VMOVUPS	0x4(%RCX,%RAX,4),%YMM6;    (7) 
+0x4020f7;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:133;VADDPS	%YMM1,%YMM0,%YMM0;    (7) 
+0x4020fb;:0;VADDPS	%YMM3,%YMM0,%YMM0;    (7) 
+0x4020ff;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:304;VMULPS	0x2299(%RIP),%YMM5,%YMM3;    (7) 
+0x402107;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:304;VMOVUPS	0x4(%RSI,%RAX,4),%YMM5;    (7) 
+0x40210d;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:133;VADDPS	%YMM3,%YMM0,%YMM0;    (7) 
+0x402111;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:304;VMULPS	0x22a7(%RIP),%YMM7,%YMM3;    (7) 
+0x402119;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:304;VMOVUPS	0x4(%RDX,%RAX,4),%YMM7;    (7) 
+0x40211f;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:133;VADDPS	%YMM3,%YMM0,%YMM0;    (7) 
+0x402123;:0;VSUBPS	%YMM1,%YMM0,%YMM0;    (7) 
+0x402127;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:304;VMULPS	0x2291(%RIP),%YMM4,%YMM1;    (7) 
+0x40212f;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:133;VADDPS	%YMM1,%YMM0,%YMM0;    (7) 
+0x402133;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:304;VMULPS	0x2265(%RIP),%YMM6,%YMM1;    (7) 
+0x40213b;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:133;VADDPS	%YMM1,%YMM0,%YMM0;    (7) 
+0x40213f;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:304;VMULPS	0x2279(%RIP),%YMM5,%YMM1;    (7) 
+0x402147;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:133;VADDPS	%YMM1,%YMM0,%YMM0;    (7) 
+0x40214b;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:304;VMULPS	0x224d(%RIP),%YMM7,%YMM1;    (7) 
+0x402153;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:133;VADDPS	%YMM1,%YMM0,%YMM0;    (7) 
+0x402157;/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h:855;VMOVUPS	%YMM0,(%RDI,%RAX,4);    (7) 
+0x40215c;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:547;ADD	$0x8,%RAX;    (7) 
+0x402160;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:547;CMP	%EAX,%R11D;    (7) 
+0x402163;:0;JG	4020c0 <main+0xe80>;    (7) 
+0x402169;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:577;CMP	%EBX,-0x84(%RBP);  (5) 
+0x40216f;:0;JLE	402568 <main+0x1328>;  (5) 
+0x402175;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%RBX,%R9,1),%EDX;  (5) 
+0x402179;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:579;LEA	(%R8,%RBX,1),%EAX;  (5) 
+0x40217d;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;MOVSXD	%EDX,%RDX;  (5) 
+0x402180;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:579;CLTQ;  (5) 
+0x402182;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RDX,4),%XMM0;  (5) 
+0x402188;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%RBX,%R10,1),%EDX;  (5) 
+0x40218c;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:579;VMOVSS	(%R14,%RAX,4),%XMM3;  (5) 
+0x402192;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;MOVSXD	%EDX,%RDX;  (5) 
+0x402195;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RDX,4),%XMM1;  (5) 
+0x40219b;:0;CMPB	$0,-0xb1(%RBP);  (5) 
+0x4021a2;:0;JE	402650 <main+0x1410>;  (5) 
+0x4021a8;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;MOV	-0x90(%RBP),%RDI;  (5) 
+0x4021af;:0;MOV	%R9D,%EDX;  (5) 
+0x4021b2;:0;VMOVAPS	%XMM2,%XMM6;  (5) 
+0x4021b6;:0;VMOVSS	0x21e2(%RIP),%XMM5;  (5) 
+0x4021be;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;MOV	-0xc0(%RBP),%ECX;  (5) 
+0x4021c4;:0;MOV	-0xbc(%RBP),%ESI;  (5) 
+0x4021ca;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;ADD	%RDI,%RDX;  (5) 
+0x4021cd;:0;VMOVSS	(%R14,%RDX,4),%XMM4;  (5) 
+0x4021d3;:0;MOV	%R8D,%EDX;  (5) 
+0x4021d6;:0;ADD	%RDI,%RDX;  (5) 
+0x4021d9;:0;VMULSS	%XMM5,%XMM4,%XMM7;  (5) 
+0x4021dd;:0;VMULSS	(%R14,%RDX,4),%XMM2,%XMM4;  (5) 
+0x4021e3;:0;MOV	%R10D,%EDX;  (5) 
+0x4021e6;:0;ADD	%RDI,%RDX;  (5) 
+0x4021e9;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM3,%XMM7,%XMM7;  (5) 
+0x4021ed;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM7,%XMM4,%XMM4;  (5) 
+0x4021f1;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMOVSS	(%R14,%RDX,4),%XMM7;  (5) 
+0x4021f7;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%R9,%RCX,1),%EDX;  (5) 
+0x4021fb;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RDX,4),%XMM11;  (5) 
+0x402201;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%R8,%RCX,1),%EDX;  (5) 
+0x402205;:0;ADD	%R10D,%ECX;  (5) 
+0x402208;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM5,%XMM7,%XMM7;  (5) 
+0x40220c;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RDX,4),%XMM12;  (5) 
+0x402212;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;MOV	%ECX,%ECX;  (5) 
+0x402214;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM5,%XMM11,%XMM8;  (5) 
+0x402218;:0;VMULSS	%XMM2,%XMM12,%XMM9;  (5) 
+0x40221c;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM11,%XMM11;  (5) 
+0x402220;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM4,%XMM7,%XMM7;  (5) 
+0x402224;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM0,%XMM4;  (5) 
+0x402228;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM5,%XMM0,%XMM0;  (5) 
+0x40222c;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM7,%XMM4,%XMM4;  (5) 
+0x402230;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM1,%XMM7;  (5) 
+0x402234;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM12,%XMM0,%XMM0;  (5) 
+0x402239;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM5,%XMM1,%XMM1;  (5) 
+0x40223d;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VSUBSS	%XMM3,%XMM4,%XMM4;  (5) 
+0x402241;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM3,%XMM3;  (5) 
+0x402245;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM4,%XMM7,%XMM7;  (5) 
+0x402249;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RCX,4),%XMM4;  (5) 
+0x40224f;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%R8,%RSI,1),%ECX;  (5) 
+0x402253;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM5,%XMM4,%XMM10;  (5) 
+0x402257;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM0,%XMM3,%XMM3;  (5) 
+0x40225b;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM7,%XMM8,%XMM7;  (5) 
+0x40225f;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM4,%XMM4;  (5) 
+0x402263;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM3,%XMM1,%XMM1;  (5) 
+0x402267;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RCX,4),%XMM3;  (5) 
+0x40226d;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM7,%XMM9,%XMM7;  (5) 
+0x402271;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM1,%XMM11,%XMM11;  (5) 
+0x402275;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM7,%XMM10,%XMM7;  (5) 
+0x402279;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VSUBSS	%XMM12,%XMM11,%XMM11;  (5) 
+0x40227e;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM3,%XMM12;  (5) 
+0x402282;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:592;VMOVSS	%XMM7,(%R12,%RAX,4);  (5) 
+0x402288;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%RSI,%R9,1),%EAX;  (5) 
+0x40228c;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RAX,4),%XMM0;  (5) 
+0x402292;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%RSI,%R10,1),%EAX;  (5) 
+0x402296;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM11,%XMM4,%XMM4;  (5) 
+0x40229b;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RAX,4),%XMM1;  (5) 
+0x4022a1;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;MOV	%ESI,%EAX;  (5) 
+0x4022a3;:0;MOV	-0xb8(%RBP),%ESI;  (5) 
+0x4022a9;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM5,%XMM0,%XMM7;  (5) 
+0x4022ad;:0;VMULSS	%XMM5,%XMM1,%XMM11;  (5) 
+0x4022b1;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM4,%XMM7,%XMM4;  (5) 
+0x4022b5;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM4,%XMM12,%XMM4;  (5) 
+0x4022b9;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM4,%XMM11,%XMM4;  (5) 
+0x4022bd;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:592;VMOVSS	%XMM4,(%R12,%RDX,4);  (5) 
+0x4022c3;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:577;CMP	-0xb0(%RBP),%ESI;  (5) 
+0x4022c9;:0;JGE	40246f <main+0x122f>;  (5) 
+0x4022cf;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM8,%XMM3,%XMM8;  (5) 
+0x4022d4;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM0,%XMM0;  (5) 
+0x4022d8;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%RSI,%R9,1),%EAX;  (5) 
+0x4022dc;:0;MOV	-0xcc(%RBP),%EDI;  (5) 
+0x4022e2;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM1,%XMM1;  (5) 
+0x4022e6;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%RSI,%R10,1),%EDX;  (5) 
+0x4022ea;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM9,%XMM8,%XMM8;  (5) 
+0x4022ef;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM10,%XMM8,%XMM8;  (5) 
+0x4022f4;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM8,%XMM0,%XMM0;  (5) 
+0x4022f9;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VSUBSS	%XMM3,%XMM0,%XMM0;  (5) 
+0x4022fd;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RAX,4),%XMM3;  (5) 
+0x402303;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%R8,%RSI,1),%EAX;  (5) 
+0x402307;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RAX,4),%XMM4;  (5) 
+0x40230d;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM5,%XMM3,%XMM10;  (5) 
+0x402311;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM7,%XMM4,%XMM7;  (5) 
+0x402315;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM3,%XMM3;  (5) 
+0x402319;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM0,%XMM1,%XMM1;  (5) 
+0x40231d;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RDX,4),%XMM0;  (5) 
+0x402323;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM4,%XMM9;  (5) 
+0x402327;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%RDI,%R9,1),%EDX;  (5) 
+0x40232b;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM5,%XMM0,%XMM8;  (5) 
+0x40232f;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM12,%XMM7,%XMM7;  (5) 
+0x402334;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM1,%XMM10,%XMM1;  (5) 
+0x402338;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM11,%XMM7,%XMM7;  (5) 
+0x40233d;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM1,%XMM9,%XMM1;  (5) 
+0x402341;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM7,%XMM3,%XMM3;  (5) 
+0x402345;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM1,%XMM8,%XMM1;  (5) 
+0x402349;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VSUBSS	%XMM4,%XMM3,%XMM3;  (5) 
+0x40234d;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM0,%XMM4;  (5) 
+0x402351;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RDX,4),%XMM0;  (5) 
+0x402357;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%RDI,%R8,1),%EDX;  (5) 
+0x40235b;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:592;VMOVSS	%XMM1,(%R12,%RCX,4);  (5) 
+0x402361;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%RDI,%R10,1),%ECX;  (5) 
+0x402365;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM5,%XMM0,%XMM7;  (5) 
+0x402369;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RCX,4),%XMM1;  (5) 
+0x40236f;:0;MOV	-0xd0(%RBP),%ECX;  (5) 
+0x402375;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM5,%XMM1,%XMM12;  (5) 
+0x402379;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM3,%XMM4,%XMM4;  (5) 
+0x40237d;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RDX,4),%XMM3;  (5) 
+0x402383;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM3,%XMM11;  (5) 
+0x402387;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM4,%XMM7,%XMM4;  (5) 
+0x40238b;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM4,%XMM11,%XMM4;  (5) 
+0x40238f;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM4,%XMM12,%XMM4;  (5) 
+0x402393;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:592;VMOVSS	%XMM4,(%R12,%RAX,4);  (5) 
+0x402399;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;MOV	%EDI,%EAX;  (5) 
+0x40239b;:0;CMP	-0xb0(%RBP),%ECX;  (5) 
+0x4023a1;:0;JGE	40246f <main+0x122f>;  (5) 
+0x4023a7;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM10,%XMM3,%XMM10;  (5) 
+0x4023ac;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM0,%XMM0;  (5) 
+0x4023b0;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%RCX,%R9,1),%EAX;  (5) 
+0x4023b4;:0;MOV	-0xd8(%RBP),%ESI;  (5) 
+0x4023ba;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM1,%XMM1;  (5) 
+0x4023be;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM10,%XMM9,%XMM9;  (5) 
+0x4023c3;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM9,%XMM8,%XMM8;  (5) 
+0x4023c8;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM8,%XMM0,%XMM0;  (5) 
+0x4023cd;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VSUBSS	%XMM3,%XMM0,%XMM0;  (5) 
+0x4023d1;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM0,%XMM1,%XMM3;  (5) 
+0x4023d5;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RAX,4),%XMM0;  (5) 
+0x4023db;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%RCX,%R8,1),%EAX;  (5) 
+0x4023df;:0;ADD	%R10D,%ECX;  (5) 
+0x4023e2;:0;MOV	%ECX,%ECX;  (5) 
+0x4023e4;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM5,%XMM0,%XMM1;  (5) 
+0x4023e8;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM0,%XMM0;  (5) 
+0x4023ec;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM3,%XMM1,%XMM1;  (5) 
+0x4023f0;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RAX,4),%XMM3;  (5) 
+0x4023f6;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM3,%XMM8;  (5) 
+0x4023fa;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM3,%XMM7,%XMM7;  (5) 
+0x4023fe;:0;VADDSS	%XMM7,%XMM11,%XMM11;  (5) 
+0x402402;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM1,%XMM8,%XMM8;  (5) 
+0x402406;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RCX,4),%XMM1;  (5) 
+0x40240c;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM11,%XMM12,%XMM12;  (5) 
+0x402411;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM5,%XMM1,%XMM4;  (5) 
+0x402415;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM1,%XMM1;  (5) 
+0x402419;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM12,%XMM0,%XMM0;  (5) 
+0x40241e;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM8,%XMM4,%XMM4;  (5) 
+0x402423;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VSUBSS	%XMM3,%XMM0,%XMM0;  (5) 
+0x402427;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:592;VMOVSS	%XMM4,(%R12,%RDX,4);  (5) 
+0x40242d;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%RSI,%R9,1),%EDX;  (5) 
+0x402431;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM0,%XMM1,%XMM1;  (5) 
+0x402435;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RDX,4),%XMM0;  (5) 
+0x40243b;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%R8,%RSI,1),%EDX;  (5) 
+0x40243f;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM5,%XMM0,%XMM3;  (5) 
+0x402443;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM1,%XMM3,%XMM1;  (5) 
+0x402447;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RDX,4),%XMM3;  (5) 
+0x40244d;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%RSI,%R10,1),%EDX;  (5) 
+0x402451;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM2,%XMM3,%XMM7;  (5) 
+0x402455;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM1,%XMM7,%XMM7;  (5) 
+0x402459;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RDX,4),%XMM1;  (5) 
+0x40245f;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM5,%XMM1,%XMM4;  (5) 
+0x402463;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM7,%XMM4,%XMM4;  (5) 
+0x402467;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:592;VMOVSS	%XMM4,(%R12,%RAX,4);  (5) 
+0x40246d;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;MOV	%ESI,%EAX;  (5) 
+0x40246f;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	-0x1(%R9,%RAX,1),%EDX;  (5) 
+0x402474;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM6,%XMM0,%XMM0;  (5) 
+0x402478;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:579;LEA	(%R8,%RAX,1),%ESI;  (5) 
+0x40247c;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	(%R14,%RDX,4),%XMM5,%XMM4;  (5) 
+0x402482;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	-0x1(%RAX,%R8,1),%EDX;  (5) 
+0x402487;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	(%R14,%RDX,4),%XMM6,%XMM7;  (5) 
+0x40248d;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	-0x1(%RAX,%R10,1),%EDX;  (5) 
+0x402492;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM6,%XMM1,%XMM1;  (5) 
+0x402496;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM3,%XMM4,%XMM4;  (5) 
+0x40249a;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM4,%XMM7,%XMM7;  (5) 
+0x40249e;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	(%R14,%RDX,4),%XMM5,%XMM4;  (5) 
+0x4024a4;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	0x1(%RAX),%EDX;  (5) 
+0x4024a7;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%RDX,%R9,1),%ECX;  (5) 
+0x4024ab;:0;LEA	(%RDX,%R10,1),%EDI;  (5) 
+0x4024af;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM7,%XMM4,%XMM4;  (5) 
+0x4024b3;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM4,%XMM0,%XMM0;  (5) 
+0x4024b7;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VSUBSS	%XMM3,%XMM0,%XMM0;  (5) 
+0x4024bb;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM0,%XMM1,%XMM1;  (5) 
+0x4024bf;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RCX,4),%XMM0;  (5) 
+0x4024c5;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%R8,%RDX,1),%ECX;  (5) 
+0x4024c9;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RCX,4),%XMM7;  (5) 
+0x4024cf;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM5,%XMM0,%XMM3;  (5) 
+0x4024d3;:0;VMULSS	%XMM6,%XMM7,%XMM4;  (5) 
+0x4024d7;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM1,%XMM3,%XMM1;  (5) 
+0x4024db;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM1,%XMM4,%XMM4;  (5) 
+0x4024df;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;VMOVSS	(%R14,%RDI,4),%XMM1;  (5) 
+0x4024e5;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM5,%XMM1,%XMM3;  (5) 
+0x4024e9;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM4,%XMM3,%XMM3;  (5) 
+0x4024ed;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:592;VMOVSS	%XMM3,(%R12,%RSI,4);  (5) 
+0x4024f3;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:577;CMP	%EDX,-0x84(%RBP);  (5) 
+0x4024f9;:0;JLE	402568 <main+0x1328>;  (5) 
+0x4024fb;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%R9,%RAX,1),%EDX;  (5) 
+0x4024ff;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	(%R14,%RSI,4),%XMM6,%XMM4;  (5) 
+0x402505;:0;VMULSS	(%R14,%RDX,4),%XMM5,%XMM3;  (5) 
+0x40250b;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	(%R10,%RAX,1),%EDX;  (5) 
+0x40250f;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	%XMM6,%XMM0,%XMM0;  (5) 
+0x402513;:0;VMULSS	%XMM6,%XMM1,%XMM1;  (5) 
+0x402517;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM7,%XMM3,%XMM3;  (5) 
+0x40251b;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM3,%XMM4,%XMM4;  (5) 
+0x40251f;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	(%R14,%RDX,4),%XMM5,%XMM3;  (5) 
+0x402525;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	0x2(%R9,%RAX,1),%EDX;  (5) 
+0x40252a;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM4,%XMM3,%XMM3;  (5) 
+0x40252e;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM3,%XMM0,%XMM0;  (5) 
+0x402532;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VSUBSS	%XMM7,%XMM0,%XMM0;  (5) 
+0x402536;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM0,%XMM1,%XMM1;  (5) 
+0x40253a;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	(%R14,%RDX,4),%XMM5,%XMM0;  (5) 
+0x402540;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	0x2(%RAX,%R8,1),%EDX;  (5) 
+0x402545;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	(%R14,%RDX,4),%XMM6,%XMM6;  (5) 
+0x40254b;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:587;LEA	0x2(%RAX,%R10,1),%EAX;  (5) 
+0x402550;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:588;VMULSS	(%R14,%RAX,4),%XMM5,%XMM5;  (5) 
+0x402556;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM1,%XMM0,%XMM0;  (5) 
+0x40255a;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM0,%XMM6,%XMM6;  (5) 
+0x40255e;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:585;VADDSS	%XMM6,%XMM5,%XMM5;  (5) 
+0x402562;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:592;VMOVSS	%XMM5,(%R12,%RCX,4);  (5) 
+0x402568;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:543;ADD	%R15D,%R9D;  (5) 
+0x40256b;:0;ADD	%R15D,%R10D;  (5) 
+0x40256e;:0;ADD	%R15D,%R8D;  (5) 
+0x402571;:0;CMP	%R13D,-0x88(%RBP);  (5) 
+0x402578;:0;JNE	402090 <main+0xe50>;  (5) 
+0x40257e;:0;CMP	$0x2,%R15D;
+0x402582;:0;JLE	4027f5 <main+0x15b5>;
+0x402588;:0;MOV	%R15D,-0x90(%RBP);
+0x40258f;:0;MOV	-0xf0(%RBP),%RAX;
+0x402596;:0;MOV	$0x1,%EBX;
+0x40259b;:0;MOV	%R14,-0x98(%RBP);
+0x4025a2;:0;MOV	-0xe8(%RBP),%RDI;
+0x4025a9;:0;MOV	%R12,-0xa0(%RBP);
+0x4025b0;:0;ADD	%RAX,%R12;
+0x4025b3;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:543;MOV	-0x100(%RBP),%R15;
+0x4025ba;:0;MOV	-0x118(%RBP),%R14;
+0x4025c1;:0;VZEROUPPER;
+0x4025c4;:0;NOPW	%CS:(%RAX,%RAX,1);
+0x4025cf;:0;NOP;
+0x4025d0;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:600;MOV	%R12,%RSI;  (6) 
+0x4025d3;:0;MOV	%R14,%RDX;  (6) 
+0x4025d6;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:596;ADD	$0x1,%EBX;  (6) 
+0x4025d9;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:596;ADD	%R15,%R12;  (6) 
+0x4025dc;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:600;CALL	4010b0 <memcpy@plt>;  (6) 
+0x4025e1;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:596;LEA	(%RAX,%R15,1),%RDI;  (6) 
+0x4025e5;:0;CMP	%EBX,%R13D;  (6) 
+0x4025e8;:0;JNE	4025d0 <main+0x1390>;  (6) 
+0x4025ea;:0;MOV	-0x90(%RBP),%R15D;
+0x4025f1;:0;MOV	-0x98(%RBP),%R14;
+0x4025f8;:0;MOV	-0xa0(%RBP),%R12;
+0x4025ff;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:604;MOV	%R12,%RDI;
+0x402602;:0;CALL	401100 <free@plt>;
+0x402607;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:648;MOV	-0xdc(%RBP),%ESI;
+0x40260d;:0;TEST	%ESI,%ESI;
+0x40260f;:0;JNE	40278e <main+0x154e>;
+0x402615;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:662;MOV	-0xc8(%RBP),%RAX;
+0x40261c;:0;MOV	0x18(%RAX),%ECX;
+0x40261f;:0;TEST	%ECX,%ECX;
+0x402621;:0;JNE	402667 <main+0x1427>;
+0x402623;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:644;ADDL	$0x1,-0xa8(%RBP);
+0x40262a;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:644;MOV	-0xd4(%RBP),%EBX;
+0x402630;:0;CMP	%EBX,-0xa8(%RBP);
+0x402636;:0;JNE	402030 <main+0xdf0>;
+0x402650;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:644;VMOVSS	0x1d48(%RIP),%XMM5;  (5) 
+0x402658;:0;VMOVSS	0x1d60(%RIP),%XMM6;  (5) 
+0x402660;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:586;MOV	%EBX,%EAX;  (5) 
+0x402662;:0;JMP	40246f <main+0x122f>;  (5) 
+0x402667;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:664;MOV	-0xa8(%RBP),%ESI;
+0x40266d;:0;MOV	$0x40411b,%EDI;
+0x402672;:0;XOR	%EAX,%EAX;
+0x402674;:0;CALL	401030 <printf@plt>;
+0x402679;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:426;MOV	$0x404134,%EDI;
+0x40267e;:0;CALL	4011c0 <puts@plt>;
+0x402683;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:427;MOV	-0xac(%RBP),%EDX;
+0x402689;:0;LEA	0x50(%R14),%RSI;
+0x40268d;:0;TEST	%EDX,%EDX;
+0x40268f;:0;JLE	402760 <main+0x1520>;
+0x402695;:0;MOV	%R15D,-0x90(%RBP);
+0x40269c;:0;XOR	%R13D,%R13D;
+0x40269f;:0;MOV	%RSI,-0xa0(%RBP);
+0x4026a6;:0;MOV	%R14,-0x98(%RBP);
+0x4026ad;:0;XOR	%R14D,%R14D;
+0x4026b0;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:434;MOV	%R13D,%ESI;  (3) 
+0x4026b3;:0;MOV	$0x40413a,%EDI;  (3) 
+0x4026b8;:0;XOR	%EAX,%EAX;  (3) 
+0x4026ba;:0;CALL	401030 <printf@plt>;  (3) 
+0x4026bf;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:435;MOV	-0x90(%RBP),%EAX;  (3) 
+0x4026c5;:0;TEST	%EAX,%EAX;  (3) 
+0x4026c7;:0;JLE	40271e <main+0x14de>;  (3) 
+0x4026c9;:0;MOV	-0x84(%RBP),%EAX;  (3) 
+0x4026cf;:0;MOV	-0x98(%RBP),%RSI;  (3) 
+0x4026d6;:0;MOV	%R14D,%ECX;  (3) 
+0x4026d9;:0;LEA	(,%RCX,4),%RBX;  (3) 
+0x4026e1;:0;ADD	%RCX,%RAX;  (3) 
+0x4026e4;:0;LEA	(%RSI,%RBX,1),%R15;  (3) 
+0x4026e8;:0;ADD	-0xa0(%RBP),%RBX;  (3) 
+0x4026ef;:0;LEA	(%RSI,%RAX,4),%R12;  (3) 
+0x4026f3;:0;JMP	402701 <main+0x14c1>;  (3) 
+0x4026f8;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:437;ADD	$0x4,%R15;    (4) 
+0x4026fc;:0;CMP	%R15,%RBX;    (4) 
+0x4026ff;:0;JE	402780 <main+0x1540>;    (4) 
+0x402701;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:442;VXORPD	%XMM2,%XMM2,%XMM2;    (4) 
+0x402705;:0;MOV	$0x404142,%EDI;    (4) 
+0x40270a;:0;MOV	$0x1,%EAX;    (4) 
+0x40270f;:0;VCVTSS2SD	(%R15),%XMM2,%XMM0;    (4) 
+0x402714;:0;CALL	401030 <printf@plt>;    (4) 
+0x402719;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:435;CMP	%R12,%R15;    (4) 
+0x40271c;:0;JNE	4026f8 <main+0x14b8>;    (4) 
+0x40271e;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:444;MOV	$0x40414b,%EDI;  (3) 
+0x402723;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:427;ADD	$0x1,%R13D;  (3) 
+0x402727;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:444;CALL	4011c0 <puts@plt>;  (3) 
+0x40272c;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:427;CMP	%R13D,-0xac(%RBP);  (3) 
+0x402733;:0;JE	4027e2 <main+0x15a2>;  (3) 
+0x402739;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:429;MOV	-0x90(%RBP),%EAX;  (3) 
+0x40273f;:0;ADD	%EAX,%R14D;  (3) 
+0x402742;:0;CMP	$0x64,%R13D;  (3) 
+0x402746;:0;JNE	4026b0 <main+0x1470>;  (3) 
+0x40274c;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:431;MOV	$0x404136,%EDI;
+0x402751;:0;MOV	-0x98(%RBP),%R14;
+0x402758;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:431;MOV	%EAX,%R15D;
+0x40275b;:0;CALL	4011c0 <puts@plt>;
+0x402760;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:446;MOV	$0x5d,%EDI;
+0x402765;:0;CALL	401150 <putchar@plt>;
+0x40276a;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:666;MOV	$0x404055,%EDI;
+0x40276f;:0;CALL	4011c0 <puts@plt>;
+0x402774;:0;JMP	402623 <main+0x13e3>;
+0x402780;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:439;MOV	$0x404136,%EDI;  (3) 
+0x402785;:0;XOR	%EAX,%EAX;  (3) 
+0x402787;:0;CALL	401030 <printf@plt>;  (3) 
+0x40278c;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:440;JMP	40271e <main+0x14de>;  (3) 
+0x40278e;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:651;MOV	$0x404101,%EDX;
+0x402793;:0;MOV	$0x20,%ESI;
+0x402798;:0;LEA	-0x50(%RBP),%RDI;
+0x40279c;:0;XOR	%EAX,%EAX;
+0x40279e;:0;MOV	-0xa8(%RBP),%ECX;
+0x4027a4;:0;CALL	4011d0 <snprintf@plt>;
+0x4027a9;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:652;MOV	$0x404113,%ESI;
+0x4027ae;:0;LEA	-0x50(%RBP),%RDI;
+0x4027b2;:0;CALL	4010f0 <fopen@plt>;
+0x4027b7;:0;MOV	%RAX,%R12;
+0x4027ba;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:653;TEST	%RAX,%RAX;
+0x4027bd;:0;JE	401228 <main.cold>;
+0x4027c3;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:658;MOV	-0xc8(%RBP),%RDX;
+0x4027ca;:0;MOV	%R14,%RSI;
+0x4027cd;:0;MOV	%RAX,%RDI;
+0x4027d0;:0;CALL	402c20 <write_mesh_to_file>;
+0x4027d5;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:659;MOV	%R12,%RDI;
+0x4027d8;:0;CALL	4010e0 <fclose@plt>;
+0x4027dd;:0;JMP	402615 <main+0x13d5>;
+0x4027e2;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:659;MOV	-0x90(%RBP),%R15D;
+0x4027e9;:0;MOV	-0x98(%RBP),%R14;
+0x4027f0;:0;JMP	402760 <main+0x1520>;
+0x4027f5;/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c:659;VZEROUPPER;
+0x4027f8;:0;JMP	4025ff <main+0x13bf>;

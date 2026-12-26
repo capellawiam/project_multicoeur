@@ -1,0 +1,8 @@
+version,width,height,iterations,rep,time,sample
+1,512,512,100,0,0.105668544,-0.08140558
+
+* [MAQAO] Info: Dumping samples (host miriel006.formation.cluster, process 72116)
+* [MAQAO] Info: Dumping source info for callchain nodes (host miriel006.formation.cluster, process 72116)
+* [MAQAO] Info: Building/writing metadata (host miriel006.formation.cluster)
+* [MAQAO] Info: Finished collect step (host miriel006.formation.cluster, process 72116)
+_EXIT_CODE_=[0]

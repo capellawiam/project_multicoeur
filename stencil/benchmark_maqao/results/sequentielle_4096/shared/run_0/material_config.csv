@@ -1,0 +1,2 @@
+node;proc_name;architecture_code;uarchitecture_code;architecture;uarchitecture;cpui_model_name;cpui_cache_size;cpui_cpu_cores;max_frequency;cur_frequency;driver_frequency;scaling_governor;huge_pages;os_version;pids;
+miriel006.formation.cluster;Core_i7X_Xeon_E5_v3_E7_v3;2;27;x86_64;HASWELL_E;Intel(R) Xeon(R) CPU E5-2680 v3 @ 2.50GHz;15360 KB;12;2500000;2118596;intel_cpufreq;performance;always;Linux 5.14.0-687.26.1.el9_8.x86_64 #1 SMP PREEMPT_DYNAMIC Tue Jul 14 16:32:02 EDT 2026;;

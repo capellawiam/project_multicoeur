@@ -1,0 +1,1 @@
+maqao oneview --compare-reports --inputs=results/starpu_512,results/starpu_1024,results/starpu_4096 -xp=comparaisons/starpu 

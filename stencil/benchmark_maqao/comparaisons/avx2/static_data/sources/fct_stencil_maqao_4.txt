@@ -1,0 +1,373 @@
+/gnu/store/xlq1hd48583j1x48w8nl5rydqjlzhhdx-gcc-16.2.0-lib/lib/gcc/x86_64-unknown-linux-gnu/16.2.0/include/avxintrin.h: 133 - 855
+--------------------------------------------------------------------------------
+
+133:   return (__m256) ((__v8sf)__A + (__v8sf)__B);
+[...]
+304:   return (__m256) ((__v8sf)__A * (__v8sf)__B);
+[...]
+849:   return *(__m256_u *)__P;
+[...]
+855:   *(__m256_u *)__P = __A;
+/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c: 163 - 918
+--------------------------------------------------------------------------------
+
+163:         struct s_settings *p_settings = calloc(1, sizeof(*p_settings));
+164:         if (p_settings == NULL)
+165:         {
+166:                 PRINT_ERROR("memory allocation failed");
+167:         }
+168:         p_settings->mesh_width = DEFAULT_MESH_WIDTH;
+169:         p_settings->mesh_height = DEFAULT_MESH_HEIGHT;
+170:         p_settings->initial_mesh_type = initial_mesh_zero;
+171:         p_settings->nb_iterations = DEFAULT_NB_ITERATIONS;
+172:         p_settings->nb_repeat = DEFAULT_NB_REPEAT;
+173:         p_settings->enable_verbose = 0;
+[...]
+180:         int i = 1;
+181:         while (i < argc)
+182:         {
+183:                 if (strcmp(argv[i], "--mesh-width") == 0)
+184:                 {
+185:                         i++;
+186:                         if (i >= argc)
+187:                         {
+188:                                 usage();
+189:                         }
+190:                         int value = atoi(argv[i]);
+191:                         if (value < STENCIL_WIDTH)
+192:                         {
+193:                                 fprintf(stderr, "invalid MESH_WIDTH argument\n");
+194:                                 exit(EXIT_FAILURE);
+195:                         }
+196:                         p_settings->mesh_width = value;
+197:                 }
+198:                 else if (strcmp(argv[i], "--mesh-height") == 0)
+199:                 {
+200:                         i++;
+201:                         if (i >= argc)
+202:                         {
+203:                                 usage();
+204:                         }
+205:                         int value = atoi(argv[i]);
+206:                         if (value < STENCIL_HEIGHT)
+207:                         {
+208:                                 fprintf(stderr, "invalid MESH_HEIGHT argument\n");
+209:                                 exit(EXIT_FAILURE);
+210:                         }
+211:                         p_settings->mesh_height = value;
+212:                 }
+213:                 else if (strcmp(argv[i], "--initial-mesh") == 0)
+214:                 {
+215:                         i++;
+216:                         if (i >= argc)
+217:                         {
+218:                                 usage();
+219:                         }
+220:                         if (strcmp(argv[i], "zero") == 0)
+221:                         {
+222:                                 p_settings->initial_mesh_type = initial_mesh_zero;
+223:                         }
+224:                         else if (strcmp(argv[i], "random") == 0)
+225:                         {
+226:                                 p_settings->initial_mesh_type = initial_mesh_random;
+227:                         }
+228:                         else
+229:                         {
+230:                                 fprintf(stderr, "invalid initial mesh type\n");
+231:                                 exit(EXIT_FAILURE);
+232:                         }
+233:                 }
+234:                 else if (strcmp(argv[i], "--nb-iterations") == 0)
+235:                 {
+236:                         i++;
+237:                         if (i >= argc)
+238:                         {
+239:                                 usage();
+240:                         }
+241:                         int value = atoi(argv[i]);
+242:                         if (value < 1)
+243:                         {
+244:                                 fprintf(stderr, "invalid NB_ITERATIONS argument\n");
+245:                                 exit(EXIT_FAILURE);
+246:                         }
+247:                         p_settings->nb_iterations = value;
+248:                 }
+249:                 else if (strcmp(argv[i], "--nb-repeat") == 0)
+250:                 {
+251:                         i++;
+252:                         if (i >= argc)
+253:                         {
+254:                                 usage();
+255:                         }
+256:                         int value = atoi(argv[i]);
+257:                         if (value < 1)
+258:                         {
+259:                                 fprintf(stderr, "invalid NB_REPEAT argument\n");
+260:                                 exit(EXIT_FAILURE);
+261:                         }
+262:                         p_settings->nb_repeat = value;
+263:                 }
+264:                 else if (strcmp(argv[i], "--output") == 0)
+265:                 {
+266:                         p_settings->enable_output = 1;
+267:                 }
+268:                 else if (strcmp(argv[i], "--verbose") == 0)
+269:                 {
+270:                         p_settings->enable_verbose = 1;
+[...]
+277:                 i++;
+278:         }
+279: 
+280:         if (p_settings->enable_output)
+281:         {
+282:                 p_settings->nb_repeat = 1;
+283:                 if (p_settings->nb_iterations > 100)
+284:                 {
+285:                         p_settings->nb_iterations = 100;
+[...]
+293:         free(*pp_settings);
+[...]
+300:         ELEMENT_TYPE *p_mesh = calloc(p_settings->mesh_width * p_settings->mesh_height, sizeof(*p_mesh));
+301:         if (p_mesh == NULL)
+302:         {
+303:                 PRINT_ERROR("memory allocation failed");
+[...]
+311:         free(*pp_mesh);
+[...]
+321:         for (y = margin_y; y < p_settings->mesh_height - margin_y; y++)
+322:         {
+323:                 for (x = margin_x; x < p_settings->mesh_width - margin_x; x++)
+324:                 {
+325:                         p_mesh[y * p_settings->mesh_width + x] = 0;
+[...]
+336:         for (y = margin_y; y < p_settings->mesh_height - margin_y; y++)
+337:         {
+338:                 for (x = margin_x; x < p_settings->mesh_width - margin_x; x++)
+339:                 {
+340:                         ELEMENT_TYPE value = rand() / (ELEMENT_TYPE)RAND_MAX * 20 - 10;
+341:                         p_mesh[y * p_settings->mesh_width + x] = value;
+[...]
+347:         switch (p_settings->initial_mesh_type)
+[...]
+358:                 PRINT_ERROR("invalid initial mesh type");
+[...]
+374:         for (x = 0; x < p_settings->mesh_width; x++)
+375:         {
+376:                 for (y = 0; y < margin_y; y++)
+377:                 {
+378:                         p_mesh[y * p_settings->mesh_width + x] = TOP_BOUNDARY_VALUE;
+379:                         p_mesh[(p_settings->mesh_height - 1 - y) * p_settings->mesh_width + x] = BOTTOM_BOUNDARY_VALUE;
+380:                 }
+381:         }
+382: 
+383:         for (y = margin_y; y < p_settings->mesh_height - margin_y; y++)
+384:         {
+385:                 for (x = 0; x < margin_x; x++)
+386:                 {
+387:                         p_mesh[y * p_settings->mesh_width + x] = LEFT_BOUNDARY_VALUE;
+388:                         p_mesh[y * p_settings->mesh_width + (p_settings->mesh_width - 1 - x)] = RIGHT_BOUNDARY_VALUE;
+[...]
+426:         printf("[\n");
+427:         for (y = 0; y < p_settings->mesh_height; y++)
+428:         {
+429:                 if (y >= MAX_DISPLAY_LINES)
+430:                 {
+431:                         printf("...\n");
+432:                         break;
+433:                 }
+434:                 printf("[%03d: ", y);
+435:                 for (x = 0; x < p_settings->mesh_width; x++)
+436:                 {
+437:                         if (x >= MAX_DISPLAY_COLUMNS)
+438:                         {
+439:                                 printf("...");
+440:                                 break;
+441:                         }
+442:                         printf(" %+8.2lf", p_mesh[y * p_settings->mesh_width + x]);
+443:                 }
+444:                 printf("]\n");
+445:         }
+446:         printf("]");
+[...]
+483:         ELEMENT_TYPE *p_temporary_mesh = malloc(p_settings->mesh_width * p_settings->mesh_height * sizeof(*p_mesh));
+484:         if (p_temporary_mesh == NULL)
+485:         {
+486:                 PRINT_ERROR("memory allocation failed");
+487:         }
+488: 
+489:         for (y = margin_y; y < p_settings->mesh_height - margin_y; y++)
+490:         {
+491:                 for (x = margin_x; x < p_settings->mesh_width - margin_x; x++)
+492:                 {
+493:                         ELEMENT_TYPE value = p_mesh[y * p_settings->mesh_width + x];
+[...]
+499:                                         value +=
+500:                                             p_mesh[(y + stencil_y - margin_y) * p_settings->mesh_width + (x + stencil_x - margin_x)] * stencil_coefs[stencil_y * STENCIL_WIDTH + stencil_x];
+501:                                 }
+502:                         }
+503:                         p_temporary_mesh[y * p_settings->mesh_width + x] = value;
+504:                 }
+505:         }
+506: 
+507:         for (y = margin_y; y < p_settings->mesh_height - margin_y; y++)
+508:         {
+509:                 for (x = margin_x; x < p_settings->mesh_width - margin_x; x++)
+510:                 {
+511:                         p_mesh[y * p_settings->mesh_width + x] = p_temporary_mesh[y * p_settings->mesh_width + x];
+512:                 }
+513:         }
+514: 
+515:         free(p_temporary_mesh);
+[...]
+527:     ELEMENT_TYPE *p_temporary_mesh = malloc(
+528:         (size_t)width * height * sizeof(*p_mesh)
+529:     );
+530: 
+531:     if (p_temporary_mesh == NULL)
+532:     {
+533:         PRINT_ERROR("memory allocation failed");
+[...]
+543:     for (int y = margin_y; y < height - margin_y; y++)
+544:     {
+545:         int x = margin_x;
+546: 
+547:         for (; x <= width - margin_x - 8; x += 8)
+[...]
+555:                     int index = (y + stencil_y - margin_y) * width
+[...]
+577:         for (; x < width - margin_x; x++)
+578:         {
+579:             ELEMENT_TYPE value = p_mesh[y * width + x];
+[...]
+585:                     value +=
+586:                         p_mesh[(y + stencil_y - margin_y) * width
+587:                                + (x + stencil_x - margin_x)]
+588:                         * stencil_coefs[stencil_y * STENCIL_WIDTH + stencil_x];
+589:                 }
+590:             }
+591: 
+592:             p_temporary_mesh[y * width + x] = value;
+593:         }
+594:     }
+595: 
+596:     for (int y = margin_y; y < height - margin_y; y++)
+597:     {
+598:         for (int x = margin_x; x < width - margin_x; x++)
+599:         {
+600:             p_mesh[y * width + x] = p_temporary_mesh[y * width + x];
+601:         }
+602:     }
+603: 
+604:     free(p_temporary_mesh);
+[...]
+612:         for (i = 0; i < p_settings->nb_iterations; i++)
+613:         {
+614:                 seq_optimised_stencil_func(p_mesh, p_settings);
+615: 
+616:                 if (p_settings->enable_output)
+617:                 {
+618:                         char filename[32];
+619:                         snprintf(filename, 32, "run_mesh_%03d.csv", i);
+620:                         FILE *file = fopen(filename, "w");
+621:                         if (file == NULL)
+622:                         {
+623:                                 perror("fopen");
+624:                                 exit(EXIT_FAILURE);
+625:                         }
+626:                         write_mesh_to_file(file, p_mesh, p_settings);
+627:                         fclose(file);
+628:                 }
+629: 
+630:                 if (p_settings->enable_verbose)
+631:                 {
+632:                         printf("mesh after iteration %d\n", i);
+633:                         print_mesh(p_mesh, p_settings);
+634:                         printf("\n\n");
+[...]
+644:         for (i = 0; i < p_settings->nb_iterations; i++)
+645:         {
+646:                 avx2_stencil_func(p_mesh, p_settings);
+647: 
+648:                 if (p_settings->enable_output)
+649:                 {
+650:                         char filename[32];
+651:                         snprintf(filename, 32, "run_mesh_%03d.csv", i);
+652:                         FILE *file = fopen(filename, "w");
+653:                         if (file == NULL)
+654:                         {
+655:                                 perror("fopen");
+656:                                 exit(EXIT_FAILURE);
+657:                         }
+658:                         write_mesh_to_file(file, p_mesh, p_settings);
+659:                         fclose(file);
+660:                 }
+661: 
+662:                 if (p_settings->enable_verbose)
+663:                 {
+664:                         printf("mesh after iteration %d\n", i);
+665:                         print_mesh(p_mesh, p_settings);
+666:                         printf("\n\n");
+[...]
+826: {
+827:     if (argc < 3 || strcmp(argv[1], "--version") != 0)
+828:     {
+829:         fprintf(stderr, "Usage: %s --version 1|2|3 [OPTIONS]\n", argv[0]);
+830:         return EXIT_FAILURE;
+831:     }
+832: 
+833:     int version = atoi(argv[2]);
+834: 
+835:     if (version < 1 || version > 3)
+836:     {
+837:         fprintf(stderr, "Invalid version\n");
+838:         return EXIT_FAILURE;
+839:     }
+840: 
+841:     argv[2] = argv[0];
+842:     argv += 2;
+843:     argc -= 2;
+[...]
+850:     if (version == 3)
+851:     {
+852:         if (starpu_init(NULL) != 0)
+853:         {
+854:             PRINT_ERROR("StarPU initialization failed");
+[...]
+862:     printf("version,width,height,iterations,rep,time,sample\n");
+863: 
+864:     for (int rep = 0; rep < p_settings->nb_repeat; rep++)
+[...]
+871:         clock_gettime(CLOCK_MONOTONIC, &start);
+872: 
+873:         switch (version)
+[...]
+884:                 run_starpu(p_mesh, p_settings);
+885:                 break;
+886:         }
+887: 
+888:         clock_gettime(CLOCK_MONOTONIC, &end);
+889: 
+890:         double elapsed =
+891:             (end.tv_sec - start.tv_sec)
+892:             + 1e-9 * (end.tv_nsec - start.tv_nsec);
+893: 
+894:         size_t center =
+895:             (size_t)(p_settings->mesh_height / 2)
+896:             * p_settings->mesh_width
+897:             + p_settings->mesh_width / 2;
+898: 
+899:         printf("%d,%d,%d,%d,%d,%.9f,%.9g\n",
+[...]
+906:                (double)p_mesh[center]);
+[...]
+912:     if (version == 3)
+913:     {
+914:         starpu_shutdown();
+915:     }
+916: 
+917:     return EXIT_SUCCESS;
+918: }
+/gnu/store/3001kgk7nzvbvj9r1kzx6lkyaz3rxdak-profile/include/stdlib.h: 483 - 483
+--------------------------------------------------------------------------------
+
+483:   return (int) strtol (__nptr, (char **) NULL, 10);

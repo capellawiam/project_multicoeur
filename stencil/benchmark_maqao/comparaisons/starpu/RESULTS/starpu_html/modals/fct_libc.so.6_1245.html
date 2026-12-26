@@ -1,0 +1,3567 @@
+<!DOCTYPE html>
+<html translate="no" lang="en-US"><head><title>ONEVIEW</title>
+<meta charset="utf-8" />
+<meta name="google" content="notranslate" />
+<link rel="stylesheet" type="text/css" media="screen" href="../css/ui.jqgrid.css" />
+<link rel="stylesheet" type="text/css" href="../css/themes/redmond_custom/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="../css/themes/redmond_custom/jquery.jqplot.min.css" />
+<link rel="stylesheet" type="text/css" href="../css/MAQAO_theme.css" />
+<link rel="stylesheet" type="text/css" href="../css/maqao_modal.css" />
+<link rel="stylesheet" type="text/css" href="../css/global.css" />
+<script src="../js/jquery-1.9.0.min.js" ></script>
+<script src="../js/jquery-ui-1.10.3.custom.min.js" ></script>
+<script src="../js/grid.locale-en.js" ></script>
+<script src="../js/jquery.jqGrid.min.js" ></script>
+<script src="../js/d3.min.js" ></script>
+<script class="include" src="../js/chart.min.js"></script>
+<script class="include" src="../js/maqao_utils.js"></script>
+<script src="../js/flamegraph.js" ></script>
+<link rel="stylesheet" href="../css/hljs_default.css" />
+<script src="../js/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+<script>
+addLoadEvent(function(){
+  var theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    loadCSS("../css/"+theme+".css");
+  }
+  else {
+    localStorage.setItem("__MAQAO_OV_theme__", "MAQAO_theme");
+    loadCSS("../css/MAQAO_theme.css");
+  }
+});
+</script>
+</head><body>
+<div id="__chartJS_tooltip" class="tt_chartJS"></div>
+<div id="anchor_file_start"></div>
+<div id="maqao_content">
+<div id="div_">
+<div class="_fixed_box" ><h3 class="_header">__GI___pthread_cond_broadcast - Load Distribution</h3>
+<div class="_content">  <table style="width:100%;text-align:center;">
+    <tr style="height:30px;">
+      <td><button type="button" style="cursor:pointer;" onclick="set_previous_ldbal_input_ ();">&larr;</button></td>
+      <td style="border-bottom: 1px solid var(--fixed_box_borders); width: 70%;"> 
+        <select id="ldbal_select_run_" size="1" onchange="set_ldbal_input_ ();" autocomplete="off" style="cursor:pointer;">
+           <option value="1">Run 1
+           <option value="2">Run 2
+           <option value="3">Run 3
+        </select>
+      </td>
+      <td><button type="button" style="cursor:pointer;" onclick="set_next_ldbal_input_ ();">&rarr;</button></td>
+    </tr>
+  </table>
+<div style="margin: 10px; overflow-x:auto; overflow-y:hidden;"><div id="MAQAO_chart_1879" style="height:500px" ></div><div style="text-align:center;"></div></div>
+<script class="code">
+</script>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;"><tr><th>min</th><th>med</th><th>avg</th><th>max</th>
+<tr><td id="_stats_cov_min"></td><td id="_stats_cov_med"></td><td id="_stats_cov_avg"></td><td id="_stats_cov_max"></td></table>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;margin-top: 5px;">
+<tr><th>Percentile Index</th><th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>70</th>
+<th>80</th>
+<th>90</th>
+<th>100</th>
+</tr><tr><th>Value</th><td id="_stats_cov_p1"></td>
+<td id="_stats_cov_p2"></td>
+<td id="_stats_cov_p3"></td>
+<td id="_stats_cov_p4"></td>
+<td id="_stats_cov_p5"></td>
+<td id="_stats_cov_p6"></td>
+<td id="_stats_cov_p7"></td>
+<td id="_stats_cov_p8"></td>
+<td id="_stats_cov_p9"></td>
+<td id="_stats_cov_p10"></td>
+</tr></table><hr><hr>
+<div style="margin: 10px; overflow-x:auto; overflow-y:hidden;"><div id="MAQAO_chart_1880" style="height:500px" ></div><div style="text-align:center;"></div></div>
+<script class="code">
+</script>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;"><tr><th>min</th><th>med</th><th>avg</th><th>max</th>
+<tr><td id="_stats_tps_min"></td><td id="_stats_tps_med"></td><td id="_stats_tps_avg"></td><td id="_stats_tps_max"></td></table>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;margin-top: 5px;">
+<tr><th>Percentile Index</th><th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>70</th>
+<th>80</th>
+<th>90</th>
+<th>100</th>
+</tr><tr><th>Value</th><td id="_stats_tps_p1"></td>
+<td id="_stats_tps_p2"></td>
+<td id="_stats_tps_p3"></td>
+<td id="_stats_tps_p4"></td>
+<td id="_stats_tps_p5"></td>
+<td id="_stats_tps_p6"></td>
+<td id="_stats_tps_p7"></td>
+<td id="_stats_tps_p8"></td>
+<td id="_stats_tps_p9"></td>
+<td id="_stats_tps_p10"></td>
+</tr></table>
+  <script>
+function set_ldbal_input_ () {
+  var selector_run  = document.getElementById ("ldbal_select_run_");
+  var _width = Math.floor(document.getElementById("MAQAO_chart_1879").getBoundingClientRect().width);
+  if (selector_run.value  == "1") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1879").innerHTML = "";
+  let ordinals = [];
+  let data = [];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1879')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Coverage (%)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1879')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1879_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+    document.getElementById ("_stats_cov_min").innerText = "-1.00";
+    document.getElementById ("_stats_cov_med").innerText = "0.00";
+    document.getElementById ("_stats_cov_avg").innerText = "0.00";
+    document.getElementById ("_stats_cov_max").innerText = "0.00";
+    document.getElementById ("_stats_cov_p1").innerText = "0.00";
+    document.getElementById ("_stats_cov_p2").innerText = "0.00";
+    document.getElementById ("_stats_cov_p3").innerText = "0.00";
+    document.getElementById ("_stats_cov_p4").innerText = "0.00";
+    document.getElementById ("_stats_cov_p5").innerText = "0.00";
+    document.getElementById ("_stats_cov_p6").innerText = "0.00";
+    document.getElementById ("_stats_cov_p7").innerText = "0.00";
+    document.getElementById ("_stats_cov_p8").innerText = "0.00";
+    document.getElementById ("_stats_cov_p9").innerText = "0.00";
+    document.getElementById ("_stats_cov_p10").innerText = "0.00";
+  }
+  if (selector_run.value  == "1") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1880").innerHTML = "";
+  let ordinals = [];
+  let data = [];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1880')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Time (s)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1880')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1880_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+    document.getElementById ("_stats_tps_min").innerText = "-1.00";
+    document.getElementById ("_stats_tps_med").innerText = "0.00";
+    document.getElementById ("_stats_tps_avg").innerText = "0.00";
+    document.getElementById ("_stats_tps_max").innerText = "0.00";
+    document.getElementById ("_stats_tps_p1").innerText = "0.00";
+    document.getElementById ("_stats_tps_p2").innerText = "0.00";
+    document.getElementById ("_stats_tps_p3").innerText = "0.00";
+    document.getElementById ("_stats_tps_p4").innerText = "0.00";
+    document.getElementById ("_stats_tps_p5").innerText = "0.00";
+    document.getElementById ("_stats_tps_p6").innerText = "0.00";
+    document.getElementById ("_stats_tps_p7").innerText = "0.00";
+    document.getElementById ("_stats_tps_p8").innerText = "0.00";
+    document.getElementById ("_stats_tps_p9").innerText = "0.00";
+    document.getElementById ("_stats_tps_p10").innerText = "0.00";
+  }
+  if (selector_run.value  == "2") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1879").innerHTML = "";
+  let ordinals = [];
+  let data = [];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1879')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Coverage (%)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1879')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1879_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+    document.getElementById ("_stats_cov_min").innerText = "-1.00";
+    document.getElementById ("_stats_cov_med").innerText = "0.00";
+    document.getElementById ("_stats_cov_avg").innerText = "0.00";
+    document.getElementById ("_stats_cov_max").innerText = "0.00";
+    document.getElementById ("_stats_cov_p1").innerText = "0.00";
+    document.getElementById ("_stats_cov_p2").innerText = "0.00";
+    document.getElementById ("_stats_cov_p3").innerText = "0.00";
+    document.getElementById ("_stats_cov_p4").innerText = "0.00";
+    document.getElementById ("_stats_cov_p5").innerText = "0.00";
+    document.getElementById ("_stats_cov_p6").innerText = "0.00";
+    document.getElementById ("_stats_cov_p7").innerText = "0.00";
+    document.getElementById ("_stats_cov_p8").innerText = "0.00";
+    document.getElementById ("_stats_cov_p9").innerText = "0.00";
+    document.getElementById ("_stats_cov_p10").innerText = "0.00";
+  }
+  if (selector_run.value  == "2") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1880").innerHTML = "";
+  let ordinals = [];
+  let data = [];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1880')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Time (s)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1880')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1880_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+    document.getElementById ("_stats_tps_min").innerText = "-1.00";
+    document.getElementById ("_stats_tps_med").innerText = "0.00";
+    document.getElementById ("_stats_tps_avg").innerText = "0.00";
+    document.getElementById ("_stats_tps_max").innerText = "0.00";
+    document.getElementById ("_stats_tps_p1").innerText = "0.00";
+    document.getElementById ("_stats_tps_p2").innerText = "0.00";
+    document.getElementById ("_stats_tps_p3").innerText = "0.00";
+    document.getElementById ("_stats_tps_p4").innerText = "0.00";
+    document.getElementById ("_stats_tps_p5").innerText = "0.00";
+    document.getElementById ("_stats_tps_p6").innerText = "0.00";
+    document.getElementById ("_stats_tps_p7").innerText = "0.00";
+    document.getElementById ("_stats_tps_p8").innerText = "0.00";
+    document.getElementById ("_stats_tps_p9").innerText = "0.00";
+    document.getElementById ("_stats_tps_p10").innerText = "0.00";
+  }
+  if (selector_run.value  == "3") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1879").innerHTML = "";
+  let ordinals = ['miriel006.formation.cluster_72403_72429','miriel006.formation.cluster_72403_72431','miriel006.formation.cluster_72403_72432','miriel006.formation.cluster_72403_72433','miriel006.formation.cluster_72403_72434','miriel006.formation.cluster_72403_72435','miriel006.formation.cluster_72403_72436','miriel006.formation.cluster_72403_72437','miriel006.formation.cluster_72403_72439'];
+  let data = [{value:0.77821016311646,offset:0, i:0,color:"#333399"},{value:0.77821016311646,offset:0, i:1,color:"#333399"},{value:0.38910508155823,offset:0, i:2,color:"#333399"},{value:0.38910508155823,offset:0, i:3,color:"#333399"},{value:0.77821016311646,offset:0, i:4,color:"#333399"},{value:0.390625,offset:0, i:5,color:"#333399"},{value:0.38910508155823,offset:0, i:6,color:"#333399"},{value:0.77821016311646,offset:0, i:7,color:"#333399"},{value:0.38910508155823,offset:0, i:8,color:"#333399"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1879')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Coverage (%)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1879')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1879_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+$("#zoom_chart_1879_0").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72429");});
+$("#zoom_chart_1879_1").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72431");});
+$("#zoom_chart_1879_2").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72432");});
+$("#zoom_chart_1879_3").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72433");});
+$("#zoom_chart_1879_4").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72434");});
+$("#zoom_chart_1879_5").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72435");});
+$("#zoom_chart_1879_6").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72436");});
+$("#zoom_chart_1879_7").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72437");});
+$("#zoom_chart_1879_8").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72439");});
+    document.getElementById ("_stats_cov_min").innerText = "0.39";
+    document.getElementById ("_stats_cov_med").innerText = "0.39";
+    document.getElementById ("_stats_cov_avg").innerText = "0.56";
+    document.getElementById ("_stats_cov_max").innerText = "0.78";
+    document.getElementById ("_stats_cov_p1").innerText = "0.39";
+    document.getElementById ("_stats_cov_p2").innerText = "0.39";
+    document.getElementById ("_stats_cov_p3").innerText = "0.39";
+    document.getElementById ("_stats_cov_p4").innerText = "0.39";
+    document.getElementById ("_stats_cov_p5").innerText = "0.39";
+    document.getElementById ("_stats_cov_p6").innerText = "0.39";
+    document.getElementById ("_stats_cov_p7").innerText = "0.78";
+    document.getElementById ("_stats_cov_p8").innerText = "0.78";
+    document.getElementById ("_stats_cov_p9").innerText = "0.78";
+    document.getElementById ("_stats_cov_p10").innerText = "0.78";
+  }
+  if (selector_run.value  == "3") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1880").innerHTML = "";
+  let ordinals = ['miriel006.formation.cluster_72403_72429','miriel006.formation.cluster_72403_72431','miriel006.formation.cluster_72403_72432','miriel006.formation.cluster_72403_72433','miriel006.formation.cluster_72403_72434','miriel006.formation.cluster_72403_72435','miriel006.formation.cluster_72403_72436','miriel006.formation.cluster_72403_72437','miriel006.formation.cluster_72403_72439'];
+  let data = [{value:0.010000000707805,offset:0, i:0,color:"#333399"},{value:0.010000000707805,offset:0, i:1,color:"#333399"},{value:0.0050000003539026,offset:0, i:2,color:"#333399"},{value:0.0050000003539026,offset:0, i:3,color:"#333399"},{value:0.010000000707805,offset:0, i:4,color:"#333399"},{value:0.0049999998882413,offset:0, i:5,color:"#333399"},{value:0.0050000003539026,offset:0, i:6,color:"#333399"},{value:0.010000000707805,offset:0, i:7,color:"#333399"},{value:0.0050000003539026,offset:0, i:8,color:"#333399"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1880')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Time (s)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1880')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1880_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+$("#zoom_chart_1880_0").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72429");});
+$("#zoom_chart_1880_1").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72431");});
+$("#zoom_chart_1880_2").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72432");});
+$("#zoom_chart_1880_3").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72433");});
+$("#zoom_chart_1880_4").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72434");});
+$("#zoom_chart_1880_5").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72435");});
+$("#zoom_chart_1880_6").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72436");});
+$("#zoom_chart_1880_7").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72437");});
+$("#zoom_chart_1880_8").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72439");});
+    document.getElementById ("_stats_tps_min").innerText = "0.00";
+    document.getElementById ("_stats_tps_med").innerText = "0.01";
+    document.getElementById ("_stats_tps_avg").innerText = "0.01";
+    document.getElementById ("_stats_tps_max").innerText = "0.01";
+    document.getElementById ("_stats_tps_p1").innerText = "0.00";
+    document.getElementById ("_stats_tps_p2").innerText = "0.00";
+    document.getElementById ("_stats_tps_p3").innerText = "0.01";
+    document.getElementById ("_stats_tps_p4").innerText = "0.01";
+    document.getElementById ("_stats_tps_p5").innerText = "0.01";
+    document.getElementById ("_stats_tps_p6").innerText = "0.01";
+    document.getElementById ("_stats_tps_p7").innerText = "0.01";
+    document.getElementById ("_stats_tps_p8").innerText = "0.01";
+    document.getElementById ("_stats_tps_p9").innerText = "0.01";
+    document.getElementById ("_stats_tps_p10").innerText = "0.01";
+  }
+}
+function set_previous_ldbal_input_ () {
+  var selector_run  = document.getElementById ("ldbal_select_run_");
+  if (parseInt (selector_run.value) > 1) {
+     selector_run.value = parseInt (selector_run.value) - 1;
+     set_ldbal_input_ ();
+  }
+}
+function set_next_ldbal_input_ () {
+  var selector_run  = document.getElementById ("ldbal_select_run_");
+  if (parseInt (selector_run.value) < 3) {
+     selector_run.value = parseInt (selector_run.value) + 1;
+     set_ldbal_input_ ();
+  }
+}
+addLoadEvent(function(){
+    document.getElementById("div_").style.display = "none";
+});
+</script>
+</div></div></div>
+<div id="div_sorted">
+<div class="_fixed_box" ><h3 class="_header">__GI___pthread_cond_broadcast - Sorted Load Distribution</h3>
+<div class="_content">  <table style="width:100%;text-align:center;">
+    <tr style="height:30px;">
+      <td><button type="button" style="cursor:pointer;" onclick="set_previous_ldbal_input_sorted ();">&larr;</button></td>
+      <td style="border-bottom: 1px solid var(--fixed_box_borders); width: 70%;"> 
+        <select id="ldbal_select_run_sorted" size="1" onchange="set_ldbal_input_sorted ();" autocomplete="off" style="cursor:pointer;">
+           <option value="1">Run 1
+           <option value="2">Run 2
+           <option value="3">Run 3
+        </select>
+      </td>
+      <td><button type="button" style="cursor:pointer;" onclick="set_next_ldbal_input_sorted ();">&rarr;</button></td>
+    </tr>
+  </table>
+<div style="margin: 10px; overflow-x:auto; overflow-y:hidden;"><div id="MAQAO_chart_1887" style="height:500px" ></div><div style="text-align:center;"></div></div>
+<script class="code">
+</script>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;"><tr><th>min</th><th>med</th><th>avg</th><th>max</th>
+<tr><td id="sorted_stats_cov_min"></td><td id="sorted_stats_cov_med"></td><td id="sorted_stats_cov_avg"></td><td id="sorted_stats_cov_max"></td></table>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;margin-top: 5px;">
+<tr><th>Percentile Index</th><th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>70</th>
+<th>80</th>
+<th>90</th>
+<th>100</th>
+</tr><tr><th>Value</th><td id="sorted_stats_cov_p1"></td>
+<td id="sorted_stats_cov_p2"></td>
+<td id="sorted_stats_cov_p3"></td>
+<td id="sorted_stats_cov_p4"></td>
+<td id="sorted_stats_cov_p5"></td>
+<td id="sorted_stats_cov_p6"></td>
+<td id="sorted_stats_cov_p7"></td>
+<td id="sorted_stats_cov_p8"></td>
+<td id="sorted_stats_cov_p9"></td>
+<td id="sorted_stats_cov_p10"></td>
+</tr></table><hr><hr>
+<div style="margin: 10px; overflow-x:auto; overflow-y:hidden;"><div id="MAQAO_chart_1888" style="height:500px" ></div><div style="text-align:center;"></div></div>
+<script class="code">
+</script>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;"><tr><th>min</th><th>med</th><th>avg</th><th>max</th>
+<tr><td id="sorted_stats_tps_min"></td><td id="sorted_stats_tps_med"></td><td id="sorted_stats_tps_avg"></td><td id="sorted_stats_tps_max"></td></table>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;margin-top: 5px;">
+<tr><th>Percentile Index</th><th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>70</th>
+<th>80</th>
+<th>90</th>
+<th>100</th>
+</tr><tr><th>Value</th><td id="sorted_stats_tps_p1"></td>
+<td id="sorted_stats_tps_p2"></td>
+<td id="sorted_stats_tps_p3"></td>
+<td id="sorted_stats_tps_p4"></td>
+<td id="sorted_stats_tps_p5"></td>
+<td id="sorted_stats_tps_p6"></td>
+<td id="sorted_stats_tps_p7"></td>
+<td id="sorted_stats_tps_p8"></td>
+<td id="sorted_stats_tps_p9"></td>
+<td id="sorted_stats_tps_p10"></td>
+</tr></table>
+  <script>
+function set_ldbal_input_sorted () {
+  var selector_run  = document.getElementById ("ldbal_select_run_sorted");
+  var _width = Math.floor(document.getElementById("MAQAO_chart_1887").getBoundingClientRect().width);
+  if (selector_run.value  == "1") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1887").innerHTML = "";
+  let ordinals = [];
+  let data = [];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1887')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Coverage (%)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1887')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1887_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+    document.getElementById ("sorted_stats_cov_min").innerText = "-1.00";
+    document.getElementById ("sorted_stats_cov_med").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_avg").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_max").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p1").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p2").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p3").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p4").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p5").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p6").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p7").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p8").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p9").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p10").innerText = "0.00";
+  }
+  if (selector_run.value  == "1") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1888").innerHTML = "";
+  let ordinals = [];
+  let data = [];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1888')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Time (s)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1888')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1888_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+    document.getElementById ("sorted_stats_tps_min").innerText = "-1.00";
+    document.getElementById ("sorted_stats_tps_med").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_avg").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_max").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p1").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p2").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p3").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p4").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p5").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p6").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p7").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p8").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p9").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p10").innerText = "0.00";
+  }
+  if (selector_run.value  == "2") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1887").innerHTML = "";
+  let ordinals = [];
+  let data = [];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1887')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Coverage (%)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1887')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1887_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+    document.getElementById ("sorted_stats_cov_min").innerText = "-1.00";
+    document.getElementById ("sorted_stats_cov_med").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_avg").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_max").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p1").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p2").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p3").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p4").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p5").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p6").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p7").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p8").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p9").innerText = "0.00";
+    document.getElementById ("sorted_stats_cov_p10").innerText = "0.00";
+  }
+  if (selector_run.value  == "2") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1888").innerHTML = "";
+  let ordinals = [];
+  let data = [];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1888')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Time (s)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1888')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1888_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+    document.getElementById ("sorted_stats_tps_min").innerText = "-1.00";
+    document.getElementById ("sorted_stats_tps_med").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_avg").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_max").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p1").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p2").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p3").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p4").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p5").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p6").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p7").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p8").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p9").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p10").innerText = "0.00";
+  }
+  if (selector_run.value  == "3") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1887").innerHTML = "";
+  let ordinals = ['miriel006.formation.cluster_72403_72429','miriel006.formation.cluster_72403_72437','miriel006.formation.cluster_72403_72434','miriel006.formation.cluster_72403_72431','miriel006.formation.cluster_72403_72435','miriel006.formation.cluster_72403_72436','miriel006.formation.cluster_72403_72433','miriel006.formation.cluster_72403_72432','miriel006.formation.cluster_72403_72439'];
+  let data = [{value:0.77821016311646,offset:0, i:0,color:"#333399"},{value:0.77821016311646,offset:0, i:1,color:"#333399"},{value:0.77821016311646,offset:0, i:2,color:"#333399"},{value:0.77821016311646,offset:0, i:3,color:"#333399"},{value:0.390625,offset:0, i:4,color:"#333399"},{value:0.38910508155823,offset:0, i:5,color:"#333399"},{value:0.38910508155823,offset:0, i:6,color:"#333399"},{value:0.38910508155823,offset:0, i:7,color:"#333399"},{value:0.38910508155823,offset:0, i:8,color:"#333399"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1887')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Coverage (%)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1887')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1887_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+$("#zoom_chart_1887_0").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72429");});
+$("#zoom_chart_1887_1").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72437");});
+$("#zoom_chart_1887_2").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72434");});
+$("#zoom_chart_1887_3").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72431");});
+$("#zoom_chart_1887_4").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72435");});
+$("#zoom_chart_1887_5").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72436");});
+$("#zoom_chart_1887_6").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72433");});
+$("#zoom_chart_1887_7").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72432");});
+$("#zoom_chart_1887_8").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72439");});
+    document.getElementById ("sorted_stats_cov_min").innerText = "0.39";
+    document.getElementById ("sorted_stats_cov_med").innerText = "0.39";
+    document.getElementById ("sorted_stats_cov_avg").innerText = "0.56";
+    document.getElementById ("sorted_stats_cov_max").innerText = "0.78";
+    document.getElementById ("sorted_stats_cov_p1").innerText = "0.39";
+    document.getElementById ("sorted_stats_cov_p2").innerText = "0.39";
+    document.getElementById ("sorted_stats_cov_p3").innerText = "0.39";
+    document.getElementById ("sorted_stats_cov_p4").innerText = "0.39";
+    document.getElementById ("sorted_stats_cov_p5").innerText = "0.39";
+    document.getElementById ("sorted_stats_cov_p6").innerText = "0.39";
+    document.getElementById ("sorted_stats_cov_p7").innerText = "0.78";
+    document.getElementById ("sorted_stats_cov_p8").innerText = "0.78";
+    document.getElementById ("sorted_stats_cov_p9").innerText = "0.78";
+    document.getElementById ("sorted_stats_cov_p10").innerText = "0.78";
+  }
+  if (selector_run.value  == "3") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1888").innerHTML = "";
+  let ordinals = ['miriel006.formation.cluster_72403_72429','miriel006.formation.cluster_72403_72437','miriel006.formation.cluster_72403_72434','miriel006.formation.cluster_72403_72431','miriel006.formation.cluster_72403_72433','miriel006.formation.cluster_72403_72436','miriel006.formation.cluster_72403_72439','miriel006.formation.cluster_72403_72432','miriel006.formation.cluster_72403_72435'];
+  let data = [{value:0.010000000707805,offset:0, i:0,color:"#333399"},{value:0.010000000707805,offset:0, i:1,color:"#333399"},{value:0.010000000707805,offset:0, i:2,color:"#333399"},{value:0.010000000707805,offset:0, i:3,color:"#333399"},{value:0.0050000003539026,offset:0, i:4,color:"#333399"},{value:0.0050000003539026,offset:0, i:5,color:"#333399"},{value:0.0050000003539026,offset:0, i:6,color:"#333399"},{value:0.0050000003539026,offset:0, i:7,color:"#333399"},{value:0.0049999998882413,offset:0, i:8,color:"#333399"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1888')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Time (s)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1888')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1888_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+$("#zoom_chart_1888_0").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72429");});
+$("#zoom_chart_1888_1").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72437");});
+$("#zoom_chart_1888_2").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72434");});
+$("#zoom_chart_1888_3").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72431");});
+$("#zoom_chart_1888_4").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72433");});
+$("#zoom_chart_1888_5").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72436");});
+$("#zoom_chart_1888_6").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72439");});
+$("#zoom_chart_1888_7").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72432");});
+$("#zoom_chart_1888_8").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72435");});
+    document.getElementById ("sorted_stats_tps_min").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_med").innerText = "0.01";
+    document.getElementById ("sorted_stats_tps_avg").innerText = "0.01";
+    document.getElementById ("sorted_stats_tps_max").innerText = "0.01";
+    document.getElementById ("sorted_stats_tps_p1").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p2").innerText = "0.00";
+    document.getElementById ("sorted_stats_tps_p3").innerText = "0.01";
+    document.getElementById ("sorted_stats_tps_p4").innerText = "0.01";
+    document.getElementById ("sorted_stats_tps_p5").innerText = "0.01";
+    document.getElementById ("sorted_stats_tps_p6").innerText = "0.01";
+    document.getElementById ("sorted_stats_tps_p7").innerText = "0.01";
+    document.getElementById ("sorted_stats_tps_p8").innerText = "0.01";
+    document.getElementById ("sorted_stats_tps_p9").innerText = "0.01";
+    document.getElementById ("sorted_stats_tps_p10").innerText = "0.01";
+  }
+}
+function set_previous_ldbal_input_sorted () {
+  var selector_run  = document.getElementById ("ldbal_select_run_sorted");
+  if (parseInt (selector_run.value) > 1) {
+     selector_run.value = parseInt (selector_run.value) - 1;
+     set_ldbal_input_sorted ();
+  }
+}
+function set_next_ldbal_input_sorted () {
+  var selector_run  = document.getElementById ("ldbal_select_run_sorted");
+  if (parseInt (selector_run.value) < 3) {
+     selector_run.value = parseInt (selector_run.value) + 1;
+     set_ldbal_input_sorted ();
+  }
+}
+addLoadEvent(function(){
+    document.getElementById("div_sorted").style.display = "none";
+});
+</script>
+</div></div></div>
+<div id="div_all">
+<div class="_fixed_box" ><h3 class="_header">__GI___pthread_cond_broadcast - Load Distribution All Threads</h3>
+<div class="_content">  <table style="width:100%;text-align:center;">
+    <tr style="height:30px;">
+      <td><button type="button" style="cursor:pointer;" onclick="set_previous_ldbal_input_all ();">&larr;</button></td>
+      <td style="border-bottom: 1px solid var(--fixed_box_borders); width: 70%;"> 
+        <select id="ldbal_select_run_all" size="1" onchange="set_ldbal_input_all ();" autocomplete="off" style="cursor:pointer;">
+           <option value="1">Run 1
+           <option value="2">Run 2
+           <option value="3">Run 3
+        </select>
+      </td>
+      <td><button type="button" style="cursor:pointer;" onclick="set_next_ldbal_input_all ();">&rarr;</button></td>
+    </tr>
+  </table>
+<div style="margin: 10px; overflow-x:auto; overflow-y:hidden;"><div id="MAQAO_chart_1895" style="height:500px" ></div><div style="text-align:center;"></div></div>
+<script class="code">
+</script>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;"><tr><th>min</th><th>med</th><th>avg</th><th>max</th>
+<tr><td id="all_stats_cov_min"></td><td id="all_stats_cov_med"></td><td id="all_stats_cov_avg"></td><td id="all_stats_cov_max"></td></table>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;margin-top: 5px;">
+<tr><th>Percentile Index</th><th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>70</th>
+<th>80</th>
+<th>90</th>
+<th>100</th>
+</tr><tr><th>Value</th><td id="all_stats_cov_p1"></td>
+<td id="all_stats_cov_p2"></td>
+<td id="all_stats_cov_p3"></td>
+<td id="all_stats_cov_p4"></td>
+<td id="all_stats_cov_p5"></td>
+<td id="all_stats_cov_p6"></td>
+<td id="all_stats_cov_p7"></td>
+<td id="all_stats_cov_p8"></td>
+<td id="all_stats_cov_p9"></td>
+<td id="all_stats_cov_p10"></td>
+</tr></table><hr><hr>
+<div style="margin: 10px; overflow-x:auto; overflow-y:hidden;"><div id="MAQAO_chart_1896" style="height:500px" ></div><div style="text-align:center;"></div></div>
+<script class="code">
+</script>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;"><tr><th>min</th><th>med</th><th>avg</th><th>max</th>
+<tr><td id="all_stats_tps_min"></td><td id="all_stats_tps_med"></td><td id="all_stats_tps_avg"></td><td id="all_stats_tps_max"></td></table>
+<table class="_fixed_table _no_auto_sorting" style="width:100%;margin-top: 5px;">
+<tr><th>Percentile Index</th><th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>70</th>
+<th>80</th>
+<th>90</th>
+<th>100</th>
+</tr><tr><th>Value</th><td id="all_stats_tps_p1"></td>
+<td id="all_stats_tps_p2"></td>
+<td id="all_stats_tps_p3"></td>
+<td id="all_stats_tps_p4"></td>
+<td id="all_stats_tps_p5"></td>
+<td id="all_stats_tps_p6"></td>
+<td id="all_stats_tps_p7"></td>
+<td id="all_stats_tps_p8"></td>
+<td id="all_stats_tps_p9"></td>
+<td id="all_stats_tps_p10"></td>
+</tr></table>
+  <script>
+function set_ldbal_input_all () {
+  var selector_run  = document.getElementById ("ldbal_select_run_all");
+  var _width = Math.floor(document.getElementById("MAQAO_chart_1895").getBoundingClientRect().width);
+  if (selector_run.value  == "1") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1895").innerHTML = "";
+  let ordinals = ['miriel006.formation.cluster_72161_72161','miriel006.formation.cluster_72161_72187','miriel006.formation.cluster_72161_72188','miriel006.formation.cluster_72161_72189','miriel006.formation.cluster_72161_72190','miriel006.formation.cluster_72161_72191','miriel006.formation.cluster_72161_72192','miriel006.formation.cluster_72161_72193','miriel006.formation.cluster_72161_72194','miriel006.formation.cluster_72161_72195','miriel006.formation.cluster_72161_72196','miriel006.formation.cluster_72161_72197'];
+  let data = [{value:0,offset:0, i:0,color:"#333399"},{value:0,offset:0, i:1,color:"#333399"},{value:0,offset:0, i:2,color:"#333399"},{value:0,offset:0, i:3,color:"#333399"},{value:0,offset:0, i:4,color:"#333399"},{value:0,offset:0, i:5,color:"#333399"},{value:0,offset:0, i:6,color:"#333399"},{value:0,offset:0, i:7,color:"#333399"},{value:0,offset:0, i:8,color:"#333399"},{value:0,offset:0, i:9,color:"#333399"},{value:0,offset:0, i:10,color:"#333399"},{value:0,offset:0, i:11,color:"#333399"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1895')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Coverage (%)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1895')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1895_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+    document.getElementById ("all_stats_cov_min").innerText = "0.00";
+    document.getElementById ("all_stats_cov_med").innerText = "0.00";
+    document.getElementById ("all_stats_cov_avg").innerText = "0.00";
+    document.getElementById ("all_stats_cov_max").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p1").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p2").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p3").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p4").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p5").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p6").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p7").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p8").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p9").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p10").innerText = "0.00";
+  }
+  if (selector_run.value  == "1") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1896").innerHTML = "";
+  let ordinals = ['miriel006.formation.cluster_72161_72161','miriel006.formation.cluster_72161_72187','miriel006.formation.cluster_72161_72188','miriel006.formation.cluster_72161_72189','miriel006.formation.cluster_72161_72190','miriel006.formation.cluster_72161_72191','miriel006.formation.cluster_72161_72192','miriel006.formation.cluster_72161_72193','miriel006.formation.cluster_72161_72194','miriel006.formation.cluster_72161_72195','miriel006.formation.cluster_72161_72196','miriel006.formation.cluster_72161_72197'];
+  let data = [{value:0,offset:0, i:0,color:"#333399"},{value:0,offset:0, i:1,color:"#333399"},{value:0,offset:0, i:2,color:"#333399"},{value:0,offset:0, i:3,color:"#333399"},{value:0,offset:0, i:4,color:"#333399"},{value:0,offset:0, i:5,color:"#333399"},{value:0,offset:0, i:6,color:"#333399"},{value:0,offset:0, i:7,color:"#333399"},{value:0,offset:0, i:8,color:"#333399"},{value:0,offset:0, i:9,color:"#333399"},{value:0,offset:0, i:10,color:"#333399"},{value:0,offset:0, i:11,color:"#333399"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1896')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Time (s)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1896')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1896_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+    document.getElementById ("all_stats_tps_min").innerText = "0.00";
+    document.getElementById ("all_stats_tps_med").innerText = "0.00";
+    document.getElementById ("all_stats_tps_avg").innerText = "0.00";
+    document.getElementById ("all_stats_tps_max").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p1").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p2").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p3").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p4").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p5").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p6").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p7").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p8").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p9").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p10").innerText = "0.00";
+  }
+  if (selector_run.value  == "2") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1895").innerHTML = "";
+  let ordinals = ['miriel006.formation.cluster_72286_72286','miriel006.formation.cluster_72286_72322'];
+  let data = [{value:0,offset:0, i:0,color:"#333399"},{value:0,offset:0, i:1,color:"#333399"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1895')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Coverage (%)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1895')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1895_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+    document.getElementById ("all_stats_cov_min").innerText = "0.00";
+    document.getElementById ("all_stats_cov_med").innerText = "0.00";
+    document.getElementById ("all_stats_cov_avg").innerText = "0.00";
+    document.getElementById ("all_stats_cov_max").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p1").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p2").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p3").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p4").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p5").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p6").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p7").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p8").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p9").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p10").innerText = "0.00";
+  }
+  if (selector_run.value  == "2") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1896").innerHTML = "";
+  let ordinals = ['miriel006.formation.cluster_72286_72286','miriel006.formation.cluster_72286_72322'];
+  let data = [{value:0,offset:0, i:0,color:"#333399"},{value:0,offset:0, i:1,color:"#333399"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1896')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Time (s)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1896')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1896_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+    document.getElementById ("all_stats_tps_min").innerText = "0.00";
+    document.getElementById ("all_stats_tps_med").innerText = "0.00";
+    document.getElementById ("all_stats_tps_avg").innerText = "0.00";
+    document.getElementById ("all_stats_tps_max").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p1").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p2").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p3").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p4").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p5").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p6").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p7").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p8").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p9").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p10").innerText = "0.00";
+  }
+  if (selector_run.value  == "3") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1895").innerHTML = "";
+  let ordinals = ['miriel006.formation.cluster_72403_72403','miriel006.formation.cluster_72403_72428','miriel006.formation.cluster_72403_72429','miriel006.formation.cluster_72403_72430','miriel006.formation.cluster_72403_72431','miriel006.formation.cluster_72403_72432','miriel006.formation.cluster_72403_72433','miriel006.formation.cluster_72403_72434','miriel006.formation.cluster_72403_72435','miriel006.formation.cluster_72403_72436','miriel006.formation.cluster_72403_72437','miriel006.formation.cluster_72403_72438','miriel006.formation.cluster_72403_72439'];
+  let data = [{value:0,offset:0, i:0,color:"#333399"},{value:0,offset:0, i:1,color:"#333399"},{value:0.77821016311646,offset:0, i:2,color:"#333399"},{value:0,offset:0, i:3,color:"#333399"},{value:0.77821016311646,offset:0, i:4,color:"#333399"},{value:0.38910508155823,offset:0, i:5,color:"#333399"},{value:0.38910508155823,offset:0, i:6,color:"#333399"},{value:0.77821016311646,offset:0, i:7,color:"#333399"},{value:0.390625,offset:0, i:8,color:"#333399"},{value:0.38910508155823,offset:0, i:9,color:"#333399"},{value:0.77821016311646,offset:0, i:10,color:"#333399"},{value:0,offset:0, i:11,color:"#333399"},{value:0.38910508155823,offset:0, i:12,color:"#333399"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1895')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Coverage (%)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1895')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1895_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+$("#zoom_chart_1895_2").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72429");});
+$("#zoom_chart_1895_4").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72431");});
+$("#zoom_chart_1895_5").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72432");});
+$("#zoom_chart_1895_6").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72433");});
+$("#zoom_chart_1895_7").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72434");});
+$("#zoom_chart_1895_8").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72435");});
+$("#zoom_chart_1895_9").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72436");});
+$("#zoom_chart_1895_10").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72437");});
+$("#zoom_chart_1895_12").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72439");});
+    document.getElementById ("all_stats_cov_min").innerText = "0.00";
+    document.getElementById ("all_stats_cov_med").innerText = "0.39";
+    document.getElementById ("all_stats_cov_avg").innerText = "0.39";
+    document.getElementById ("all_stats_cov_max").innerText = "0.78";
+    document.getElementById ("all_stats_cov_p1").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p2").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p3").innerText = "0.00";
+    document.getElementById ("all_stats_cov_p4").innerText = "0.39";
+    document.getElementById ("all_stats_cov_p5").innerText = "0.39";
+    document.getElementById ("all_stats_cov_p6").innerText = "0.39";
+    document.getElementById ("all_stats_cov_p7").innerText = "0.39";
+    document.getElementById ("all_stats_cov_p8").innerText = "0.78";
+    document.getElementById ("all_stats_cov_p9").innerText = "0.78";
+    document.getElementById ("all_stats_cov_p10").innerText = "0.78";
+  }
+  if (selector_run.value  == "3") {
+$(document).ready(function(){
+  document.getElementById ("MAQAO_chart_1896").innerHTML = "";
+  let ordinals = ['miriel006.formation.cluster_72403_72403','miriel006.formation.cluster_72403_72428','miriel006.formation.cluster_72403_72429','miriel006.formation.cluster_72403_72430','miriel006.formation.cluster_72403_72431','miriel006.formation.cluster_72403_72432','miriel006.formation.cluster_72403_72433','miriel006.formation.cluster_72403_72434','miriel006.formation.cluster_72403_72435','miriel006.formation.cluster_72403_72436','miriel006.formation.cluster_72403_72437','miriel006.formation.cluster_72403_72438','miriel006.formation.cluster_72403_72439'];
+  let data = [{value:0,offset:0, i:0,color:"#333399"},{value:0,offset:0, i:1,color:"#333399"},{value:0.010000000707805,offset:0, i:2,color:"#333399"},{value:0,offset:0, i:3,color:"#333399"},{value:0.010000000707805,offset:0, i:4,color:"#333399"},{value:0.0050000003539026,offset:0, i:5,color:"#333399"},{value:0.0050000003539026,offset:0, i:6,color:"#333399"},{value:0.010000000707805,offset:0, i:7,color:"#333399"},{value:0.0049999998882413,offset:0, i:8,color:"#333399"},{value:0.0050000003539026,offset:0, i:9,color:"#333399"},{value:0.010000000707805,offset:0, i:10,color:"#333399"},{value:0,offset:0, i:11,color:"#333399"},{value:0.0050000003539026,offset:0, i:12,color:"#333399"}];
+  var widthgl  = _width;
+  var widthin  = _width;
+  var heightgl = 480;
+  var heightin = 495;
+  let margin = {top:10,right:30,bottom:30,left:50},
+  width = widthgl - margin.left - margin.right,
+  height = heightgl - margin.top - margin.bottom,
+  radius = (Math.min(width, height) / 2) - 10,
+  node;
+  const svg = d3.select('#MAQAO_chart_1896')
+      .append('svg')
+      .attr('width', widthin)
+      .attr('height', heightin)
+      .append('g')
+      .attr('transform', `translate(${margin.left}, ${margin.top})`)
+      .call(
+        d3.zoom()
+          .translateExtent([[0,0], [width, height] ])
+          .extent([[0, 0], [width, height] ])
+        .on('zoom', zoom)
+      ).on("dblclick.zoom", null);
+  let x = d3.scaleLinear().range([0, width])
+  let y = d3.scaleLinear().range([height, 0])
+  let color = d3.scaleOrdinal(d3.schemeCategory10)
+  let xScale = x.domain([-1, ordinals.length])
+  let yScale = y.domain([0, d3.max(data, function(d){return d.value + d.offset})])
+  let xBand = d3.scaleBand().domain(d3.range(-1, ordinals.length)).range([0, width])
+  svg.append('rect')
+    .attr('class', 'zoom-panel')
+    .attr('width', width)
+    .attr('height', height)
+    .style('fill', 'var(--background)')
+  let xAxis = svg.append('g')
+    .attr('class', 'xAxis')
+    .attr('transform', `translate(0, ${height})`)
+    .call(
+      d3.axisBottom(xScale).tickFormat((d, e) => {
+        return ordinals[d]
+      })
+    );
+  svg.append("text")
+    .attr("transform",
+          "translate(" + (width/2) + " ," + (height + margin.top + 30) + ")")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("MAQAO thread rank");
+  let yAxis = svg.append('g')
+    .attr('class', 'yAxis')
+    .call(d3.axisLeft(yScale));
+  yAxis.selectAll(".tick text").attr("fill","var(--font)");
+  yAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  yAxis.selectAll(".domain").attr("stroke","var(--font)");
+  xAxis.selectAll(".tick text").attr("fill","var(--font)");
+  xAxis.selectAll(".tick line").attr("stroke","var(--font)");
+  xAxis.selectAll(".domain").attr("stroke","var(--font)");
+  svg.append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("y", 0 - margin.left)
+    .attr("x",0 - (height / 2))
+    .attr("dy", "1em")
+    .style("text-anchor", "middle")
+    .style("fill", "var(--font)")
+    .text("Time (s)");
+  let tooltip = d3.select("#__MAQAO_D3tooltip");
+  if (tooltip.empty ()) {
+    tooltip = d3.select("body").append("div").attr("id", "__MAQAO_D3tooltip").attr("class", "D3tooltip");
+  }
+  let bars = svg.append('g')
+    .attr('clip-path','url(#my-clip-path)')
+    .attr('id', 'zoom_MAQAO_chart_1896')
+    .selectAll('.bar')
+    .data(data)
+    .enter()
+    .append('rect')
+    .attr('class', 'bar')
+    .attr('id', function (d, i) {return 'zoom_MAQAO_chart_1896_'+i;})
+    .attr('x',  function (d, i) {return xScale(d.i) - xBand.bandwidth()*0.9/2})
+    .attr('y',  function (d, i) {return yScale (d.value + d.offset)})
+    .attr('width', xBand.bandwidth()*0.9)
+    .attr('height',  function(d) {return height - yScale(d.value)})
+    .style("fill", function(d) {return d.color})
+    .on("mousemove", function(d){
+      tooltip
+        .style("left", d3.event.pageX - 50 + "px")
+        .style("top", d3.event.pageY - 50 + "px")
+        .style("display", "inline-block")
+        .html(Number.parseFloat(d.value).toFixed (2));
+    })
+    .on("mouseout", function(d) {tooltip.style("display", "none");});
+  let defs = svg.append('defs')
+    defs.append('clipPath')
+      .attr('id', 'my-clip-path')
+      .append('rect')
+      .attr('width', width)
+      .attr('height', height)
+    let hideTicksWithoutLabel = function() {
+      d3.selectAll('.xAxis .tick text').each(function(d){
+        if(this.innerHTML === '') {
+          this.parentNode.style.display = 'none';
+        }
+      })
+    }
+    function zoom() {
+      if (d3.event.transform.k < 0.9) {
+        d3.event.transform.k = 1;
+        return;
+      }
+      if (d3.event.transform.k < 1) {
+        d3.event.transform.k = 1;
+      }
+    xAxis.call(
+      d3.axisBottom(d3.event.transform.rescaleX(xScale)).tickFormat((d, e, target) => {
+        if (Math.floor(d) === d3.format(".1f")(d)) return ordinals[Math.floor(d)]
+          return ordinals[d];
+      })
+    )
+    hideTicksWithoutLabel()
+      bars.attr("transform", "translate(" + d3.event.transform.x+",0)scale(" + d3.event.transform.k + ",1)")
+  }
+});
+$("#zoom_chart_1896_2").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72429");});
+$("#zoom_chart_1896_4").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72431");});
+$("#zoom_chart_1896_5").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72432");});
+$("#zoom_chart_1896_6").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72433");});
+$("#zoom_chart_1896_7").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72434");});
+$("#zoom_chart_1896_8").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72435");});
+$("#zoom_chart_1896_9").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72436");});
+$("#zoom_chart_1896_10").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72437");});
+$("#zoom_chart_1896_12").click( function () {window.open("../topo/redirect.html?thread=2_miriel006.formation.cluster_72403_72439");});
+    document.getElementById ("all_stats_tps_min").innerText = "0.00";
+    document.getElementById ("all_stats_tps_med").innerText = "0.01";
+    document.getElementById ("all_stats_tps_avg").innerText = "0.01";
+    document.getElementById ("all_stats_tps_max").innerText = "0.01";
+    document.getElementById ("all_stats_tps_p1").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p2").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p3").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p4").innerText = "0.00";
+    document.getElementById ("all_stats_tps_p5").innerText = "0.01";
+    document.getElementById ("all_stats_tps_p6").innerText = "0.01";
+    document.getElementById ("all_stats_tps_p7").innerText = "0.01";
+    document.getElementById ("all_stats_tps_p8").innerText = "0.01";
+    document.getElementById ("all_stats_tps_p9").innerText = "0.01";
+    document.getElementById ("all_stats_tps_p10").innerText = "0.01";
+  }
+}
+function set_previous_ldbal_input_all () {
+  var selector_run  = document.getElementById ("ldbal_select_run_all");
+  if (parseInt (selector_run.value) > 1) {
+     selector_run.value = parseInt (selector_run.value) - 1;
+     set_ldbal_input_all ();
+  }
+}
+function set_next_ldbal_input_all () {
+  var selector_run  = document.getElementById ("ldbal_select_run_all");
+  if (parseInt (selector_run.value) < 3) {
+     selector_run.value = parseInt (selector_run.value) + 1;
+     set_ldbal_input_all ();
+  }
+}
+addLoadEvent(function(){
+    document.getElementById("div_all").style.display = "none";
+});
+</script>
+</div></div></div>
+<div id="div_scalability">
+<div class="_fixed_box" ><h3 class="_header">__GI___pthread_cond_broadcast</h3>
+<div class="_content"><div class="_div_table" id="_fixed_329" ><div class="_accordion_box" ><h3 id="_accordion_header_1" class="_header" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25BC;</span>Columns Filter<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="0" ></span></h3><div id="_accordion_content_1" class="_content"><div style="max-height:165px;"><form>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table329_opt1" onclick="click_table_menu('_table329_opt1', '_table329_opt_all', 'list_opts_table329')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  >(results/starpu_512) Efficiency</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table329_opt2" onclick="click_table_menu('_table329_opt2', '_table329_opt_all', 'list_opts_table329')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  >(results/starpu_512) Potential Speed-Up (%)</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table329_opt3" onclick="click_table_menu('_table329_opt3', '_table329_opt_all', 'list_opts_table329')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  >(results/starpu_1024) Efficiency</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table329_opt4" onclick="click_table_menu('_table329_opt4', '_table329_opt_all', 'list_opts_table329')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  >(results/starpu_1024) Potential Speed-Up (%)</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table329_opt5" onclick="click_table_menu('_table329_opt5', '_table329_opt_all', 'list_opts_table329')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  >(results/starpu_4096) Efficiency</span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table329_opt6" onclick="click_table_menu('_table329_opt6', '_table329_opt_all', 'list_opts_table329')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked  >(results/starpu_4096) Potential Speed-Up (%)</span>
+<span style='white-space:nowrap;'><input class="input_check_table_menu" type="button" id="_table329_opt_all" onclick="set_all_table_menu(this, 'list_opts_table329')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" value="Select all"></span>
+<span style='white-space:nowrap;'><input class="input_check_table_menu" type="button" id="_table329_opt_select_all_speedups" onclick="select_all_speedups(_fixed_table_329, '_table329', this)" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" value="Deselect All Speed-Ups" data-selected="true" data-text="Select All Speed-Ups" data-text_alt="Deselect All Speed-Ups" ></span>
+<span style='white-space:nowrap;'><input class="input_check_table_menu" type="button" id="_table329_opt_select_all_efficiencies" onclick="select_all_efficiencies(_fixed_table_329, '_table329', this)" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" value="Deselect All Efficiencies" data-selected="true" data-text="Select All Efficiencies" data-text_alt="Deselect All Efficiencies" ></span>
+</form></div>
+</div></div><table class="_fixed_table" id="_fixed_table_329"><tr><th class="_freezed_row  _left _freezed_col _table329_opt1"><span></span>(results/starpu_512) Efficiency</th><th class="_freezed_row  _table329_opt2"><span></span>(results/starpu_512) Potential Speed-Up (%)</th><th class="_freezed_row  _table329_opt3"><span></span>(results/starpu_1024) Efficiency</th><th class="_freezed_row  _table329_opt4"><span></span>(results/starpu_1024) Potential Speed-Up (%)</th><th class="_freezed_row  _table329_opt5"><span></span>(results/starpu_4096) Efficiency</th><th class="_freezed_row  _table329_opt6"><span></span>(results/starpu_4096) Potential Speed-Up (%)</th></tr><tr id="_tr_329_1" ><td id="_td_329_1_1"  data-_i="1" data-_j="1"  class=" _left _freezed_col  _centered _table329_opt1" ></td><td id="_td_329_1_2"  data-_i="1" data-_j="2"  class=" _centered _table329_opt2" ></td><td id="_td_329_1_3"  data-_i="1" data-_j="3"  class=" _centered _table329_opt3" ></td><td id="_td_329_1_4"  data-_i="1" data-_j="4"  class=" _centered _table329_opt4" ></td><td id="_td_329_1_5"  data-_i="1" data-_j="5"  class=" _centered _table329_opt5"  style="background:#579619;" >1</td><td id="_td_329_1_6"  data-_i="1" data-_j="6"  class=" _centered _table329_opt6"  style="background:#458B00;" >0</td></tr>
+</table></div><script>
+var list_opts_table329 = ['_table329_opt1','_table329_opt2','_table329_opt3','_table329_opt4','_table329_opt5','_table329_opt6',];
+function __reset_checkboxes_table329 () {
+  var displayed_columns = [{id:"_table329_opt1", value:true}, {id:"_table329_opt2", value:true}, {id:"_table329_opt3", value:true}, {id:"_table329_opt4", value:true}, {id:"_table329_opt5", value:true}, {id:"_table329_opt6", value:true}];
+  // Update initial state using localStorage
+  for (var i = 0; i < displayed_columns.length; i++) {
+    var dcol = displayed_columns[i];
+    var val = localStorage.getItem (dcol.id);
+    if (val) {
+      dcol.value = (val === "true");
+    }
+    var obj = document.getElementById(dcol.id);
+    if (obj) {
+      if (dcol.value == true) {
+        obj.checked = true;
+      }
+      else {
+        obj.checked = false;
+      }
+    }
+  }
+  // Update table
+  var table = document.getElementById("_fixed_table_329");
+  for (let i in table.rows) {
+    let row = table.rows[i]
+    for (let j in row.cells) {
+      let col = row.cells[j]
+      if (col.classList) {
+        if (displayed_columns[j].value == true) {
+          col.classList.remove("_tcol_hidden");
+        }
+        else {
+          col.classList.add("_tcol_hidden");
+        }
+      }
+    }
+  }
+  {
+    var value = localStorage.getItem("_table329_opt_all");
+    if (value) {
+      var obj = document.getElementById ("_table329_opt_all");
+      if (obj) {
+        obj.value = value;
+      }
+    }
+  }
+  {
+    var text     = localStorage.getItem("_table329_opt_select_all_speedups_value");
+    var selected = localStorage.getItem("_table329_opt_select_all_speedups_selected");
+    if (text && selected) {
+      var checkbox = document.getElementById ("_table329_opt_select_all_speedups");
+      if (checkbox) {
+        checkbox.dataset.selected = selected;
+        checkbox.value            = text;
+      }
+    }
+  }
+  {
+    var text     = localStorage.getItem("_table329_opt_select_all_efficiencies_value");
+    var selected = localStorage.getItem("_table329_opt_select_all_efficiencies_selected");
+    if (text && selected) {
+      var checkbox = document.getElementById ("_table329_opt_select_all_efficiencies");
+      if (checkbox) {
+        checkbox.dataset.selected = selected;
+        checkbox.value            = text;
+      }
+    }
+  }
+  _check_all_checkbox_ ("_table329_opt_all", "list_opts_table329");
+};
+addLoadEvent(function(){
+  __reset_checkboxes_table329 ();
+});
+</script>
+<script>
+function select_all_speedups(table, id_root, checkbox){
+  for (var j = 0, col; col = table.rows[0].cells[j]; j++) {
+    var regex = /Potential Speed-Up/;
+    if (regex.test(col.innerHTML) == true) {
+      var classes = col.className.split(' ');
+      for (var c = 0; c < classes.length; c++) {
+        if (classes[c].indexOf(id_root) != -1) {
+          if (document.getElementById (classes[c]).checked == false
+          && checkbox.dataset.selected == "false") {
+            document.getElementById (classes[c]).checked = true;
+            click_table_menu (classes[c]);
+          }
+          else if (document.getElementById (classes[c]).checked == true
+          && checkbox.dataset.selected == "true") {
+            document.getElementById (classes[c]).checked = false;
+            click_table_menu (classes[c]);
+          }
+        }
+      }
+    }
+  }
+  if (checkbox.dataset.selected == "true") {
+    checkbox.dataset.selected = "false";
+    checkbox.value = checkbox.dataset.text;
+  }
+  else {
+    checkbox.dataset.selected = "true";
+    checkbox.value = checkbox.dataset.text_alt;
+  }
+  updateLocalStorage(checkbox.id+"_value", checkbox.value);
+  updateLocalStorage(checkbox.id+"_selected", checkbox.dataset.selected);
+  _check_all_checkbox_ (id_root + "_opt_all", "list_opts" + id_root);
+}
+function select_all_efficiencies(table, id_root, checkbox){
+  for (var j = 0, col; col = table.rows[0].cells[j]; j++) {
+    var regex = /Efficiency/;
+    if (regex.test(col.innerHTML) == true) {
+      var classes = col.className.split(' ');
+      for (var c = 0; c < classes.length; c++) {
+        if (classes[c].indexOf(id_root) != -1) {
+          if (document.getElementById (classes[c]).checked == false
+          && checkbox.dataset.selected == "false") {
+            document.getElementById (classes[c]).checked = true;
+            click_table_menu (classes[c]);
+          }
+          else if (document.getElementById (classes[c]).checked == true
+          && checkbox.dataset.selected == "true") {
+            document.getElementById (classes[c]).checked = false;
+            click_table_menu (classes[c]);
+          }
+        }
+      }
+    }
+  }
+  if (checkbox.dataset.selected == "true") {
+    checkbox.dataset.selected = "false";
+    checkbox.value = checkbox.dataset.text;
+  }
+  else {
+    checkbox.dataset.selected = "true";
+    checkbox.value = checkbox.dataset.text_alt;
+  }
+  updateLocalStorage(checkbox.id+"_value", checkbox.value);
+  updateLocalStorage(checkbox.id+"_selected", checkbox.dataset.selected);
+  _check_all_checkbox_ (id_root + "_opt_all", "list_opts" + id_root);
+}
+</script>
+<br><div class="_fixed_box" ><h3 class="_header">Speed-Up and Efficiency</h3>
+<div class="_content">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_1903"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_1903 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_1903");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "results/starpu_512", _1: 0, _2: 0, _3: 0, },
+      {label: "results/starpu_1024", _1: 0, _2: 0, _3: 0, },
+      {label: "results/starpu_4096", _1: 1, _2: 1, _3: 1.08, },
+    ];
+    const tooltips_label = ["results/starpu_512<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", "results/starpu_1024<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 1024 --mesh-height 1024 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", "results/starpu_4096<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>", ];
+    const legend_labels = ["Efficiency", "Speedup", "Ideal Speedup If Perfect Scaling", ];
+    const tooltip = document.getElementById("__chartJS_tooltip");
+    new Chart(
+      document.getElementById("MAQAO_chart_1903"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Run"},},
+            y: {type: y_type, title: {display: true, text: "Efficiency (higher is better)"},min: 0,},
+            y2: {title: {display: true, text: "Speedup (higher is better)"}, position: "right", },
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),borderColor: "#4bb2c5", backgroundColor: "#4bb2c5", },
+            {type: "line", order: 1, yAxisID: "y2", label: legend_labels[1], data: data.map(row => row._2),borderColor: "#eaa228", backgroundColor: "#eaa228", },
+            {type: "line", order: 1, borderDash: [8], yAxisID: "y2", label: legend_labels[2], data: data.map(row => row._3),borderColor: "#c5b47f", backgroundColor: "#c5b47f", },
+          ],
+        },
+        plugins: [{
+  id: "customHover",
+  afterEvent: (chart, event, opts) => {
+    const evt = event.event;
+    if (evt.type !== "mousemove") {
+      return;
+    }
+    const [found, label] = findLabel(getLabelHitboxes(chart.scales), evt);
+    if (found
+    &&  label.axis == "x") {
+      if (tooltips_label[label.index] == null) {
+        return ;
+      }
+      if (__chartJS_overing == false) {
+        __show_chartjs_tooltip (tooltips_label, label.index, tooltip, evt)
+        __chartJS_overing_labels = true
+      }
+    }
+    else {
+      if (__chartJS_overing == true && __chartJS_overing_labels == true) {
+        __hide_chartjs_tooltip (tooltip);
+        __chartJS_overing_labels = false
+      }
+    }
+  }
+        },],
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_1903 ();
+})();
+      </script><div class="_accordion_box collapsed" ><h3 id="_accordion_header_2" class="_header collapsed" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25B6;</span>Detailed Speed-Up and Efficiency</h3><div id="_accordion_content_2" class="_content collapsed"><div class="_div_table" id="_fixed_330" ><table class="_fixed_table" id="_fixed_table_330"><tr><th class="_freezed_row  _left _freezed_col"><span></span>Run</th><th class="_freezed_row "><span></span>Number of threads</th><th class="_freezed_row "><span></span>Efficiency (ideal is 1)</th><th class="_freezed_row "><span></span>Speedup</th><th class="_freezed_row "><span></span>Ideal Speedup</th><th class="_freezed_row "><span></span>Time (s)</th><th class="_freezed_row "><span></span>Coverage (%)</th></tr><tr id="_tr_330_1" ><td id="_td_330_1_1"  data-_i="1" data-_j="1"  title="" tooltip_id="1" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_512</td><td id="_td_330_1_2"  data-_i="1" data-_j="2"  class=" _centered" ></td><td id="_td_330_1_3"  data-_i="1" data-_j="3"  class=" _centered" ></td><td id="_td_330_1_4"  data-_i="1" data-_j="4"  class=" _centered" ></td><td id="_td_330_1_5"  data-_i="1" data-_j="5"  class=" _centered" ></td><td id="_td_330_1_6"  data-_i="1" data-_j="6"  class=" _centered" ></td><td id="_td_330_1_7"  data-_i="1" data-_j="7"  class=" _centered" ></td></tr>
+<tr id="_tr_330_2" ><td id="_td_330_2_1"  data-_i="2" data-_j="1"  title="" tooltip_id="2" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_1024</td><td id="_td_330_2_2"  data-_i="2" data-_j="2"  class=" _centered" ></td><td id="_td_330_2_3"  data-_i="2" data-_j="3"  class=" _centered" ></td><td id="_td_330_2_4"  data-_i="2" data-_j="4"  class=" _centered" ></td><td id="_td_330_2_5"  data-_i="2" data-_j="5"  class=" _centered" ></td><td id="_td_330_2_6"  data-_i="2" data-_j="6"  class=" _centered" ></td><td id="_td_330_2_7"  data-_i="2" data-_j="7"  class=" _centered" ></td></tr>
+<tr id="_tr_330_3" ><td id="_td_330_3_1"  data-_i="3" data-_j="1"  title="" tooltip_id="3" class=" _left _freezed_col  _centered tooltip-maqao" >results/starpu_4096</td><td id="_td_330_3_2"  data-_i="3" data-_j="2"  class=" _centered" >9</td><td id="_td_330_3_3"  data-_i="3" data-_j="3"  class=" _centered"  style="background:#579619;" >1</td><td id="_td_330_3_4"  data-_i="3" data-_j="4"  class=" _centered" >1</td><td id="_td_330_3_5"  data-_i="3" data-_j="5"  class=" _centered" >1.0833333333333</td><td id="_td_330_3_6"  data-_i="3" data-_j="6"  class=" _centered" >0.01</td><td id="_td_330_3_7"  data-_i="3" data-_j="7"  class=" _centered" >0.41</td></tr>
+</table></div></div></div></div></div></div></div>  <script>addLoadEvent(function(){
+    document.getElementById("div_scalability").style.display = "none";
+});
+  </script></div>
+<div id="div_callchains">
+<script>
+let flameGraph_module = new FlameGraph_M;
+let flamegraphs = {};
+</script>
+<table style="width:100%;"><tr><td style="text-align:center;"><select id="callchains_select_run" size="1" onchange="set_callchains_input ();" autocomplete="off" style="cursor:pointer;">
+           <option value="1">Run 1
+           <option value="2">Run 2
+           <option value="3">Run 3
+</select></td></tr></table>
+<div id="div_callchains_1">No callchains for this object</div>
+<div id="div_callchains_2">No callchains for this object</div>
+<div id="div_callchains_3"><div id="div-flamegraph-3"></div>
+<script>
+const data_fg_3 = [
+{label: "libc.so.6#__GI___pthread_cond_broadcast", value: 100.0000, children: [
+{label: "libstarpu-1.4.so.10.0.0#_starpu_driver_update_job_feedback", value: 84.6154, children: [
+{label: "libstarpu-1.4.so.10.0.0#starpu_sched_component_initialize_simple_scheduler", value: 84.6154, children: [
+{label: "libstarpu-1.4.so.10.0.0#starpu_sched_component_initialize_simple_scheduler", value: 84.6154, children: [
+{label: "libc.so.6#start_thread", value: 84.6154, children: [
+{label: "libc.so.6#__GI___clone3", value: 84.6154, },
+]},]},]},]},{label: "libstarpu-1.4.so.10.0.0#starpu_sched_find_all_worker_combinations", value: 15.3846, children: [
+{label: "libstarpu-1.4.so.10.0.0#starpu_sched_find_all_worker_combinations", value: 15.3846, children: [
+{label: "libstarpu-1.4.so.10.0.0#starpu_push_task_end", value: 15.3846, children: [
+{label: "libstarpu-1.4.so.10.0.0#_starpu_driver_update_job_feedback", value: 15.3846, children: [
+{label: "libstarpu-1.4.so.10.0.0#starpu_sched_component_initialize_simple_scheduler", value: 15.3846, children: [
+{label: "libstarpu-1.4.so.10.0.0#starpu_sched_component_initialize_simple_scheduler", value: 15.3846, children: [
+{label: "libc.so.6#start_thread", value: 15.3846, children: [
+{label: "libc.so.6#__GI___clone3", value: 15.3846, },
+]},]},]},]},]},]},]},]},];
+flamegraphs [3] = flameGraph_module.create ("div-flamegraph-3", data_fg_3, {
+  title : "MAQAO FlameGraph Prototype 0.1",
+  view  : "top-down",
+  color : "red",
+});
+</script>
+<div class="_div_table" ><table id="_tree_table_331" class="_tree_table"><tr><th class="_freezed_row  _left  tooltip-maqao" title="" tooltip_id="4" style="width:20%;"><span></span>Coverage (%)</th><th class="_freezed_row  tooltip-maqao" title="" tooltip_id="5" style="width:30%;"><span></span>Name</th><th class="_freezed_row  tooltip-maqao" title="" tooltip_id="6" style="width:30%;"><span></span>Source Location</th><th class="_freezed_row  tooltip-maqao" title="" tooltip_id="7" style="width:20%;"><span></span>Module</th></tr>
+<tr class="_outer_row"  id="_tr_331_1"  ondblclick="_action_102(this,1,-1, '../functions/libstarpu-1.4.so.10.0.0_1378.html');"  style="cursor:pointer;"><td id="_tr_331_1-1"  data-_i="1" data-_j="1"  class=" _left" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BA;</span>46.15<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_331_1-2"  data-_i="1" data-_j="2"  title="" tooltip_id="8" class=" tooltip-maqao" >_starpu_driver_update_job_feed[...]</td><td id="_tr_331_1-3"  data-_i="1" data-_j="3"  title="" tooltip_id="9" class=" tooltip-maqao" ></td><td id="_tr_331_1-4"  data-_i="1" data-_j="4"  class=" _centered" >libstarpu-1.4.so.10.0.0</td></tr>
+<tr class="_tr_331_1 _tree_hidden"  id="_tr_331_1_1"  ondblclick="_action_102(this,2,-1, '../functions/libstarpu-1.4.so.10.0.0_1378.html');"  style="cursor:pointer;"><td id="_tr_331_1_1-1"  data-_i="2" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_331_1_1-2"  data-_i="2" data-_j="2"  title="" tooltip_id="10" class=" tooltip-maqao" >starpu_sched_component_initial[...]</td><td id="_tr_331_1_1-3"  data-_i="2" data-_j="3"  title="" tooltip_id="11" class=" tooltip-maqao" ></td><td id="_tr_331_1_1-4"  data-_i="2" data-_j="4"  class=" _centered" >libstarpu-1.4.so.10.0.0</td></tr>
+<tr class="_tr_331_1 _tree_hidden"  id="_tr_331_1_2"  ondblclick="_action_102(this,3,-1, '../functions/libstarpu-1.4.so.10.0.0_1378.html');"  style="cursor:pointer;"><td id="_tr_331_1_2-1"  data-_i="3" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_331_1_2-2"  data-_i="3" data-_j="2"  title="" tooltip_id="12" class=" tooltip-maqao" >starpu_sched_component_initial[...]</td><td id="_tr_331_1_2-3"  data-_i="3" data-_j="3"  title="" tooltip_id="13" class=" tooltip-maqao" ></td><td id="_tr_331_1_2-4"  data-_i="3" data-_j="4"  class=" _centered" >libstarpu-1.4.so.10.0.0</td></tr>
+<tr class="_tr_331_1 _tree_hidden"  id="_tr_331_1_3" ><td id="_tr_331_1_3-1"  data-_i="4" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_331_1_3-2"  data-_i="4" data-_j="2" >start_thread</td><td id="_tr_331_1_3-3"  data-_i="4" data-_j="3"  title="" tooltip_id="14" class=" tooltip-maqao" ></td><td id="_tr_331_1_3-4"  data-_i="4" data-_j="4"  class=" _centered" >libc.so.6</td></tr>
+<tr class="_tr_331_1 _tree_hidden"  id="_tr_331_1_4" ><td id="_tr_331_1_4-1"  data-_i="5" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_331_1_4-2"  data-_i="5" data-_j="2" >__GI___clone3</td><td id="_tr_331_1_4-3"  data-_i="5" data-_j="3"  title="" tooltip_id="15" class=" tooltip-maqao" ></td><td id="_tr_331_1_4-4"  data-_i="5" data-_j="4"  class=" _centered" >libc.so.6</td></tr>
+<tr class="_outer_row"  id="_tr_331_2"  ondblclick="_action_102(this,6,-1, '../functions/libstarpu-1.4.so.10.0.0_1378.html');"  style="cursor:pointer;"><td id="_tr_331_2-1"  data-_i="6" data-_j="1"  class=" _left" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BA;</span>38.46<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_331_2-2"  data-_i="6" data-_j="2"  title="" tooltip_id="16" class=" tooltip-maqao" >_starpu_driver_update_job_feed[...]</td><td id="_tr_331_2-3"  data-_i="6" data-_j="3"  title="" tooltip_id="17" class=" tooltip-maqao" ></td><td id="_tr_331_2-4"  data-_i="6" data-_j="4"  class=" _centered" >libstarpu-1.4.so.10.0.0</td></tr>
+<tr class="_tr_331_2 _tree_hidden"  id="_tr_331_2_1"  ondblclick="_action_102(this,7,-1, '../functions/libstarpu-1.4.so.10.0.0_1378.html');"  style="cursor:pointer;"><td id="_tr_331_2_1-1"  data-_i="7" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_331_2_1-2"  data-_i="7" data-_j="2"  title="" tooltip_id="18" class=" tooltip-maqao" >starpu_sched_component_initial[...]</td><td id="_tr_331_2_1-3"  data-_i="7" data-_j="3"  title="" tooltip_id="19" class=" tooltip-maqao" ></td><td id="_tr_331_2_1-4"  data-_i="7" data-_j="4"  class=" _centered" >libstarpu-1.4.so.10.0.0</td></tr>
+<tr class="_tr_331_2 _tree_hidden"  id="_tr_331_2_2"  ondblclick="_action_102(this,8,-1, '../functions/libstarpu-1.4.so.10.0.0_1378.html');"  style="cursor:pointer;"><td id="_tr_331_2_2-1"  data-_i="8" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_331_2_2-2"  data-_i="8" data-_j="2"  title="" tooltip_id="20" class=" tooltip-maqao" >starpu_sched_component_initial[...]</td><td id="_tr_331_2_2-3"  data-_i="8" data-_j="3"  title="" tooltip_id="21" class=" tooltip-maqao" ></td><td id="_tr_331_2_2-4"  data-_i="8" data-_j="4"  class=" _centered" >libstarpu-1.4.so.10.0.0</td></tr>
+<tr class="_tr_331_2 _tree_hidden"  id="_tr_331_2_3" ><td id="_tr_331_2_3-1"  data-_i="9" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_331_2_3-2"  data-_i="9" data-_j="2" >start_thread</td><td id="_tr_331_2_3-3"  data-_i="9" data-_j="3"  title="" tooltip_id="22" class=" tooltip-maqao" ></td><td id="_tr_331_2_3-4"  data-_i="9" data-_j="4"  class=" _centered" >libc.so.6</td></tr>
+<tr class="_tr_331_2 _tree_hidden"  id="_tr_331_2_4" ><td id="_tr_331_2_4-1"  data-_i="10" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_331_2_4-2"  data-_i="10" data-_j="2" >__GI___clone3</td><td id="_tr_331_2_4-3"  data-_i="10" data-_j="3"  title="" tooltip_id="23" class=" tooltip-maqao" ></td><td id="_tr_331_2_4-4"  data-_i="10" data-_j="4"  class=" _centered" >libc.so.6</td></tr>
+<tr class="_outer_row"  id="_tr_331_3"  ondblclick="_action_102(this,11,-1, '../functions/libstarpu-1.4.so.10.0.0_1327.html');"  style="cursor:pointer;"><td id="_tr_331_3-1"  data-_i="11" data-_j="1"  class=" _left" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BA;</span>15.38<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_331_3-2"  data-_i="11" data-_j="2"  title="" tooltip_id="24" class=" tooltip-maqao" >starpu_sched_find_all_worker_c[...]</td><td id="_tr_331_3-3"  data-_i="11" data-_j="3"  title="" tooltip_id="25" class=" tooltip-maqao" ></td><td id="_tr_331_3-4"  data-_i="11" data-_j="4"  class=" _centered" >libstarpu-1.4.so.10.0.0</td></tr>
+<tr class="_tr_331_3 _tree_hidden"  id="_tr_331_3_1"  ondblclick="_action_102(this,12,-1, '../functions/libstarpu-1.4.so.10.0.0_1327.html');"  style="cursor:pointer;"><td id="_tr_331_3_1-1"  data-_i="12" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_331_3_1-2"  data-_i="12" data-_j="2"  title="" tooltip_id="26" class=" tooltip-maqao" >starpu_sched_find_all_worker_c[...]</td><td id="_tr_331_3_1-3"  data-_i="12" data-_j="3"  title="" tooltip_id="27" class=" tooltip-maqao" ></td><td id="_tr_331_3_1-4"  data-_i="12" data-_j="4"  class=" _centered" >libstarpu-1.4.so.10.0.0</td></tr>
+<tr class="_tr_331_3 _tree_hidden"  id="_tr_331_3_2"  ondblclick="_action_102(this,13,-1, '../functions/libstarpu-1.4.so.10.0.0_1327.html');"  style="cursor:pointer;"><td id="_tr_331_3_2-1"  data-_i="13" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_331_3_2-2"  data-_i="13" data-_j="2" >starpu_push_task_end</td><td id="_tr_331_3_2-3"  data-_i="13" data-_j="3"  title="" tooltip_id="28" class=" tooltip-maqao" ></td><td id="_tr_331_3_2-4"  data-_i="13" data-_j="4"  class=" _centered" >libstarpu-1.4.so.10.0.0</td></tr>
+<tr class="_tr_331_3 _tree_hidden"  id="_tr_331_3_3"  ondblclick="_action_102(this,14,-1, '../functions/libstarpu-1.4.so.10.0.0_1327.html');"  style="cursor:pointer;"><td id="_tr_331_3_3-1"  data-_i="14" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_331_3_3-2"  data-_i="14" data-_j="2"  title="" tooltip_id="29" class=" tooltip-maqao" >_starpu_driver_update_job_feed[...]</td><td id="_tr_331_3_3-3"  data-_i="14" data-_j="3"  title="" tooltip_id="30" class=" tooltip-maqao" ></td><td id="_tr_331_3_3-4"  data-_i="14" data-_j="4"  class=" _centered" >libstarpu-1.4.so.10.0.0</td></tr>
+<tr class="_tr_331_3 _tree_hidden"  id="_tr_331_3_4"  ondblclick="_action_102(this,15,-1, '../functions/libstarpu-1.4.so.10.0.0_1327.html');"  style="cursor:pointer;"><td id="_tr_331_3_4-1"  data-_i="15" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_331_3_4-2"  data-_i="15" data-_j="2"  title="" tooltip_id="31" class=" tooltip-maqao" >starpu_sched_component_initial[...]</td><td id="_tr_331_3_4-3"  data-_i="15" data-_j="3"  title="" tooltip_id="32" class=" tooltip-maqao" ></td><td id="_tr_331_3_4-4"  data-_i="15" data-_j="4"  class=" _centered" >libstarpu-1.4.so.10.0.0</td></tr>
+<tr class="_tr_331_3 _tree_hidden"  id="_tr_331_3_5"  ondblclick="_action_102(this,16,-1, '../functions/libstarpu-1.4.so.10.0.0_1327.html');"  style="cursor:pointer;"><td id="_tr_331_3_5-1"  data-_i="16" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_331_3_5-2"  data-_i="16" data-_j="2"  title="" tooltip_id="33" class=" tooltip-maqao" >starpu_sched_component_initial[...]</td><td id="_tr_331_3_5-3"  data-_i="16" data-_j="3"  title="" tooltip_id="34" class=" tooltip-maqao" ></td><td id="_tr_331_3_5-4"  data-_i="16" data-_j="4"  class=" _centered" >libstarpu-1.4.so.10.0.0</td></tr>
+<tr class="_tr_331_3 _tree_hidden"  id="_tr_331_3_6" ><td id="_tr_331_3_6-1"  data-_i="17" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_331_3_6-2"  data-_i="17" data-_j="2" >start_thread</td><td id="_tr_331_3_6-3"  data-_i="17" data-_j="3"  title="" tooltip_id="35" class=" tooltip-maqao" ></td><td id="_tr_331_3_6-4"  data-_i="17" data-_j="4"  class=" _centered" >libc.so.6</td></tr>
+<tr class="_tr_331_3 _tree_hidden"  id="_tr_331_3_7" ><td id="_tr_331_3_7-1"  data-_i="18" data-_j="1"  class=" _left" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span></td><td id="_tr_331_3_7-2"  data-_i="18" data-_j="2" >__GI___clone3</td><td id="_tr_331_3_7-3"  data-_i="18" data-_j="3"  title="" tooltip_id="36" class=" tooltip-maqao" ></td><td id="_tr_331_3_7-4"  data-_i="18" data-_j="4"  class=" _centered" >libc.so.6</td></tr>
+</table></div>
+<script>
+function _action_102 (obj, i, j, p){open(""+p+"");}
+</script>
+</div>
+<script>
+function set_callchains_input () {
+  var selector = document.getElementById ("callchains_select_run");
+  var selected_run = selector.value;
+  for (let i = 1; i <= 3; i++) {
+    var e = document.getElementById ("div_callchains_"+i);
+    if (i == selected_run) {
+      e.style.display = "";
+      flameGraph_module.draw (flamegraphs [i]);
+    }
+    else {
+      e.style.display = "none";
+    }
+  }
+}
+addLoadEvent(function() {
+  document.getElementById("div_callchains").style.display = "none";
+});
+</script>
+</div>
+<div id="div_static">
+<table style="width: 100%;" id="main_section_div" data-path="0" data-maxpath="0">
+<tr><th>Source Code</th><th>CQA Report</th></tr>
+<tr><td id="td_src" style="vertical-align: top;"><table id="table_src" style="width:100%; overflow: auto; display: block;"    <tr><td><pre>  ***  This Panel is Intentionally Left Blank.  ***
+
+It is due to a lack of debug symbols in the given object<br>(loop or function).</pre></td></tr>
+  </table></td>
+<td id="td_cqa" style="overflow: auto; display: block">
+<div class="panelcontent" id="OV_panel_cqa">
+  <div id="path_selection" style="padding-bottom:15px;" >
+    <table style="width:100%;text-align:center;">
+      <tr>
+        <td>
+          <button type="button" class="tooltip-maqao-button" title="" tooltip_id="37" onclick="set_previous_path ();">&#8592;</button>
+        </td>
+        <td style="border-bottom: 1px solid var(--fixed_box_borders);">Path <input id="path_selection_input" type="number" min="0" max="1" value="0" style="width:35px;"> / <span id="path_selection_input_max"></span><button type="button" class="tooltip-maqao-button" title="" tooltip_id="38" style="margin-left: 10px;" onclick="set_path_input ('path_selection_input')" >OK</button></td>
+        <td><button type="button" class="tooltip-maqao-button" title="" tooltip_id="39" onclick="set_next_path ();">&#8594;</button></td>
+      </tr>
+    </table>
+  </div>
+  <div id="loop_cqa">
+<table><tr><td class="_td_shift_20">Source file and lines</td><td></td></tr>
+<tr><td class="_td_shift_20">Module</td><td>libc.so.6</td></tr>
+</table><br/>  </div>
+  <script>
+const cqa_panel_srcs = [];
+function _click_list_header (__obj__) {
+  if (__obj__.innerHTML == "\u25BC") {
+    __obj__.textContent = "\u25BA";
+  }
+  else if (__obj__.innerHTML == "\u25BA"){
+    __obj__.textContent = "\u25BC";
+  }
+  let children = __obj__.parentNode.nextSibling.nextSibling.children;
+  for (var k in children) {
+    if (children[k].tagName == "LI") {
+      children[k].classList.toggle("_list_hidden");
+    }
+  }
+}
+function cqa_onresize ()
+{
+  var cur_path = parseInt (document.getElementById ("main_section_div").dataset.path);
+  var max_path = parseInt (document.getElementById ("main_section_div").dataset.maxpath);
+  document.getElementById ("path_selection_input").max = max_path;
+  document.getElementById ("path_selection_input_max").innerHTML = max_path;
+  _set_path (cur_path, max_path)
+}
+function cqa_loadhelp (divId) {
+  var e = document.getElementById (divId);
+  if (e != null) {
+    e.setAttribute ("tooltip_id", "40");
+  }
+  for (let i = 0; i < cqa_panel_srcs.length; i++) {
+    let obj = document.getElementById ("panel_src_line_"+cqa_panel_srcs [i]);
+    if (obj) {
+      obj.style.background = "var(--table_row_background_hover)";
+      obj.dataset.is_cqa_panel = "true";
+    }
+  }
+}
+function cqa_onunload () {
+  for (let i = 0; i < cqa_panel_srcs.length; i++) {
+    let obj = document.getElementById ("panel_src_line_"+cqa_panel_srcs [i]);
+    if (obj) {
+      obj.style.background = "";
+      obj.dataset.is_cqa_panel = "false";
+    }
+  }
+}
+  </script>
+  <style>
+  ._list_hidden {display: none;}
+  </style>
+</div>
+</td></table>
+<script>
+function _set_path (p, nb_path) {
+  for (var i = 0; i < nb_path + 1; i++) {
+    if (i == p) {
+      if (document.getElementById("loop_static_path_" + i) != null) {
+        document.getElementById("loop_static_path_" + i).style.display = "table";
+      }
+      if (document.getElementById("loop_cqa_path_" + i) != null) {
+        document.getElementById("loop_cqa_path_" + i).style.display = "initial";
+      }
+      if (document.getElementById("cmp_cqa_" + i) != null) {      
+        document.getElementById("cmp_cqa_" + i).style.removeProperty("display");
+      }
+    }
+    else {
+      if (document.getElementById("loop_static_path_" + i) != null) {
+        document.getElementById("loop_static_path_" + i).style.display = "none";
+      }
+      if (document.getElementById("loop_cqa_path_" + i) != null) {
+        document.getElementById("loop_cqa_path_" + i).style.display = "none";
+      }
+      if (document.getElementById("cmp_cqa_" + i) != null) {
+        document.getElementById("cmp_cqa_" + i).style.display = "none";
+      }
+    }
+  }
+  document.getElementById ("main_section_div").dataset.path = p;
+  if (document.getElementById("path_selection_input") != null) {
+    document.getElementById("path_selection_input").value = p;
+  }
+  if (document.getElementById("path_selection_adv_input") != null) {
+    document.getElementById("path_selection_adv_input").value = p;
+  }
+  if (document.getElementById("path_selection_cmp_input") != null) {
+    document.getElementById("path_selection_cmp_input").value = p;
+  }
+}
+function set_path_input (id_input) {
+  var p = document.getElementById(id_input).value;
+  var nb_path = parseInt(document.getElementById("main_section_div").dataset.maxpath);
+  if (0 <= p && p <= nb_path) {
+    _set_path (p, nb_path);
+  }
+}
+function set_previous_path () {
+  var p = parseInt(document.getElementById("main_section_div").dataset.path);
+  var nb_path = parseInt(document.getElementById("main_section_div").dataset.maxpath);
+  if (p >= 1) {
+    _set_path (p - 1, nb_path);
+  }
+}
+function set_next_path () {
+  var p = parseInt(document.getElementById("main_section_div").dataset.path);
+  var nb_path = parseInt(document.getElementById("main_section_div").dataset.maxpath);
+  if (p < nb_path) {
+    _set_path (p + 1, nb_path);
+  }
+}
+addLoadEvent(function(){
+  _set_path (0, 0);
+  let cqa_div = document.getElementById ("loop_cqa");
+  if (cqa_div) {
+    cqa_div.style.overflow = "auto";
+  }
+   cqa_loadhelp (null);
+   static_onresize ();
+  document.getElementById("div_static").style.display = "none";
+});
+function static_onresize () {
+  const main_div = document.getElementById ("div_static");
+  if (main_div) {
+    let src_div = document.getElementById ("table_src");
+    if (src_div) {
+      src_div.style.width = (main_div.clientWidth * 0.4)+"px";
+      src_div.style.maxWidth = (main_div.clientWidth * 0.4)+"px";
+      src_div.style.maxHeight = (window.innerHeight - getPos (src_div).y - 20)+"px";
+    }
+    let cqa_div = document.getElementById ("td_cqa");
+    if (cqa_div) {
+      cqa_div.style.width = (main_div.clientWidth * 0.6)+"px";
+      cqa_div.style.maxWidth = (main_div.clientWidth * 0.6)+"px";
+      cqa_div.style.maxHeight = (window.innerHeight - getPos (cqa_div).y - 20)+"px";
+    }
+  }
+}
+</script>
+<style>
+pre {margin: 0px;}
+</style>
+</div>
+<script>
+addLoadEvent(function(){
+  const queryString = window.location.search;
+  const params = new URLSearchParams(queryString);
+  const mode = params.get("mode");
+  if (false) {}
+  else if (mode === "loadbal") {
+    document.getElementById("div_").style.display = "";
+    set_ldbal_input_ ();
+  }
+  else if (mode === "loadbal_sorted") {
+    document.getElementById("div_sorted").style.display = "";
+    set_ldbal_input_sorted ();
+  }
+  else if (mode === "loadbal_all") {
+    document.getElementById("div_all").style.display = "";
+    set_ldbal_input_all ();
+  }
+  else if (mode === "scalability") {
+    document.getElementById("div_scalability").style.display = "";
+  }
+  else if (mode === "callchains") {
+    document.getElementById("div_callchains").style.display = "";
+    set_callchains_input ();
+  }
+  else if (mode === "static") {
+    document.getElementById("div_static").style.display = "";
+    window.onresize = static_onresize;
+  }
+  else {
+    console.error ("Unknown mode: "+mode);
+  }
+});
+</script>
+
+  <div id="MaqaoModal" class="maqao_modal">
+    <div class="maqao_modal-content">
+      <div class="maqao_modal-header">
+        <p id="maqao_modal-title"></p>
+        <span class="maqao_close">&times;</span>
+      </div>
+      <div id="maqao_modal-body" class="maqao_modal-body">
+      </div>
+    </div>
+  </div>
+</div><script>
+var tooltips_texts = ['A set of filters to display / hide some columns',
+'results/starpu_512<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'results/starpu_1024<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 1024 --mesh-height 1024 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'results/starpu_4096<br><b>Run Command:</b> &lt;executable&gt;  --version 3 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 100 --nb-repeat 1<br><b>MPI Command:</b> <br><b>Dataset:</b> <br><b>Run Directory:</b> .<br>',
+'Coverage of the callchain',
+'Name of the function',
+'Location of the function source code',
+'Name of the module (binary file) that contains the function',
+'_starpu_driver_update_job_feedback',
+'',
+'starpu_sched_component_initialize_simple_scheduler',
+'',
+'starpu_sched_component_initialize_simple_scheduler',
+'',
+'',
+'',
+'_starpu_driver_update_job_feedback',
+'',
+'starpu_sched_component_initialize_simple_scheduler',
+'',
+'starpu_sched_component_initialize_simple_scheduler',
+'',
+'',
+'',
+'starpu_sched_find_all_worker_combinations',
+'',
+'starpu_sched_find_all_worker_combinations',
+'',
+'',
+'_starpu_driver_update_job_feedback',
+'',
+'starpu_sched_component_initialize_simple_scheduler',
+'',
+'starpu_sched_component_initialize_simple_scheduler',
+'',
+'',
+'',
+'Show previous path',
+'Show selected path',
+'Show next path',
+'CQA analysis of the object (loop or function).'];
+var modal = document.getElementById('MaqaoModal');
+var span = document.getElementsByClassName("maqao_close")[0];
+span.onclick = function() {
+    modal.style.display = "none";
+}
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+const getCellValue = (tr, idx) => tr.children[idx].innerText || tr.children[idx].textContent;
+const comparer = (idx, asc) => (a, b) => ((v1, v2) => 
+    v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v2 - v1 : v1.toString().localeCompare(v2)
+    )(getCellValue(asc ? a : b, idx) === '' ? -1: (getCellValue(asc ? a : b, idx).replace(/\s/g,'')), 
+      getCellValue(asc ? b : a, idx) === '' ? -1: (getCellValue(asc ? b : a, idx).replace(/\s/g,'')));
+addLoadEvent(function(){
+  document.querySelectorAll('._fixed_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    Array.from(table.querySelectorAll('tr:nth-child(n+2)'))
+        .sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc))
+        .forEach(tr => table.appendChild(tr) );
+  })));
+});
+function __color_tree_table (__table__) {
+  if (!__table__
+  ||  ! __table__.classList.contains ("alternate_row_colors")) {
+    return ;
+  }
+  let i_visible = 1;
+  for (let i = 1, row; row = __table__.rows[i]; i++) {
+    if (row.classList.contains ("_outer_row")) {
+      if (!row.classList.contains ("_tree_hidden")) {
+        i_visible ++;
+      }
+    }
+    if (i_visible % 2 == 1) {
+      row.classList.add ("_odd_row");
+    }
+    else {
+      row.classList.remove ("_odd_row");
+    }
+  }
+}
+addLoadEvent(function(){
+  document.querySelectorAll("._tree_table").forEach(tab => __color_tree_table (tab));
+  document.querySelectorAll('._tree_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    let last_id = "";
+    const t_outermost = new Array ();
+    const t_children  = new Map ();
+    for (let i = 1, row; row = table.rows[i]; i++) {
+      if (row.classList.contains ("_outer_row")) {
+        t_outermost.push (row);
+        last_id = row.id;
+        t_children [last_id] = new Array ();
+      }
+      else {
+        t_children [last_id].push (row);
+      }
+    }
+    t_outermost.sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc));
+    for (let i = 0, row; row = t_outermost[i]; i++) {
+      table.appendChild(row)
+      for (let j = 0, child; child = t_children[row.id][j]; j++) {
+        table.appendChild(child)
+      }
+    }
+    __color_tree_table (table);
+  })));
+});
+// Hide unselected tabs
+addLoadEvent(function(){
+  var x = document.getElementsByClassName("_tab_header_li");
+  for (var i = 0; i < x.length; i++) {
+    if (x[i].classList.contains("selected_tab") == false) {
+      var e = document.getElementById (x[i].dataset.tab);
+      e.style.display = "none";
+    }
+  }
+});
+</script>
+</body>
+</html>

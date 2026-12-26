@@ -1,0 +1,15 @@
+function_id;module;function_name;source_info;inc_time_p;inc_time_s;inc_time_s_min;inc_time_s_avg;inc_time_s_max;inc_cov_deviation;inc_time_deviation;exc_time_p;exc_time_s;exc_time_s_min;exc_time_s_avg;exc_time_s_max;exc_cov_deviation;exc_time_deviation;nb_threads;cats;label_name;flops;flops_sca_sp;flops_sca_dp;flops_vec_sp;flops_vec_dp;flops_sca;flops_vec;flops_sp;flops_dp;
+-1;kernel;unknown_kernel_region;;35;0.070000000298023;0;0;0;0;0;35;0.070000000298023;0;0;0;0;0;;"0,0,0,0,0,64.285714285714,35.714285714286,0,0,0,0";unknown kernel region;;;;;;;;;;
+1307;libc.so.6;__GI___pthread_mutex_unlock_usercnt;;17.5;0.035000000149012;0;0;0;0;0;17.5;0.035000000149012;0;0;0;0;0;;"0,0,0,0,0,0,100,0,0,0,0";__GI___pthread_mutex_unlock_usercnt;;;;;;;;;;
+1512;libc.so.6;_int_malloc;;7.5;0.014999999664724;0;0;0;0;0;7.5;0.014999999664724;0;0;0;0;0;;"0,0,0,0,0,0,0,0,0,100,0";_int_malloc;;;;;;;;;;
+1184;libc.so.6;__GI___lll_lock_wait;;7.5;0.014999999664724;0;0;0;0;0;7.5;0.014999999664724;0;0;0;0;0;;"0,0,0,0,0,33.333333333333,66.666666666667,0,0,0,0";__GI___lll_lock_wait;;;;;;;;;;
+1327;libstarpu-1.4.so.10.0.0;starpu_sched_find_all_worker_combinations;;5;0.0099999997764826;0;0;0;0;0;5;0.0099999997764826;0;0;0;0;0;;"0,0,0,0,0,0,0,0,0,0,100";starpu_sched_find_all_worker_combinations;;;;;;;;;;
+1300;libc.so.6;__GI___pthread_mutex_lock;;5;0.0099999997764826;0;0;0;0;0;5;0.0099999997764826;0;0;0;0;0;;"0,0,0,0,0,0,100,0,0,0,0";__GI___pthread_mutex_lock;;;;;;;;;;
+985;libstarpu-1.4.so.10.0.0;_starpu_task_submit;;5;0.0099999997764826;0;0;0;0;0;5;0.0099999997764826;0;0;0;0;0;;"0,0,0,0,0,0,0,0,0,0,100";_starpu_task_submit;;;;;;;;;;
+1519;libc.so.6;__GI___libc_malloc;;2.5;0.0049999998882413;0;0;0;0;0;2.5;0.0049999998882413;0;0;0;0;0;;"0,0,0,0,0,0,0,0,0,100,0";__GI___libc_malloc;;;;;;;;;;
+1222;libstarpu-1.4.so.10.0.0;starpu_sched_get_sched_policy;;2.5;0.0049999998882413;0;0;0;0;0;2.5;0.0049999998882413;0;0;0;0;0;;"0,0,0,0,0,0,0,0,0,0,100";starpu_sched_get_sched_policy;;;;;;;;;;
+1186;libc.so.6;__GI___lll_lock_wake;;2.5;0.0049999998882413;0;0;0;0;0;2.5;0.0049999998882413;0;0;0;0;0;;"0,0,0,0,0,0,100,0,0,0,0";__GI___lll_lock_wake;;;;;;;;;;
+1185;libc.so.6;__GI___lll_lock_wake_private;;2.5;0.0049999998882413;0;0;0;0;0;2.5;0.0049999998882413;0;0;0;0;0;;"0,0,0,0,0,100,0,0,0,0,0";__GI___lll_lock_wake_private;;;;;;;;;;
+1151;libstarpu-1.4.so.10.0.0;starpu_task_get_task_scheduled_succs;;2.5;0.0049999998882413;0;0;0;0;0;2.5;0.0049999998882413;0;0;0;0;0;;"0,0,0,0,0,0,0,0,0,0,100";starpu_task_get_task_scheduled_succs;;;;;;;;;;
+964;libstarpu-1.4.so.10.0.0;starpu_task_finished;;2.5;0.0049999998882413;0;0;0;0;0;2.5;0.0049999998882413;0;0;0;0;0;;"0,0,0,0,0,0,0,0,0,0,100";starpu_task_finished;;;;;;;;;;
+525;libc.so.6;__GI___qsort_r;;2.5;0.0049999998882413;0;0;0;0;0;2.5;0.0049999998882413;0;0;0;0;0;;"0,0,0,0,0,0,0,0,0,0,100";__GI___qsort_r;;;;;;;;;;

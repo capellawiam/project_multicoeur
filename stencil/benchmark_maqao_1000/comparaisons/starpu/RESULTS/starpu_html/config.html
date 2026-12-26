@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html translate="no" lang="en-US"><head><title>OV - stencil_maqao - Configs</title>
+<meta charset="utf-8" />
+<meta name="google" content="notranslate" />
+<link rel="stylesheet" type="text/css" media="screen" href="css/ui.jqgrid.css" />
+<link rel="stylesheet" type="text/css" href="css/themes/redmond_custom/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="css/themes/redmond_custom/jquery.jqplot.min.css" />
+<link rel="stylesheet" type="text/css" href="css/MAQAO_theme.css" />
+<link rel="stylesheet" type="text/css" href="css/maqao_modal.css" />
+<link rel="stylesheet" type="text/css" href="css/global.css" />
+<link rel="stylesheet" type="text/css" href="css/maqao_menu.css" />
+<script src="js/jquery-1.9.0.min.js" ></script>
+<script src="js/jquery-ui-1.10.3.custom.min.js" ></script>
+<script src="js/grid.locale-en.js" ></script>
+<script src="js/jquery.jqGrid.min.js" ></script>
+<script src="js/d3.min.js" ></script>
+<script class="include" src="js/chart.min.js"></script>
+<script class="include" src="js/maqao_utils.js"></script>
+<script src="js/flamegraph.js" ></script>
+<script class="include" src="js/maqao_menu.js"></script>
+<script>
+addLoadEvent(function(){
+  var theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    loadCSS("css/"+theme+".css");
+  }
+  else {
+    localStorage.setItem("__MAQAO_OV_theme__", "MAQAO_theme");
+    loadCSS("css/MAQAO_theme.css");
+  }
+});
+</script>
+</head><body>
+<div id="__chartJS_tooltip" class="tt_chartJS"></div>
+<div id="page_title"><img alt="MAQAO" id="maqao_logo" src="images/MAQAO_small_logo.png"/><ul id="maqao_menu"><li ><a  href="index.html">Global</a><ul><li ><a class="_current_page" href="config.html">Configurations</a></li><li ><a  href="env.html">Environment Variables</a></li><li ><a  href="outputs.html">Outputs</a></li><li ><a  href="log.html">Logs</a></li><li ><a  href="tools_status.html">Tools Status</a></li></ul></li><li ><a class="_current_page _first_menu_level" href="config.html">Configurations</a></li><li ><a  href="summary.html">Summary</a></li><li ><a  href="application.html">Application</a></li><li ><a  href="fcts_and_loops.html">Functions</a></li><li ><a  href="loops_index.html">Loops</a></li><li ><a  href="topology.html">Topology</a></li></ul>
+<span><img alt="options" id="menu_options_icon" src="images/gear_20.png" onclick="__open_options ()"/></span>
+</div>
+<script>
+function __change_theme () {
+  var new_theme = document.getElementById("select_theme").value;
+  localStorage.setItem("__MAQAO_OV_theme__", new_theme);
+    loadCSS("css/"+new_theme+".css");
+}
+function __open_options () {
+  var elem = document.getElementById ("options_configuration");
+  if (elem.dataset.open == "false") {
+    elem.dataset.open = "true";
+    elem.style.display = "block";
+  }
+  else {
+    elem.dataset.open = "false";
+    elem.style.display = "none";
+  }
+}
+</script>
+<div id="anchor_file_start"></div>
+<div id="maqao_content">
+<div>
+  <div id="spacer_page_title" ></div>
+  <div id="options_configuration" data-open="false" style="display:none;">
+    <h3 id="options_configuration_header">Report Configuration</h3>
+    <span style="margin-left:10px;"><label for="select_theme">Theme: </label>    <select name="theme" id="select_theme" onchange="__change_theme ()">  <option value="MAQAO_theme">MAQAO_theme</option>  <option value="darkgrey">darkgrey</option>  <option value="cyan">cyan</option></select></span>    <span style="margin-left:10px;"><label for="select_chart_theme">Chart Theme: </label>    <select name="theme" id="select_chart_theme" onchange="__change_chart_theme ()">  <option value="Default_Chart_Theme">Default_Chart_Theme</option>  <option value="grey">grey</option></select></span></div>
+</div>
+<script>
+  let theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    document.getElementById("select_theme").value = theme;
+  }
+  theme = localStorage.getItem("__MAQAO_OV_chart_theme__");
+  if (theme) {
+    document.getElementById("select_chart_theme").value = theme;
+  }
+document.getElementById("spacer_page_title").style.height = (document.getElementById("page_title").clientHeight + 25)+"px";
+var obj = document.getElementById("page_title");
+if (obj) {
+  var elems = document.getElementsByClassName ("_first_menu_level")
+  if (obj.clientHeight < 90) {
+    for (var i = 0; i < elems.length; i++) {
+      elems.item(i).style.borderBottomLeftRadius = "";
+      elems.item(i).style.borderBottomRightRadius = "";
+    }
+  }
+  else {
+    for (var i = 0; i < elems.length; i++) {
+      elems.item(i).style.borderBottomLeftRadius = "10px";
+      elems.item(i).style.borderBottomRightRadius = "10px";
+    }
+  }
+}
+</script>
+<div class="_fixed_box" ><h3 class="_header">ONE-View Configuration Files</h3>
+<div class="_content" style="overflow:auto;" ><table class="_fixed_table"  id="config_table" style="width:100%;"><tr><th class="_freezed_row _freezed_col"></th><th class="_freezed_row">results/starpu_512</th><th class="_freezed_row">results/starpu_1024</th><th class="_freezed_row">results/starpu_4096</th></tr>
+<tr><th class="_freezed_col">experiment_name</th><td></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">external_libraries</th><td>{ },<br></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">mpi_command</th><td></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">run_command</th><td>&lt;executable&gt;  --version 3 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 1000 --nb-repeat 1</td><td>&lt;executable&gt;  --version 3 --mesh-width 1024 --mesh-height 1024 --initial-mesh random --nb-iterations 1000 --nb-repeat 1</td><td>&lt;executable&gt;  --version 3 --mesh-width 4096 --mesh-height 4096 --initial-mesh random --nb-iterations 1000 --nb-repeat 1</td></tr><tr><th class="_freezed_col">pinning_command</th><td></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">custom_categories</th><td>{ },<br></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">dataset</th><td></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">dataset_handler</th><td>link</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">run_directory</th><td>.</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">frequencies</th><td>{ 1 = 0 ; },<br></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">filter</th><td>{ type = number ; value = 10 ; },<br></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">profile_start</th><td>{ unit = none ; },<br></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">profile_stop</th><td>{ unit = none ; },<br></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">additional_hwc</th><td>{ },<br></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">excluded_areas</th><td>{ },<br></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">decan_multi_variant</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">decan_all_variants</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">source_code_location</th><td></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">maximal_path_number</th><td>4</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">included_areas</th><td>{ },<br></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">is_sudo_available</th><td>false</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">keep_executable_location</th><td>false</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">lprof_params</th><td></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">lprof_post_process_params</th><td>{ },<br></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">vprof_params</th><td></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">decan_params</th><td></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">cqa_params</th><td>{ },<br></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">multiruns_params</th><td>{ },<br></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">scalability_reference</th><td>main</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">environment_variables</th><td>{ },<br></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">thread_filter_threshold</th><td>1%</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">object_coverage_threshold</th><td>0.01</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__#__scalability_reference</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__decan_multi_variant</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__decan_all_variants</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">external_libraries_mode</th><td>none</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">is_all_external_libraries_in_cc</th><td>false</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__scalability_reference</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__multiruns_params</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__pinning_command</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__lprof_params</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">filter_decan</th><td>{ type = all ; },<br></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__ranges_count</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">_scalability_bins</th><td>{ },<br></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__run_directory</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__frequencies</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__binary</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">comments</th><td></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__run_command</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__delay</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">qplot_path</th><td>nil</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">__maximal_path_number</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__is_sudo_available</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">scripts</th><td>{ files = { },<br>variables = { },<br>},<br></td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__decan_params</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__external_libraries</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">delay</th><td>0</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">__filter</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__experiment_name</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__decan_threshold</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__qplot_path</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">binary</th><td>/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#____profile_stop</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__keep_executable_location</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__environment_variables</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__filter_decan</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#____maximal_path_number</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__additional_hwc</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#___is_loaded</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__source_code_location</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__included_areas</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__lprof_post_process_params</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">repetitions</th><td>31</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__is_all_external_libraries_in_cc</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__profile_stop</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">ranges_count</th><td>20</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__summary_loop_count</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">summary_loop_count</th><td>10</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__comments</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">__profile_stop</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__dataset</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__external_libraries_mode</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__thread_filter_threshold</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">throughput_max_core</th><td>0</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#____filter</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#___scalability_bins</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">basebinary</th><td>stencil_maqao</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">decan_threshold</th><td>500</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__profile_start</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">outliers_count</th><td>0</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__cqa_params</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__scripts</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__base_run_name</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">job_submission_threshold</th><td>0s</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">base_run_name</th><td>run_0</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__throughput_core</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__excluded_areas</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">bucket_threshold</th><td>1</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__vprof_params</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__mpi_command</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">throughput_core</th><td>-1</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__throughput_max_core</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__repetitions</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__bucket_threshold</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__object_coverage_threshold</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">__profile_start</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__outliers_count</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__custom_categories</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__maximal_path_number</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">_is_loaded</th><td>results/starpu_512/shared/run_0/config.json</td><td>results/starpu_1024/shared/run_0/config.json</td><td>results/starpu_4096/shared/run_0/config.json</td></tr><tr><th class="_freezed_col">#__dataset_handler</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__job_submission_threshold</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#____profile_start</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__basebinary</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr><tr><th class="_freezed_col">#__filter</th><td>true</td><td><i>same as <b>r0</b></i></td><td><i>same as <b>r0</b></i></td></tr></div></div><style>
+tr:nth-child(2n+1) {background-color: #e9f3fc;}
+._fixed_table ._freezed_row { top:0; position:sticky; z-index:2;}
+._fixed_table ._freezed_col { left:0; position:sticky; z-index:2;}
+._fixed_table ._freezed_col._freezed_row {z-index:3;}
+</style>
+<script>
+function _onresize () {
+  __maqao_legacy_onresize ();
+  var filler_height = document.getElementById ("spacer_page_title").offsetHeight;
+  var bottom_offset = filler_height + 90;
+  var d = document.getElementById ("config_table").parentNode;
+  d.style.maxHeight = (window.innerHeight - getPos (d).y - 20)+"px";
+}
+var resizeId;
+window.addEventListener("resize", function() {
+  clearTimeout(resizeId);
+  resizeId = setTimeout(_onresize, 250);
+});
+addLoadEvent(function(){
+  _onresize ();
+});
+</script>
+
+  <div id="MaqaoModal" class="maqao_modal">
+    <div class="maqao_modal-content">
+      <div class="maqao_modal-header">
+        <p id="maqao_modal-title"></p>
+        <span class="maqao_close">&times;</span>
+      </div>
+      <div id="maqao_modal-body" class="maqao_modal-body">
+      </div>
+    </div>
+  </div>
+</div><script>
+var tooltips_texts = [];
+var modal = document.getElementById('MaqaoModal');
+var span = document.getElementsByClassName("maqao_close")[0];
+span.onclick = function() {
+    modal.style.display = "none";
+}
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+const getCellValue = (tr, idx) => tr.children[idx].innerText || tr.children[idx].textContent;
+const comparer = (idx, asc) => (a, b) => ((v1, v2) => 
+    v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v2 - v1 : v1.toString().localeCompare(v2)
+    )(getCellValue(asc ? a : b, idx) === '' ? -1: (getCellValue(asc ? a : b, idx).replace(/\s/g,'')), 
+      getCellValue(asc ? b : a, idx) === '' ? -1: (getCellValue(asc ? b : a, idx).replace(/\s/g,'')));
+addLoadEvent(function(){
+  document.querySelectorAll('._fixed_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    Array.from(table.querySelectorAll('tr:nth-child(n+2)'))
+        .sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc))
+        .forEach(tr => table.appendChild(tr) );
+  })));
+});
+function __color_tree_table (__table__) {
+  if (!__table__
+  ||  ! __table__.classList.contains ("alternate_row_colors")) {
+    return ;
+  }
+  let i_visible = 1;
+  for (let i = 1, row; row = __table__.rows[i]; i++) {
+    if (row.classList.contains ("_outer_row")) {
+      if (!row.classList.contains ("_tree_hidden")) {
+        i_visible ++;
+      }
+    }
+    if (i_visible % 2 == 1) {
+      row.classList.add ("_odd_row");
+    }
+    else {
+      row.classList.remove ("_odd_row");
+    }
+  }
+}
+addLoadEvent(function(){
+  document.querySelectorAll("._tree_table").forEach(tab => __color_tree_table (tab));
+  document.querySelectorAll('._tree_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    let last_id = "";
+    const t_outermost = new Array ();
+    const t_children  = new Map ();
+    for (let i = 1, row; row = table.rows[i]; i++) {
+      if (row.classList.contains ("_outer_row")) {
+        t_outermost.push (row);
+        last_id = row.id;
+        t_children [last_id] = new Array ();
+      }
+      else {
+        t_children [last_id].push (row);
+      }
+    }
+    t_outermost.sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc));
+    for (let i = 0, row; row = t_outermost[i]; i++) {
+      table.appendChild(row)
+      for (let j = 0, child; child = t_children[row.id][j]; j++) {
+        table.appendChild(child)
+      }
+    }
+    __color_tree_table (table);
+  })));
+});
+// Hide unselected tabs
+addLoadEvent(function(){
+  var x = document.getElementsByClassName("_tab_header_li");
+  for (var i = 0; i < x.length; i++) {
+    if (x[i].classList.contains("selected_tab") == false) {
+      var e = document.getElementById (x[i].dataset.tab);
+      e.style.display = "none";
+    }
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+maqao oneview -R1 -xp=results/sequentielle_1024 -- /home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao --version 1 --mesh-width 1024 --mesh-height 1024 --initial-mesh random --nb-iterations 1000 --nb-repeat 1 

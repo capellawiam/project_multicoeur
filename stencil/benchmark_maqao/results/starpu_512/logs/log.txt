@@ -1,0 +1,10 @@
+********************************************************************************
+MAQAO 2026.2.0 - 0c2f12d948125e4098d222f51fbec50774db74ff::20261130-155628 || 2026/11/30
+maqao oneview -R1 -xp=results/starpu_512 -- /home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao --version 3 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 100 --nb-repeat 1 
+CPY:  [true] /home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao --> /home/cisd-arezqi/project_multicoeur/stencil/benchmark_maqao/results/starpu_512/binaries/stencil_maqao
+CMD:   /home/cisd-arezqi/TD-perf/maqao-install/maqao.x86_64-aarch64.2026.2.0/bin/maqao lprof _caller=oneview  --xp="/home/cisd-arezqi/project_multicoeur/stencil/benchmark_maqao/results/starpu_512/tools/lprof_run_0" --mpi-command="" --collect-CPU-time-intervals --collect-topology tpp=1  -ldi=off  -- /home/cisd-arezqi/project_multicoeur/stencil/benchmark_maqao/results/starpu_512/binaries/stencil_maqao  --version 3 --mesh-width 512 --mesh-height 512 --initial-mesh random --nb-iterations 100 --nb-repeat 1
+Run run_0: At cluster level, discarded 0 functions cumulating 0.0% of application profiled time
+
+Run run_0: At cluster level, discarded 0 loops cumulating 0.0% of application profiled time
+
+CMD:  /home/cisd-arezqi/TD-perf/maqao-install/maqao.x86_64-aarch64.2026.2.0/bin/maqao otter  -input=/home/cisd-arezqi/project_multicoeur/stencil/benchmark_maqao/results/starpu_512/OTTER/input_manifest.csv -output=/home/cisd-arezqi/project_multicoeur/stencil/benchmark_maqao/results/starpu_512/OTTER/output_manifest.csv --reduce-threads-files=on

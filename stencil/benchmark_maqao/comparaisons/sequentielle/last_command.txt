@@ -1,0 +1,1 @@
+maqao oneview --compare-reports --inputs=results/sequentielle_512,results/sequentielle_1024,results/sequentielle_4096 -xp=comparaisons/sequentielle 

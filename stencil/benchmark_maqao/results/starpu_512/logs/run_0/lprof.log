@@ -1,0 +1,10 @@
+version,width,height,iterations,rep,time,sample
+3,512,512,100,0,0.032495694,-0.08140558
+
+* [MAQAO] Info: Callchains info will be incomplete
+* [MAQAO] Info: Try to rerun with stack-size=16384
+* [MAQAO] Info: Dumping samples (host miriel006.formation.cluster, process 72161)
+* [MAQAO] Info: Dumping source info for callchain nodes (host miriel006.formation.cluster, process 72161)
+* [MAQAO] Info: Building/writing metadata (host miriel006.formation.cluster)
+* [MAQAO] Info: Finished collect step (host miriel006.formation.cluster, process 72161)
+_EXIT_CODE_=[0]

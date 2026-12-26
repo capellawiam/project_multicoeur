@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html translate="no" lang="en-US"><head><title>OV - threads redirect</title>
+<meta charset="utf-8" />
+</head>
+<body onload="__redirect ()">
+<div id="err_div"></div>
+<script>
+function __redirect (){
+  const redirect_table = [
+    {miriel006.formation.cluster_75662_75697: "miriel006.formation.cluster_75662_75697", miriel006.formation.cluster_75662_75687: "miriel006.formation.cluster_75662_75687", miriel006.formation.cluster_75662_75689: "miriel006.formation.cluster_75662_75689", miriel006.formation.cluster_75662_75695: "miriel006.formation.cluster_75662_75693", miriel006.formation.cluster_75662_75696: "miriel006.formation.cluster_75662_75696", miriel006.formation.cluster_75662_75698: "miriel006.formation.cluster_75662_75698", miriel006.formation.cluster_75662_75693: "miriel006.formation.cluster_75662_75693", miriel006.formation.cluster_75662_75694: "miriel006.formation.cluster_75662_75694", miriel006.formation.cluster_75662_75690: "miriel006.formation.cluster_75662_75690", miriel006.formation.cluster_75662_75691: "miriel006.formation.cluster_75662_75691", miriel006.formation.cluster_75662_75688: "miriel006.formation.cluster_75662_75688", miriel006.formation.cluster_75662_75692: "miriel006.formation.cluster_75662_75692", miriel006.formation.cluster_75662_75662: "miriel006.formation.cluster_75662_75662", },
+    {miriel006.formation.cluster_75762_75795: "miriel006.formation.cluster_75762_75792", miriel006.formation.cluster_75762_75796: "miriel006.formation.cluster_75762_75796", miriel006.formation.cluster_75762_75793: "miriel006.formation.cluster_75762_75793", miriel006.formation.cluster_75762_75787: "miriel006.formation.cluster_75762_75791", miriel006.formation.cluster_75762_75794: "miriel006.formation.cluster_75762_75794", miriel006.formation.cluster_75762_75788: "miriel006.formation.cluster_75762_75791", miriel006.formation.cluster_75762_75791: "miriel006.formation.cluster_75762_75791", miriel006.formation.cluster_75762_75789: "miriel006.formation.cluster_75762_75789", miriel006.formation.cluster_75762_75792: "miriel006.formation.cluster_75762_75792", miriel006.formation.cluster_75762_75798: "miriel006.formation.cluster_75762_75792", miriel006.formation.cluster_75762_75797: "miriel006.formation.cluster_75762_75794", miriel006.formation.cluster_75762_75762: "miriel006.formation.cluster_75762_75762", miriel006.formation.cluster_75762_75790: "miriel006.formation.cluster_75762_75789", },
+    {miriel006.formation.cluster_76014_76047: "miriel006.formation.cluster_76014_76048", miriel006.formation.cluster_76014_76048: "miriel006.formation.cluster_76014_76048", miriel006.formation.cluster_76014_76040: "miriel006.formation.cluster_76014_76046", miriel006.formation.cluster_76014_76045: "miriel006.formation.cluster_76014_76048", miriel006.formation.cluster_76014_76039: "miriel006.formation.cluster_76014_76049", miriel006.formation.cluster_76014_76014: "miriel006.formation.cluster_76014_76014", miriel006.formation.cluster_76014_76043: "miriel006.formation.cluster_76014_76050", miriel006.formation.cluster_76014_76050: "miriel006.formation.cluster_76014_76050", miriel006.formation.cluster_76014_76044: "miriel006.formation.cluster_76014_76046", miriel006.formation.cluster_76014_76049: "miriel006.formation.cluster_76014_76049", miriel006.formation.cluster_76014_76041: "miriel006.formation.cluster_76014_76050", miriel006.formation.cluster_76014_76046: "miriel006.formation.cluster_76014_76046", miriel006.formation.cluster_76014_76042: "miriel006.formation.cluster_76014_76050", },
+];
+  const queryString = window.location.search;
+  const params = new URLSearchParams(queryString);
+  let thread = params.get("thread");
+  if (thread) {
+    let elems = thread.split ("_");
+    let run_id = elems[0];
+    let key    = elems[1];
+    for (let i = 2; i < elems.length; i++) {
+      key += "_" + elems[i];
+    }
+    window.location.replace("run_"+run_id+"_"+redirect_table[run_id][key]+".html?origin="+key);
+  }
+  else {
+    let d = document.getElementById ("err_div");
+    if (d) {
+      d.innerHTML = "Missing parameter <i>thread</i>";
+    }
+  }
+}
+</script>
+</body>
+</html>

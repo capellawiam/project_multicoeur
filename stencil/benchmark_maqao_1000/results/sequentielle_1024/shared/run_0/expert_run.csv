@@ -1,0 +1,2 @@
+time;time_no_deployement;profiled_time;profiled_part;max_nb_threads;nb_execution_ports;ENERGY_PKG;ENERGY_DRAM;DRAM_READS;DRAM_WRITES;filtered_threads_count;filtered_threads_CPU_time;warn_profiled_sys_time;submission;cluster_min_start;cluster_max_start;cluster_max_end;
+4.2122001647949;4.2122001647949;4.1949996948242;100;1;8;0;0;0;0;0;0;false;1798296422.5677;1798296422.5843;1798296422.5843;1798296426.7965;

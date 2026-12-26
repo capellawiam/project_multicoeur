@@ -1,0 +1,75 @@
+{
+  "__fct":
+    {
+      "loops":
+        {
+          "_24":
+            {
+              "src_regions":
+                [
+                  {
+                    "path": "/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c",
+                    "regions":
+                      [
+                        [
+                        115,
+                        117
+                        ],
+                        [
+                        123,
+                        128
+                        ]
+                      ]
+                  }
+                ],
+              "src": "stencil_maqao.c:115-128"
+            },
+          "_22":
+            {
+              "_23":
+                {
+                  "src_regions":
+                    [
+                      {
+                        "path": "/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c",
+                        "regions":
+                          [
+                            [
+                            115,
+                            115
+                            ],
+                            [
+                            123,
+                            128
+                            ]
+                          ]
+                      }
+                    ],
+                  "src": "stencil_maqao.c:115-128"
+                },
+              "src_regions":
+                [
+                  {
+                    "path": "/home/cisd-arezqi/project_multicoeur/stencil/stencil_maqao.c",
+                    "regions":
+                      [
+                        [
+                        99,
+                        99
+                        ],
+                        [
+                        107,
+                        115
+                        ],
+                        [
+                        123,
+                        132
+                        ]
+                      ]
+                  }
+                ],
+              "src": "stencil_maqao.c:99-132"
+            }
+        }
+    }
+}

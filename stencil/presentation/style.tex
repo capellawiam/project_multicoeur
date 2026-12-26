@@ -1,0 +1,25 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,graphicx,amsmath,listings,booktabs,tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\definecolor{Navy}{HTML}{18334C}
+\definecolor{Blue}{HTML}{007EB7}
+\definecolor{Teal}{HTML}{169C93}
+\definecolor{Muted}{HTML}{596C7E}
+\definecolor{Pale}{HTML}{EEF5F8}
+\setbeamercolor{normal text}{fg=Navy,bg=white}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{block body}{fg=Navy,bg=Pale}
+\setbeamercolor{frametitle}{fg=Navy}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{\color{Blue}\rule{\paperwidth}{1mm}}
+\setbeamertemplate{frametitle}{\vspace{2mm}\insertframetitle\par\vspace{1mm}}
+\setbeamertemplate{footline}{\hspace{7mm}\fontsize{6.5}{8}\selectfont\color{Muted}Wiam Arezqi · Alexandre Lou-Poueyou\hfill\insertframenumber\hspace{7mm}\vspace{2mm}}
+\lstset{language=C,basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,showstringspaces=false,backgroundcolor=\color{Pale},frame=none,aboveskip=2mm,belowskip=2mm}
+\newcommand{\resultat}[1]{\par\vspace{2mm}\begin{beamercolorbox}[wd=\linewidth,sep=2mm]{block body}\small #1\end{beamercolorbox}}
+\newcommand{\grandgraphe}[1]{\par\centering\includegraphics[width=144mm,height=55mm,keepaspectratio]{assets/#1.png}\par}
+\newcommand{\precision}[1]{\par\vspace{1mm}{\footnotesize\color{Muted}#1\par}}
+\tikzset{boite/.style={draw=Blue,fill=Pale,rounded corners=1mm,minimum height=8mm,align=center,font=\small},fleche/.style={-{Latex[length=2mm]},thick,draw=Blue}}

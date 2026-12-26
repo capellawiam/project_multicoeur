@@ -1,0 +1,7 @@
+group_size;pattern;opcodes;offsets;addresses;stride_status;stride;memory_status;accessed_memory;accessed_memory_nooverlap;accessed_memory_overlap;span;head;unroll_factor;
+1;L;VMULSS,;0,;0x402e0e,;Success;4;Success;4;4;0;4;4;1;
+2;LL;VMOVSS,VMULSS,;0,-4,;0x402dc7,0x402dcb,;Success;4;Success;8;8;0;8;8;1;
+1;S;VMOVSS,;0,;0x402e20,;Success;4;Success;4;4;0;4;4;1;
+1;L;VMULSS,;0,;0x402de8,;Success;4;Success;4;4;0;4;4;1;
+2;LL;VMULSS,VMULSS,;0,0,;0x402dd0,0x402dfe,;Success;4;Success;8;4;4;4;4;2;
+3;LLL;VMULSS,VMULSS,VMULSS,;-4,0,4,;0x402dde,0x402df1,0x402e16,;Success;4;Success;12;12;0;12;12;3;
