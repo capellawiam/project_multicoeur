@@ -408,6 +408,49 @@ static void naive_compute_histogram(const ELEMENT_TYPE *array, int *histogram, s
         free(bounds);
 }
 
+static void direct_compute_histogram(const ELEMENT_TYPE *array, int *histogram, struct s_settings *p_settings){
+        const int nb_bins = p_settings->nb_bins;
+        const ELEMENT_TYPE offset = p_settings->lower_bound;
+        const ELEMENT_TYPE scale = p_settings->upper_bound - p_settings->lower_bound;
+        const ELEMENT_TYPE inv = nb_bins / scale; /* number of bins per unit */
+
+        memset(histogram, 0, nb_bins * sizeof(*histogram));
+
+        ELEMENT_TYPE *bounds = malloc((nb_bins + 1) * sizeof(*bounds));
+        if (bounds == NULL){
+                PRINT_ERROR("memory allocation failed");
+        }
+
+        bounds[0] = offset;
+        int j;
+        for (j = 0; j < nb_bins; j++){
+                bounds[j + 1] = offset + (j + 1) * scale / nb_bins;
+        }
+
+        int i;
+        for (i = 0; i < p_settings->array_len; i++){
+                const ELEMENT_TYPE value = array[i];
+
+                if (value < bounds[0] || value >= bounds[nb_bins]){
+                        continue;
+                }
+
+                int bin = (int)((value - offset) * inv);
+                if (bin >= nb_bins){
+                        bin = nb_bins - 1;
+                }
+
+                while (value < bounds[bin]){
+                        bin--;
+                }
+                while (value >= bounds[bin + 1]){
+                        bin++;
+                }
+                histogram[bin]++;
+        }
+        free(bounds);
+}
+
 static void omp_compute_histogram(const ELEMENT_TYPE *array, int *histogram, struct s_settings *p_settings)
 {
         memset(histogram, 0, p_settings->nb_bins * sizeof(*histogram));
@@ -465,6 +508,66 @@ static void omp_compute_histogram(const ELEMENT_TYPE *array, int *histogram, str
         free(bounds);
 }
 
+static void omp_direct_compute_histogram(const ELEMENT_TYPE *array, int *histogram, struct s_settings *p_settings){
+        const int nb_bins = p_settings->nb_bins;
+        const ELEMENT_TYPE offset = p_settings->lower_bound;
+        const ELEMENT_TYPE scale = p_settings->upper_bound - p_settings->lower_bound;
+        const ELEMENT_TYPE inv = nb_bins / scale; /* number of bins per unit */
+
+        memset(histogram, 0, nb_bins * sizeof(*histogram));
+
+        ELEMENT_TYPE *bounds = malloc((nb_bins + 1) * sizeof(*bounds));
+        if (bounds == NULL){
+                PRINT_ERROR("memory allocation failed");
+        }
+
+        bounds[0] = offset;
+        int j;
+        for (j = 0; j < nb_bins; j++){
+                bounds[j + 1] = offset + (j + 1) * scale / nb_bins;
+        }
+
+#pragma omp parallel
+        {
+                int *local_histogram = calloc(nb_bins, sizeof(*local_histogram));
+                if (local_histogram == NULL){
+                        PRINT_ERROR("memory allocation failed");
+                }
+
+#pragma omp for
+                for (int i = 0; i < p_settings->array_len; i++){
+                        const ELEMENT_TYPE value = array[i];
+
+                        if (value < bounds[0] || value >= bounds[nb_bins]){
+                                continue;
+                        }
+
+                        int bin = (int)((value - offset) * inv);
+                        if (bin >= nb_bins){
+                                bin = nb_bins - 1;
+                        }
+
+                        while (value < bounds[bin]){
+                                bin--;
+                        }
+                        while (value >= bounds[bin + 1]){
+                                bin++;
+                        }
+                        local_histogram[bin]++;
+                }
+
+#pragma omp critical
+                {
+                        for (int j = 0; j < nb_bins; j++){
+                                histogram[j] += local_histogram[j];
+                        }
+                }
+
+                free(local_histogram);
+        }
+        free(bounds);
+}
+
 static void cuda_compute_histogram(const ELEMENT_TYPE *array, int *histogram, struct s_settings *p_settings)
 {
         
@@ -472,7 +575,7 @@ static void cuda_compute_histogram(const ELEMENT_TYPE *array, int *histogram, st
 
 static void run(const ELEMENT_TYPE *array, int *run_histogram, struct s_settings *p_settings)
 {
-        omp_compute_histogram(array, run_histogram, p_settings);
+        direct_compute_histogram(array, run_histogram, p_settings);
 
         if (p_settings->enable_output)
         {
